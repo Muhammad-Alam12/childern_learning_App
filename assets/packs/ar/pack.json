@@ -1,0 +1,942 @@
+{
+ "schemaVersion": 1,
+ "id": "ar",
+ "name": "Arabic",
+ "nativeName": "العربية",
+ "direction": "rtl",
+ "ttsLocale": "ar-SA",
+ "fontFamily": "NotoNaskhArabic",
+ "hasLetterForms": true,
+ "unitSize": 4,
+ "sightWords": [
+  "في",
+  "هذا",
+  "على",
+  "من",
+  "ثم",
+  "يا",
+  "أنا",
+  "قال"
+ ],
+ "letters": [
+  {
+   "id": "alif",
+   "glyph": "ا",
+   "name": "ألف",
+   "sound": "أَ",
+   "soundSpeak": "أَ",
+   "exampleWord": "أرنب",
+   "picture": "🐰",
+   "joins": false,
+   "forms": {
+    "isolated": "ا",
+    "initial": "ا",
+    "medial": "ـا",
+    "final": "ـا"
+   }
+  },
+  {
+   "id": "ba",
+   "glyph": "ب",
+   "name": "باء",
+   "sound": "بَ",
+   "soundSpeak": "بَ",
+   "exampleWord": "بطة",
+   "picture": "🦆",
+   "joins": true,
+   "forms": {
+    "isolated": "ب",
+    "initial": "بـ",
+    "medial": "ـبـ",
+    "final": "ـب"
+   }
+  },
+  {
+   "id": "ta",
+   "glyph": "ت",
+   "name": "تاء",
+   "sound": "تَ",
+   "soundSpeak": "تَ",
+   "exampleWord": "تمر",
+   "picture": "🌴",
+   "joins": true,
+   "forms": {
+    "isolated": "ت",
+    "initial": "تـ",
+    "medial": "ـتـ",
+    "final": "ـت"
+   }
+  },
+  {
+   "id": "tha",
+   "glyph": "ث",
+   "name": "ثاء",
+   "sound": "ثَ",
+   "soundSpeak": "ثَ",
+   "exampleWord": "ثعلب",
+   "picture": "🦊",
+   "joins": true,
+   "forms": {
+    "isolated": "ث",
+    "initial": "ثـ",
+    "medial": "ـثـ",
+    "final": "ـث"
+   }
+  },
+  {
+   "id": "jim",
+   "glyph": "ج",
+   "name": "جيم",
+   "sound": "جَ",
+   "soundSpeak": "جَ",
+   "exampleWord": "جمل",
+   "picture": "🐫",
+   "joins": true,
+   "forms": {
+    "isolated": "ج",
+    "initial": "جـ",
+    "medial": "ـجـ",
+    "final": "ـج"
+   }
+  },
+  {
+   "id": "ha",
+   "glyph": "ح",
+   "name": "حاء",
+   "sound": "حَ",
+   "soundSpeak": "حَ",
+   "exampleWord": "حصان",
+   "picture": "🐴",
+   "joins": true,
+   "forms": {
+    "isolated": "ح",
+    "initial": "حـ",
+    "medial": "ـحـ",
+    "final": "ـح"
+   }
+  },
+  {
+   "id": "kha",
+   "glyph": "خ",
+   "name": "خاء",
+   "sound": "خَ",
+   "soundSpeak": "خَ",
+   "exampleWord": "خروف",
+   "picture": "🐑",
+   "joins": true,
+   "forms": {
+    "isolated": "خ",
+    "initial": "خـ",
+    "medial": "ـخـ",
+    "final": "ـخ"
+   }
+  },
+  {
+   "id": "dal",
+   "glyph": "د",
+   "name": "دال",
+   "sound": "دَ",
+   "soundSpeak": "دَ",
+   "exampleWord": "دب",
+   "picture": "🐻",
+   "joins": false,
+   "forms": {
+    "isolated": "د",
+    "initial": "د",
+    "medial": "ـد",
+    "final": "ـد"
+   }
+  },
+  {
+   "id": "dhal",
+   "glyph": "ذ",
+   "name": "ذال",
+   "sound": "ذَ",
+   "soundSpeak": "ذَ",
+   "exampleWord": "ذرة",
+   "picture": "🌽",
+   "joins": false,
+   "forms": {
+    "isolated": "ذ",
+    "initial": "ذ",
+    "medial": "ـذ",
+    "final": "ـذ"
+   }
+  },
+  {
+   "id": "ra",
+   "glyph": "ر",
+   "name": "راء",
+   "sound": "رَ",
+   "soundSpeak": "رَ",
+   "exampleWord": "رجل",
+   "picture": "👨",
+   "joins": false,
+   "forms": {
+    "isolated": "ر",
+    "initial": "ر",
+    "medial": "ـر",
+    "final": "ـر"
+   }
+  },
+  {
+   "id": "zay",
+   "glyph": "ز",
+   "name": "زاي",
+   "sound": "زَ",
+   "soundSpeak": "زَ",
+   "exampleWord": "زهرة",
+   "picture": "🌼",
+   "joins": false,
+   "forms": {
+    "isolated": "ز",
+    "initial": "ز",
+    "medial": "ـز",
+    "final": "ـز"
+   }
+  },
+  {
+   "id": "sin",
+   "glyph": "س",
+   "name": "سين",
+   "sound": "سَ",
+   "soundSpeak": "سَ",
+   "exampleWord": "سمكة",
+   "picture": "🐟",
+   "joins": true,
+   "forms": {
+    "isolated": "س",
+    "initial": "سـ",
+    "medial": "ـسـ",
+    "final": "ـس"
+   }
+  },
+  {
+   "id": "shin",
+   "glyph": "ش",
+   "name": "شين",
+   "sound": "شَ",
+   "soundSpeak": "شَ",
+   "exampleWord": "شمس",
+   "picture": "☀️",
+   "joins": true,
+   "forms": {
+    "isolated": "ش",
+    "initial": "شـ",
+    "medial": "ـشـ",
+    "final": "ـش"
+   }
+  },
+  {
+   "id": "sad",
+   "glyph": "ص",
+   "name": "صاد",
+   "sound": "صَ",
+   "soundSpeak": "صَ",
+   "exampleWord": "صقر",
+   "picture": "🦅",
+   "joins": true,
+   "forms": {
+    "isolated": "ص",
+    "initial": "صـ",
+    "medial": "ـصـ",
+    "final": "ـص"
+   }
+  },
+  {
+   "id": "dad",
+   "glyph": "ض",
+   "name": "ضاد",
+   "sound": "ضَ",
+   "soundSpeak": "ضَ",
+   "exampleWord": "ضفدع",
+   "picture": "🐸",
+   "joins": true,
+   "forms": {
+    "isolated": "ض",
+    "initial": "ضـ",
+    "medial": "ـضـ",
+    "final": "ـض"
+   }
+  },
+  {
+   "id": "taa",
+   "glyph": "ط",
+   "name": "طاء",
+   "sound": "طَ",
+   "soundSpeak": "طَ",
+   "exampleWord": "طائرة",
+   "picture": "✈️",
+   "joins": true,
+   "forms": {
+    "isolated": "ط",
+    "initial": "طـ",
+    "medial": "ـطـ",
+    "final": "ـط"
+   }
+  },
+  {
+   "id": "zaa",
+   "glyph": "ظ",
+   "name": "ظاء",
+   "sound": "ظَ",
+   "soundSpeak": "ظَ",
+   "exampleWord": "ظرف",
+   "picture": "✉️",
+   "joins": true,
+   "forms": {
+    "isolated": "ظ",
+    "initial": "ظـ",
+    "medial": "ـظـ",
+    "final": "ـظ"
+   }
+  },
+  {
+   "id": "ain",
+   "glyph": "ع",
+   "name": "عين",
+   "sound": "عَ",
+   "soundSpeak": "عَ",
+   "exampleWord": "عنب",
+   "picture": "🍇",
+   "joins": true,
+   "forms": {
+    "isolated": "ع",
+    "initial": "عـ",
+    "medial": "ـعـ",
+    "final": "ـع"
+   }
+  },
+  {
+   "id": "ghain",
+   "glyph": "غ",
+   "name": "غين",
+   "sound": "غَ",
+   "soundSpeak": "غَ",
+   "exampleWord": "غيمة",
+   "picture": "☁️",
+   "joins": true,
+   "forms": {
+    "isolated": "غ",
+    "initial": "غـ",
+    "medial": "ـغـ",
+    "final": "ـغ"
+   }
+  },
+  {
+   "id": "fa",
+   "glyph": "ف",
+   "name": "فاء",
+   "sound": "فَ",
+   "soundSpeak": "فَ",
+   "exampleWord": "فيل",
+   "picture": "🐘",
+   "joins": true,
+   "forms": {
+    "isolated": "ف",
+    "initial": "فـ",
+    "medial": "ـفـ",
+    "final": "ـف"
+   }
+  },
+  {
+   "id": "qaf",
+   "glyph": "ق",
+   "name": "قاف",
+   "sound": "قَ",
+   "soundSpeak": "قَ",
+   "exampleWord": "قمر",
+   "picture": "🌙",
+   "joins": true,
+   "forms": {
+    "isolated": "ق",
+    "initial": "قـ",
+    "medial": "ـقـ",
+    "final": "ـق"
+   }
+  },
+  {
+   "id": "kaf",
+   "glyph": "ك",
+   "name": "كاف",
+   "sound": "كَ",
+   "soundSpeak": "كَ",
+   "exampleWord": "كلب",
+   "picture": "🐕",
+   "joins": true,
+   "forms": {
+    "isolated": "ك",
+    "initial": "كـ",
+    "medial": "ـكـ",
+    "final": "ـك"
+   }
+  },
+  {
+   "id": "lam",
+   "glyph": "ل",
+   "name": "لام",
+   "sound": "لَ",
+   "soundSpeak": "لَ",
+   "exampleWord": "ليمون",
+   "picture": "🍋",
+   "joins": true,
+   "forms": {
+    "isolated": "ل",
+    "initial": "لـ",
+    "medial": "ـلـ",
+    "final": "ـل"
+   }
+  },
+  {
+   "id": "mim",
+   "glyph": "م",
+   "name": "ميم",
+   "sound": "مَ",
+   "soundSpeak": "مَ",
+   "exampleWord": "موز",
+   "picture": "🍌",
+   "joins": true,
+   "forms": {
+    "isolated": "م",
+    "initial": "مـ",
+    "medial": "ـمـ",
+    "final": "ـم"
+   }
+  },
+  {
+   "id": "nun",
+   "glyph": "ن",
+   "name": "نون",
+   "sound": "نَ",
+   "soundSpeak": "نَ",
+   "exampleWord": "نحلة",
+   "picture": "🐝",
+   "joins": true,
+   "forms": {
+    "isolated": "ن",
+    "initial": "نـ",
+    "medial": "ـنـ",
+    "final": "ـن"
+   }
+  },
+  {
+   "id": "haa",
+   "glyph": "ه",
+   "name": "هاء",
+   "sound": "هَ",
+   "soundSpeak": "هَ",
+   "exampleWord": "هدية",
+   "picture": "🎁",
+   "joins": true,
+   "forms": {
+    "isolated": "ه",
+    "initial": "هـ",
+    "medial": "ـهـ",
+    "final": "ـه"
+   }
+  },
+  {
+   "id": "waw",
+   "glyph": "و",
+   "name": "واو",
+   "sound": "وَ",
+   "soundSpeak": "وَ",
+   "exampleWord": "وردة",
+   "picture": "🌹",
+   "joins": false,
+   "forms": {
+    "isolated": "و",
+    "initial": "و",
+    "medial": "ـو",
+    "final": "ـو"
+   }
+  },
+  {
+   "id": "ya",
+   "glyph": "ي",
+   "name": "ياء",
+   "sound": "يَ",
+   "soundSpeak": "يَ",
+   "exampleWord": "يد",
+   "picture": "✋",
+   "joins": true,
+   "forms": {
+    "isolated": "ي",
+    "initial": "يـ",
+    "medial": "ـيـ",
+    "final": "ـي"
+   }
+  }
+ ],
+ "words": [
+  {
+   "id": "w1",
+   "text": "باب",
+   "picture": "🚪",
+   "letters": [
+    "ba",
+    "alif",
+    "ba"
+   ]
+  },
+  {
+   "id": "w2",
+   "text": "بيت",
+   "picture": "🏠",
+   "letters": [
+    "ba",
+    "ya",
+    "ta"
+   ]
+  },
+  {
+   "id": "w3",
+   "text": "قلم",
+   "picture": "✏️",
+   "letters": [
+    "qaf",
+    "lam",
+    "mim"
+   ]
+  },
+  {
+   "id": "w4",
+   "text": "كلب",
+   "picture": "🐕",
+   "letters": [
+    "kaf",
+    "lam",
+    "ba"
+   ]
+  },
+  {
+   "id": "w5",
+   "text": "قط",
+   "picture": "🐈",
+   "letters": [
+    "qaf",
+    "taa"
+   ]
+  },
+  {
+   "id": "w6",
+   "text": "شمس",
+   "picture": "☀️",
+   "letters": [
+    "shin",
+    "mim",
+    "sin"
+   ]
+  },
+  {
+   "id": "w7",
+   "text": "قمر",
+   "picture": "🌙",
+   "letters": [
+    "qaf",
+    "mim",
+    "ra"
+   ]
+  },
+  {
+   "id": "w8",
+   "text": "نمر",
+   "picture": "🐅",
+   "letters": [
+    "nun",
+    "mim",
+    "ra"
+   ]
+  },
+  {
+   "id": "w9",
+   "text": "فيل",
+   "picture": "🐘",
+   "letters": [
+    "fa",
+    "ya",
+    "lam"
+   ]
+  },
+  {
+   "id": "w10",
+   "text": "سمك",
+   "picture": "🐟",
+   "letters": [
+    "sin",
+    "mim",
+    "kaf"
+   ]
+  },
+  {
+   "id": "w11",
+   "text": "بحر",
+   "picture": "🌊",
+   "letters": [
+    "ba",
+    "ha",
+    "ra"
+   ]
+  },
+  {
+   "id": "w12",
+   "text": "ورد",
+   "picture": "🌹",
+   "letters": [
+    "waw",
+    "ra",
+    "dal"
+   ]
+  },
+  {
+   "id": "w13",
+   "text": "موز",
+   "picture": "🍌",
+   "letters": [
+    "mim",
+    "waw",
+    "zay"
+   ]
+  },
+  {
+   "id": "w14",
+   "text": "لبن",
+   "picture": "🥛",
+   "letters": [
+    "lam",
+    "ba",
+    "nun"
+   ]
+  },
+  {
+   "id": "w15",
+   "text": "خبز",
+   "picture": "🍞",
+   "letters": [
+    "kha",
+    "ba",
+    "zay"
+   ]
+  },
+  {
+   "id": "w16",
+   "text": "عين",
+   "picture": "👁️",
+   "letters": [
+    "ain",
+    "ya",
+    "nun"
+   ]
+  },
+  {
+   "id": "w17",
+   "text": "يد",
+   "picture": "✋",
+   "letters": [
+    "ya",
+    "dal"
+   ]
+  },
+  {
+   "id": "w18",
+   "text": "دب",
+   "picture": "🐻",
+   "letters": [
+    "dal",
+    "ba"
+   ]
+  },
+  {
+   "id": "w19",
+   "text": "جمل",
+   "picture": "🐫",
+   "letters": [
+    "jim",
+    "mim",
+    "lam"
+   ]
+  },
+  {
+   "id": "w20",
+   "text": "ثلج",
+   "picture": "❄️",
+   "letters": [
+    "tha",
+    "lam",
+    "jim"
+   ]
+  },
+  {
+   "id": "w21",
+   "text": "نحل",
+   "picture": "🐝",
+   "letters": [
+    "nun",
+    "ha",
+    "lam"
+   ]
+  },
+  {
+   "id": "w22",
+   "text": "حوت",
+   "picture": "🐋",
+   "letters": [
+    "ha",
+    "waw",
+    "ta"
+   ]
+  },
+  {
+   "id": "w23",
+   "text": "طبل",
+   "picture": "🥁",
+   "letters": [
+    "taa",
+    "ba",
+    "lam"
+   ]
+  },
+  {
+   "id": "w24",
+   "text": "كتاب",
+   "picture": "📖",
+   "letters": [
+    "kaf",
+    "ta",
+    "alif",
+    "ba"
+   ]
+  },
+  {
+   "id": "w25",
+   "text": "ديك",
+   "picture": "🐓",
+   "letters": [
+    "dal",
+    "ya",
+    "kaf"
+   ]
+  },
+  {
+   "id": "w26",
+   "text": "ولد",
+   "picture": "👦",
+   "letters": [
+    "waw",
+    "lam",
+    "dal"
+   ]
+  },
+  {
+   "id": "w27",
+   "text": "بنت",
+   "picture": "👧",
+   "letters": [
+    "ba",
+    "nun",
+    "ta"
+   ]
+  },
+  {
+   "id": "w28",
+   "text": "عنب",
+   "picture": "🍇",
+   "letters": [
+    "ain",
+    "nun",
+    "ba"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "text": "هذا بيت.",
+   "picture": "🏠"
+  },
+  {
+   "id": "s2",
+   "text": "القط صغير.",
+   "picture": "🐈"
+  },
+  {
+   "id": "s3",
+   "text": "الشمس في السماء.",
+   "picture": "☀️"
+  },
+  {
+   "id": "s4",
+   "text": "الولد يأكل الموز.",
+   "picture": "🍌"
+  },
+  {
+   "id": "s5",
+   "text": "البنت تقرأ كتابا.",
+   "picture": "📖"
+  },
+  {
+   "id": "s6",
+   "text": "السمك في البحر.",
+   "picture": "🐟"
+  },
+  {
+   "id": "s7",
+   "text": "الفيل كبير.",
+   "picture": "🐘"
+  },
+  {
+   "id": "s8",
+   "text": "الديك يصيح.",
+   "picture": "🐓"
+  }
+ ],
+ "stories": [
+  {
+   "id": "susu-the-cat",
+   "title": "القطة سوسو",
+   "cover": "🐈",
+   "pages": [
+    {
+     "text": "سوسو قطة صغيرة.",
+     "picture": "🐈"
+    },
+    {
+     "text": "تحب سوسو الحليب كثيرا.",
+     "picture": "🥛"
+    },
+    {
+     "text": "في الصباح تلعب سوسو بالكرة.",
+     "picture": "⚽"
+    },
+    {
+     "text": "تتدحرج الكرة تحت الكرسي.",
+     "picture": "🛋️"
+    },
+    {
+     "text": "تجد سوسو الكرة وتفرح.",
+     "picture": "😺"
+    },
+    {
+     "text": "ثم تنام سوسو في الشمس.",
+     "picture": "☀️"
+    }
+   ],
+   "question": {
+    "prompt": "ماذا تحب سوسو؟",
+    "options": [
+     {
+      "picture": "🥛",
+      "label": "الحليب"
+     },
+     {
+      "picture": "🍌",
+      "label": "الموز"
+     },
+     {
+      "picture": "🍞",
+      "label": "الخبز"
+     }
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "apple-tree",
+   "title": "شجرة التفاح",
+   "cover": "🌳",
+   "pages": [
+    {
+     "text": "في الحديقة شجرة تفاح كبيرة.",
+     "picture": "🌳"
+    },
+    {
+     "text": "جاء عصفور وجلس على الغصن.",
+     "picture": "🐦"
+    },
+    {
+     "text": "أكل العصفور من التفاح الأحمر.",
+     "picture": "🍎"
+    },
+    {
+     "text": "ثم غنى العصفور أغنية جميلة.",
+     "picture": "🎶"
+    },
+    {
+     "text": "ضحك الأطفال وصفقوا.",
+     "picture": "👏"
+    },
+    {
+     "text": "قال العصفور: شكرا يا شجرة!",
+     "picture": "💚"
+    }
+   ],
+   "question": {
+    "prompt": "من جلس على الغصن؟",
+    "options": [
+     {
+      "picture": "🐦",
+      "label": "عصفور"
+     },
+     {
+      "picture": "🐈",
+      "label": "قطة"
+     },
+     {
+      "picture": "🐟",
+      "label": "سمكة"
+     }
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "nunu-the-fish",
+   "title": "نونو في البحر",
+   "cover": "🐟",
+   "pages": [
+    {
+     "text": "في البحر سمكة زرقاء صغيرة.",
+     "picture": "🐟"
+    },
+    {
+     "text": "اسمها نونو.",
+     "picture": "💙"
+    },
+    {
+     "text": "تسبح نونو بين الصخور الملونة.",
+     "picture": "🐠"
+    },
+    {
+     "text": "رأت نونو حوتا كبيرا.",
+     "picture": "🐋"
+    },
+    {
+     "text": "قال الحوت: لا تخافي، أنا صديقك.",
+     "picture": "🤝"
+    },
+    {
+     "text": "سبحت نونو والحوت معا حتى المساء.",
+     "picture": "🌅"
+    }
+   ],
+   "question": {
+    "prompt": "من رأت نونو؟",
+    "options": [
+     {
+      "picture": "🐋",
+      "label": "حوت"
+     },
+     {
+      "picture": "🐘",
+      "label": "فيل"
+     },
+     {
+      "picture": "🐫",
+      "label": "جمل"
+     }
+    ],
+    "answer": 0
+   }
+  }
+ ]
+}

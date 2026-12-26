@@ -1,0 +1,1494 @@
+{
+ "schemaVersion": 1,
+ "id": "en",
+ "name": "English",
+ "nativeName": "English",
+ "direction": "ltr",
+ "ttsLocale": "en-US",
+ "fontFamily": "Andika",
+ "hasLetterForms": false,
+ "unitSize": 4,
+ "sightWords": [
+  "the",
+  "a",
+  "is",
+  "on",
+  "in",
+  "to",
+  "and",
+  "so",
+  "go",
+  "up",
+  "said",
+  "was",
+  "his",
+  "has",
+  "he",
+  "it"
+ ],
+ "letters": [
+  {
+   "id": "s",
+   "glyph": "s",
+   "upper": "S",
+   "name": "ess",
+   "sound": "/s/",
+   "soundSpeak": "sss",
+   "exampleWord": "sun",
+   "picture": "☀️",
+   "strokes": [
+    [
+     [
+      0.829,
+      0.13
+     ],
+     [
+      0.69,
+      0.042
+     ],
+     [
+      0.5,
+      0.01
+     ],
+     [
+      0.31,
+      0.042
+     ],
+     [
+      0.171,
+      0.13
+     ],
+     [
+      0.12,
+      0.25
+     ],
+     [
+      0.171,
+      0.37
+     ],
+     [
+      0.31,
+      0.458
+     ],
+     [
+      0.5,
+      0.49
+     ],
+     [
+      0.7,
+      0.523
+     ],
+     [
+      0.846,
+      0.615
+     ],
+     [
+      0.9,
+      0.74
+     ],
+     [
+      0.846,
+      0.865
+     ],
+     [
+      0.7,
+      0.957
+     ],
+     [
+      0.5,
+      0.99
+     ],
+     [
+      0.3,
+      0.957
+     ],
+     [
+      0.154,
+      0.865
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "a",
+   "glyph": "a",
+   "upper": "A",
+   "name": "ay",
+   "sound": "/a/",
+   "soundSpeak": "ah",
+   "exampleWord": "ant",
+   "picture": "🐜",
+   "strokes": [
+    [
+     [
+      0.66,
+      0.308
+     ],
+     [
+      0.481,
+      0.261
+     ],
+     [
+      0.297,
+      0.285
+     ],
+     [
+      0.142,
+      0.375
+     ],
+     [
+      0.049,
+      0.514
+     ],
+     [
+      0.035,
+      0.674
+     ],
+     [
+      0.103,
+      0.823
+     ],
+     [
+      0.24,
+      0.932
+     ],
+     [
+      0.419,
+      0.979
+     ],
+     [
+      0.603,
+      0.955
+     ],
+     [
+      0.758,
+      0.865
+     ],
+     [
+      0.851,
+      0.726
+     ],
+     [
+      0.865,
+      0.566
+     ],
+     [
+      0.797,
+      0.417
+     ],
+     [
+      0.66,
+      0.308
+     ]
+    ],
+    [
+     [
+      0.88,
+      0.25
+     ],
+     [
+      0.88,
+      1.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "t",
+   "glyph": "t",
+   "upper": "T",
+   "name": "tee",
+   "sound": "/t/",
+   "soundSpeak": "tuh",
+   "exampleWord": "tiger",
+   "picture": "🐯",
+   "strokes": [
+    [
+     [
+      0.4,
+      0.0
+     ],
+     [
+      0.4,
+      0.85
+     ],
+     [
+      0.75,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.05,
+      0.32
+     ],
+     [
+      0.9,
+      0.32
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "p",
+   "glyph": "p",
+   "upper": "P",
+   "name": "pee",
+   "sound": "/p/",
+   "soundSpeak": "puh",
+   "exampleWord": "pig",
+   "picture": "🐷",
+   "strokes": [
+    [
+     [
+      0.12,
+      0.0
+     ],
+     [
+      0.12,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.143,
+      0.217
+     ],
+     [
+      0.235,
+      0.105
+     ],
+     [
+      0.379,
+      0.036
+     ],
+     [
+      0.547,
+      0.022
+     ],
+     [
+      0.706,
+      0.068
+     ],
+     [
+      0.824,
+      0.164
+     ],
+     [
+      0.878,
+      0.29
+     ],
+     [
+      0.857,
+      0.423
+     ],
+     [
+      0.765,
+      0.535
+     ],
+     [
+      0.621,
+      0.604
+     ],
+     [
+      0.453,
+      0.618
+     ],
+     [
+      0.294,
+      0.572
+     ],
+     [
+      0.176,
+      0.476
+     ],
+     [
+      0.122,
+      0.35
+     ],
+     [
+      0.143,
+      0.217
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "i",
+   "glyph": "i",
+   "upper": "I",
+   "name": "eye",
+   "sound": "/i/",
+   "soundSpeak": "ih",
+   "exampleWord": "insect",
+   "picture": "🐞",
+   "strokes": [
+    [
+     [
+      0.5,
+      0.35
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.02
+     ],
+     [
+      0.5,
+      0.06
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "n",
+   "glyph": "n",
+   "upper": "N",
+   "name": "en",
+   "sound": "/n/",
+   "soundSpeak": "nnn",
+   "exampleWord": "nose",
+   "picture": "👃",
+   "strokes": [
+    [
+     [
+      0.12,
+      0.0
+     ],
+     [
+      0.12,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.12,
+      0.3
+     ],
+     [
+      0.209,
+      0.157
+     ],
+     [
+      0.31,
+      0.09
+     ],
+     [
+      0.434,
+      0.055
+     ],
+     [
+      0.566,
+      0.055
+     ],
+     [
+      0.69,
+      0.09
+     ],
+     [
+      0.791,
+      0.157
+     ],
+     [
+      0.857,
+      0.247
+     ],
+     [
+      0.88,
+      0.35
+     ],
+     [
+      0.88,
+      1.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "m",
+   "glyph": "m",
+   "upper": "M",
+   "name": "em",
+   "sound": "/m/",
+   "soundSpeak": "mmm",
+   "exampleWord": "moon",
+   "picture": "🌙",
+   "strokes": [
+    [
+     [
+      0.08,
+      0.0
+     ],
+     [
+      0.08,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.08,
+      0.3
+     ],
+     [
+      0.146,
+      0.096
+     ],
+     [
+      0.23,
+      0.032
+     ],
+     [
+      0.326,
+      0.024
+     ],
+     [
+      0.415,
+      0.075
+     ],
+     [
+      0.478,
+      0.174
+     ],
+     [
+      0.5,
+      0.3
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.5,
+      0.3
+     ],
+     [
+      0.566,
+      0.096
+     ],
+     [
+      0.65,
+      0.032
+     ],
+     [
+      0.746,
+      0.024
+     ],
+     [
+      0.835,
+      0.075
+     ],
+     [
+      0.898,
+      0.174
+     ],
+     [
+      0.92,
+      0.3
+     ],
+     [
+      0.92,
+      1.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "d",
+   "glyph": "d",
+   "upper": "D",
+   "name": "dee",
+   "sound": "/d/",
+   "soundSpeak": "duh",
+   "exampleWord": "dog",
+   "picture": "🐶",
+   "strokes": [
+    [
+     [
+      0.62,
+      0.412
+     ],
+     [
+      0.45,
+      0.371
+     ],
+     [
+      0.274,
+      0.391
+     ],
+     [
+      0.127,
+      0.469
+     ],
+     [
+      0.038,
+      0.589
+     ],
+     [
+      0.024,
+      0.726
+     ],
+     [
+      0.09,
+      0.855
+     ],
+     [
+      0.22,
+      0.948
+     ],
+     [
+      0.39,
+      0.989
+     ],
+     [
+      0.566,
+      0.969
+     ],
+     [
+      0.713,
+      0.891
+     ],
+     [
+      0.802,
+      0.771
+     ],
+     [
+      0.816,
+      0.634
+     ],
+     [
+      0.75,
+      0.505
+     ],
+     [
+      0.62,
+      0.412
+     ]
+    ],
+    [
+     [
+      0.85,
+      0.0
+     ],
+     [
+      0.85,
+      1.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "g",
+   "glyph": "g",
+   "upper": "G",
+   "name": "gee",
+   "sound": "/g/",
+   "soundSpeak": "guh",
+   "exampleWord": "goat",
+   "picture": "🐐"
+  },
+  {
+   "id": "o",
+   "glyph": "o",
+   "upper": "O",
+   "name": "oh",
+   "sound": "/o/",
+   "soundSpeak": "o",
+   "exampleWord": "octopus",
+   "picture": "🐙",
+   "strokes": [
+    [
+     [
+      0.74,
+      0.084
+     ],
+     [
+      0.536,
+      0.021
+     ],
+     [
+      0.325,
+      0.053
+     ],
+     [
+      0.148,
+      0.174
+     ],
+     [
+      0.041,
+      0.359
+     ],
+     [
+      0.025,
+      0.572
+     ],
+     [
+      0.103,
+      0.77
+     ],
+     [
+      0.26,
+      0.916
+     ],
+     [
+      0.464,
+      0.979
+     ],
+     [
+      0.675,
+      0.947
+     ],
+     [
+      0.852,
+      0.826
+     ],
+     [
+      0.959,
+      0.641
+     ],
+     [
+      0.975,
+      0.428
+     ],
+     [
+      0.897,
+      0.23
+     ],
+     [
+      0.74,
+      0.084
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "c",
+   "glyph": "c",
+   "upper": "C",
+   "name": "see",
+   "sound": "/k/",
+   "soundSpeak": "kuh",
+   "exampleWord": "cat",
+   "picture": "🐱",
+   "strokes": [
+    [
+     [
+      0.839,
+      0.132
+     ],
+     [
+      0.714,
+      0.053
+     ],
+     [
+      0.572,
+      0.021
+     ],
+     [
+      0.428,
+      0.038
+     ],
+     [
+      0.297,
+      0.103
+     ],
+     [
+      0.191,
+      0.21
+     ],
+     [
+      0.123,
+      0.347
+     ],
+     [
+      0.1,
+      0.5
+     ],
+     [
+      0.123,
+      0.653
+     ],
+     [
+      0.191,
+      0.79
+     ],
+     [
+      0.297,
+      0.897
+     ],
+     [
+      0.428,
+      0.962
+     ],
+     [
+      0.572,
+      0.979
+     ],
+     [
+      0.714,
+      0.947
+     ],
+     [
+      0.839,
+      0.868
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "k",
+   "glyph": "k",
+   "upper": "K",
+   "name": "kay",
+   "sound": "/k/",
+   "soundSpeak": "kuh",
+   "exampleWord": "key",
+   "picture": "🔑"
+  },
+  {
+   "id": "e",
+   "glyph": "e",
+   "upper": "E",
+   "name": "ee",
+   "sound": "/e/",
+   "soundSpeak": "eh",
+   "exampleWord": "egg",
+   "picture": "🥚",
+   "strokes": [
+    [
+     [
+      0.08,
+      0.5
+     ],
+     [
+      0.92,
+      0.5
+     ],
+     [
+      0.878,
+      0.291
+     ],
+     [
+      0.76,
+      0.123
+     ],
+     [
+      0.591,
+      0.031
+     ],
+     [
+      0.403,
+      0.033
+     ],
+     [
+      0.235,
+      0.128
+     ],
+     [
+      0.119,
+      0.297
+     ],
+     [
+      0.08,
+      0.507
+     ],
+     [
+      0.125,
+      0.715
+     ],
+     [
+      0.244,
+      0.881
+     ],
+     [
+      0.415,
+      0.97
+     ],
+     [
+      0.603,
+      0.965
+     ],
+     [
+      0.77,
+      0.868
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "u",
+   "glyph": "u",
+   "upper": "U",
+   "name": "you",
+   "sound": "/u/",
+   "soundSpeak": "uh",
+   "exampleWord": "umbrella",
+   "picture": "☂️"
+  },
+  {
+   "id": "r",
+   "glyph": "r",
+   "upper": "R",
+   "name": "ar",
+   "sound": "/r/",
+   "soundSpeak": "rrr",
+   "exampleWord": "rabbit",
+   "picture": "🐰"
+  },
+  {
+   "id": "h",
+   "glyph": "h",
+   "upper": "H",
+   "name": "aitch",
+   "sound": "/h/",
+   "soundSpeak": "huh",
+   "exampleWord": "hat",
+   "picture": "🎩",
+   "strokes": [
+    [
+     [
+      0.12,
+      0.0
+     ],
+     [
+      0.12,
+      1.0
+     ]
+    ],
+    [
+     [
+      0.12,
+      0.6
+     ],
+     [
+      0.209,
+      0.459
+     ],
+     [
+      0.31,
+      0.403
+     ],
+     [
+      0.434,
+      0.374
+     ],
+     [
+      0.566,
+      0.374
+     ],
+     [
+      0.69,
+      0.403
+     ],
+     [
+      0.791,
+      0.459
+     ],
+     [
+      0.857,
+      0.534
+     ],
+     [
+      0.88,
+      0.62
+     ],
+     [
+      0.88,
+      1.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "b",
+   "glyph": "b",
+   "upper": "B",
+   "name": "bee",
+   "sound": "/b/",
+   "soundSpeak": "buh",
+   "exampleWord": "ball",
+   "picture": "⚽"
+  },
+  {
+   "id": "f",
+   "glyph": "f",
+   "upper": "F",
+   "name": "ef",
+   "sound": "/f/",
+   "soundSpeak": "fff",
+   "exampleWord": "fish",
+   "picture": "🐟"
+  },
+  {
+   "id": "l",
+   "glyph": "l",
+   "upper": "L",
+   "name": "el",
+   "sound": "/l/",
+   "soundSpeak": "lll",
+   "exampleWord": "lion",
+   "picture": "🦁",
+   "strokes": [
+    [
+     [
+      0.5,
+      0.0
+     ],
+     [
+      0.5,
+      1.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "j",
+   "glyph": "j",
+   "upper": "J",
+   "name": "jay",
+   "sound": "/j/",
+   "soundSpeak": "juh",
+   "exampleWord": "jam",
+   "picture": "🍯"
+  },
+  {
+   "id": "v",
+   "glyph": "v",
+   "upper": "V",
+   "name": "vee",
+   "sound": "/v/",
+   "soundSpeak": "vvv",
+   "exampleWord": "van",
+   "picture": "🚐"
+  },
+  {
+   "id": "w",
+   "glyph": "w",
+   "upper": "W",
+   "name": "double you",
+   "sound": "/w/",
+   "soundSpeak": "wuh",
+   "exampleWord": "whale",
+   "picture": "🐳"
+  },
+  {
+   "id": "x",
+   "glyph": "x",
+   "upper": "X",
+   "name": "ex",
+   "sound": "/ks/",
+   "soundSpeak": "ks",
+   "exampleWord": "fox",
+   "picture": "🦊"
+  },
+  {
+   "id": "y",
+   "glyph": "y",
+   "upper": "Y",
+   "name": "why",
+   "sound": "/y/",
+   "soundSpeak": "yuh",
+   "exampleWord": "yak",
+   "picture": "🐂"
+  },
+  {
+   "id": "z",
+   "glyph": "z",
+   "upper": "Z",
+   "name": "zee",
+   "sound": "/z/",
+   "soundSpeak": "zzz",
+   "exampleWord": "zero",
+   "picture": "0️⃣"
+  },
+  {
+   "id": "q",
+   "glyph": "q",
+   "upper": "Q",
+   "name": "cue",
+   "sound": "/kw/",
+   "soundSpeak": "kwuh",
+   "exampleWord": "queen",
+   "picture": "👑"
+  }
+ ],
+ "words": [
+  {
+   "id": "nap",
+   "text": "nap",
+   "picture": "😴",
+   "letters": [
+    "n",
+    "a",
+    "p"
+   ]
+  },
+  {
+   "id": "pin",
+   "text": "pin",
+   "picture": "📌",
+   "letters": [
+    "p",
+    "i",
+    "n"
+   ]
+  },
+  {
+   "id": "tap",
+   "text": "tap",
+   "picture": "🚰",
+   "letters": [
+    "t",
+    "a",
+    "p"
+   ]
+  },
+  {
+   "id": "ant",
+   "text": "ant",
+   "picture": "🐜",
+   "letters": [
+    "a",
+    "n",
+    "t"
+   ]
+  },
+  {
+   "id": "map",
+   "text": "map",
+   "picture": "🗺️",
+   "letters": [
+    "m",
+    "a",
+    "p"
+   ]
+  },
+  {
+   "id": "pan",
+   "text": "pan",
+   "picture": "🍳",
+   "letters": [
+    "p",
+    "a",
+    "n"
+   ]
+  },
+  {
+   "id": "dog",
+   "text": "dog",
+   "picture": "🐶",
+   "letters": [
+    "d",
+    "o",
+    "g"
+   ]
+  },
+  {
+   "id": "cat",
+   "text": "cat",
+   "picture": "🐱",
+   "letters": [
+    "c",
+    "a",
+    "t"
+   ]
+  },
+  {
+   "id": "pig",
+   "text": "pig",
+   "picture": "🐷",
+   "letters": [
+    "p",
+    "i",
+    "g"
+   ]
+  },
+  {
+   "id": "sun",
+   "text": "sun",
+   "picture": "☀️",
+   "letters": [
+    "s",
+    "u",
+    "n"
+   ]
+  },
+  {
+   "id": "hat",
+   "text": "hat",
+   "picture": "🎩",
+   "letters": [
+    "h",
+    "a",
+    "t"
+   ]
+  },
+  {
+   "id": "bed",
+   "text": "bed",
+   "picture": "🛏️",
+   "letters": [
+    "b",
+    "e",
+    "d"
+   ]
+  },
+  {
+   "id": "cup",
+   "text": "cup",
+   "picture": "☕",
+   "letters": [
+    "c",
+    "u",
+    "p"
+   ]
+  },
+  {
+   "id": "hen",
+   "text": "hen",
+   "picture": "🐔",
+   "letters": [
+    "h",
+    "e",
+    "n"
+   ]
+  },
+  {
+   "id": "box",
+   "text": "box",
+   "picture": "📦",
+   "letters": [
+    "b",
+    "o",
+    "x"
+   ]
+  },
+  {
+   "id": "pen",
+   "text": "pen",
+   "picture": "🖊️",
+   "letters": [
+    "p",
+    "e",
+    "n"
+   ]
+  },
+  {
+   "id": "bat",
+   "text": "bat",
+   "picture": "🦇",
+   "letters": [
+    "b",
+    "a",
+    "t"
+   ]
+  },
+  {
+   "id": "jam",
+   "text": "jam",
+   "picture": "🍯",
+   "letters": [
+    "j",
+    "a",
+    "m"
+   ]
+  },
+  {
+   "id": "web",
+   "text": "web",
+   "picture": "🕸️",
+   "letters": [
+    "w",
+    "e",
+    "b"
+   ]
+  },
+  {
+   "id": "van",
+   "text": "van",
+   "picture": "🚐",
+   "letters": [
+    "v",
+    "a",
+    "n"
+   ]
+  },
+  {
+   "id": "lip",
+   "text": "lip",
+   "picture": "👄",
+   "letters": [
+    "l",
+    "i",
+    "p"
+   ]
+  },
+  {
+   "id": "net",
+   "text": "net",
+   "picture": "🥅",
+   "letters": [
+    "n",
+    "e",
+    "t"
+   ]
+  },
+  {
+   "id": "bus",
+   "text": "bus",
+   "picture": "🚌",
+   "letters": [
+    "b",
+    "u",
+    "s"
+   ]
+  },
+  {
+   "id": "fox",
+   "text": "fox",
+   "picture": "🦊",
+   "letters": [
+    "f",
+    "o",
+    "x"
+   ]
+  },
+  {
+   "id": "egg",
+   "text": "egg",
+   "picture": "🥚",
+   "letters": [
+    "e",
+    "g",
+    "g"
+   ]
+  },
+  {
+   "id": "bug",
+   "text": "bug",
+   "picture": "🐛",
+   "letters": [
+    "b",
+    "u",
+    "g"
+   ]
+  },
+  {
+   "id": "nut",
+   "text": "nut",
+   "picture": "🥜",
+   "letters": [
+    "n",
+    "u",
+    "t"
+   ]
+  },
+  {
+   "id": "jet",
+   "text": "jet",
+   "picture": "✈️",
+   "letters": [
+    "j",
+    "e",
+    "t"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "text": "A cat sat.",
+   "picture": "🐱"
+  },
+  {
+   "id": "s2",
+   "text": "The dog is on a mat.",
+   "picture": "🐶"
+  },
+  {
+   "id": "s3",
+   "text": "A pig is in the mud.",
+   "picture": "🐷"
+  },
+  {
+   "id": "s4",
+   "text": "The sun is up.",
+   "picture": "☀️"
+  },
+  {
+   "id": "s5",
+   "text": "A hen and a fox.",
+   "picture": "🐔"
+  },
+  {
+   "id": "s6",
+   "text": "A bug is on a lip.",
+   "picture": "🐛"
+  },
+  {
+   "id": "s7",
+   "text": "The fox has a box.",
+   "picture": "🦊"
+  },
+  {
+   "id": "s8",
+   "text": "Dad has a red cap.",
+   "picture": "👒"
+  }
+ ],
+ "stories": [
+  {
+   "id": "pip-the-pup",
+   "title": "Pip the Pup",
+   "cover": "🐶",
+   "pages": [
+    {
+     "text": "Pip is a pup.",
+     "picture": "🐶"
+    },
+    {
+     "text": "Pip has a red cap.",
+     "picture": "👒"
+    },
+    {
+     "text": "Pip runs to a big log.",
+     "picture": "🌲"
+    },
+    {
+     "text": "A cat sits on the log.",
+     "picture": "🐱"
+    },
+    {
+     "text": "Pip and the cat nap in the sun.",
+     "picture": "☀️"
+    },
+    {
+     "text": "Pip is glad.",
+     "picture": "😊"
+    }
+   ],
+   "question": {
+    "prompt": "Who sits on the log?",
+    "options": [
+     {
+      "picture": "🐱",
+      "label": "cat"
+     },
+     {
+      "picture": "🐷",
+      "label": "pig"
+     },
+     {
+      "picture": "🐔",
+      "label": "hen"
+     }
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "sam-and-the-bug",
+   "title": "Sam and the Bug",
+   "cover": "🐛",
+   "pages": [
+    {
+     "text": "Sam has a net.",
+     "picture": "🥅"
+    },
+    {
+     "text": "A big bug sits on a twig.",
+     "picture": "🐛"
+    },
+    {
+     "text": "Sam gets his net.",
+     "picture": "👦"
+    },
+    {
+     "text": "The bug hops up and off!",
+     "picture": "🐛"
+    },
+    {
+     "text": "Sam lets the bug go.",
+     "picture": "👋"
+    },
+    {
+     "text": "The bug is glad and so is Sam.",
+     "picture": "😊"
+    }
+   ],
+   "question": {
+    "prompt": "What does Sam have?",
+    "options": [
+     {
+      "picture": "🥅",
+      "label": "net"
+     },
+     {
+      "picture": "🎩",
+      "label": "hat"
+     },
+     {
+      "picture": "📦",
+      "label": "box"
+     }
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "max-in-a-box",
+   "title": "Max in a Box",
+   "cover": "🦊",
+   "pages": [
+    {
+     "text": "Max the fox has a big box.",
+     "picture": "📦"
+    },
+    {
+     "text": "Max hops in the box.",
+     "picture": "🦊"
+    },
+    {
+     "text": "The box tips and rolls!",
+     "picture": "🌀"
+    },
+    {
+     "text": "Max lands in the mud.",
+     "picture": "💦"
+    },
+    {
+     "text": "Max sits up and grins.",
+     "picture": "😁"
+    },
+    {
+     "text": "\"Let us go again!\" said Max.",
+     "picture": "🎉"
+    }
+   ],
+   "question": {
+    "prompt": "Where does Max land?",
+    "options": [
+     {
+      "picture": "💦",
+      "label": "mud"
+     },
+     {
+      "picture": "🛏️",
+      "label": "bed"
+     },
+     {
+      "picture": "🚌",
+      "label": "bus"
+     }
+    ],
+    "answer": 0
+   }
+  }
+ ]
+}

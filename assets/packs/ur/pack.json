@@ -1,0 +1,1129 @@
+{
+ "schemaVersion": 1,
+ "id": "ur",
+ "name": "Urdu",
+ "nativeName": "اردو",
+ "direction": "rtl",
+ "ttsLocale": "ur-PK",
+ "fontFamily": "NotoNastaliqUrdu",
+ "hasLetterForms": true,
+ "unitSize": 4,
+ "sightWords": [
+  "ہے",
+  "یہ",
+  "کے",
+  "کا",
+  "کی",
+  "میں",
+  "سے",
+  "پاس",
+  "نے",
+  "تھا",
+  "تھی"
+ ],
+ "letters": [
+  {
+   "id": "alif",
+   "glyph": "ا",
+   "name": "الف",
+   "sound": "اَ",
+   "soundSpeak": "اَ",
+   "exampleWord": "انگور",
+   "picture": "🍇",
+   "joins": false,
+   "forms": {
+    "isolated": "ا",
+    "initial": "ا",
+    "medial": "ـا",
+    "final": "ـا"
+   }
+  },
+  {
+   "id": "be",
+   "glyph": "ب",
+   "name": "بے",
+   "sound": "بَ",
+   "soundSpeak": "بَ",
+   "exampleWord": "بلی",
+   "picture": "🐱",
+   "joins": true,
+   "forms": {
+    "isolated": "ب",
+    "initial": "بـ",
+    "medial": "ـبـ",
+    "final": "ـب"
+   }
+  },
+  {
+   "id": "pe",
+   "glyph": "پ",
+   "name": "پے",
+   "sound": "پَ",
+   "soundSpeak": "پَ",
+   "exampleWord": "پانی",
+   "picture": "💧",
+   "joins": true,
+   "forms": {
+    "isolated": "پ",
+    "initial": "پـ",
+    "medial": "ـپـ",
+    "final": "ـپ"
+   }
+  },
+  {
+   "id": "te",
+   "glyph": "ت",
+   "name": "تے",
+   "sound": "تَ",
+   "soundSpeak": "تَ",
+   "exampleWord": "تتلی",
+   "picture": "🦋",
+   "joins": true,
+   "forms": {
+    "isolated": "ت",
+    "initial": "تـ",
+    "medial": "ـتـ",
+    "final": "ـت"
+   }
+  },
+  {
+   "id": "tte",
+   "glyph": "ٹ",
+   "name": "ٹے",
+   "sound": "ٹَ",
+   "soundSpeak": "ٹَ",
+   "exampleWord": "ٹماٹر",
+   "picture": "🍅",
+   "joins": true,
+   "forms": {
+    "isolated": "ٹ",
+    "initial": "ٹـ",
+    "medial": "ـٹـ",
+    "final": "ـٹ"
+   }
+  },
+  {
+   "id": "se",
+   "glyph": "ث",
+   "name": "ثے",
+   "sound": "ثَ",
+   "soundSpeak": "ثَ",
+   "exampleWord": "ثمر",
+   "picture": "🍒",
+   "joins": true,
+   "forms": {
+    "isolated": "ث",
+    "initial": "ثـ",
+    "medial": "ـثـ",
+    "final": "ـث"
+   }
+  },
+  {
+   "id": "jim",
+   "glyph": "ج",
+   "name": "جیم",
+   "sound": "جَ",
+   "soundSpeak": "جَ",
+   "exampleWord": "جہاز",
+   "picture": "✈️",
+   "joins": true,
+   "forms": {
+    "isolated": "ج",
+    "initial": "جـ",
+    "medial": "ـجـ",
+    "final": "ـج"
+   }
+  },
+  {
+   "id": "che",
+   "glyph": "چ",
+   "name": "چے",
+   "sound": "چَ",
+   "soundSpeak": "چَ",
+   "exampleWord": "چاند",
+   "picture": "🌙",
+   "joins": true,
+   "forms": {
+    "isolated": "چ",
+    "initial": "چـ",
+    "medial": "ـچـ",
+    "final": "ـچ"
+   }
+  },
+  {
+   "id": "bari-he",
+   "glyph": "ح",
+   "name": "بڑی حے",
+   "sound": "حَ",
+   "soundSpeak": "حَ",
+   "exampleWord": "حلوہ",
+   "picture": "🍮",
+   "joins": true,
+   "forms": {
+    "isolated": "ح",
+    "initial": "حـ",
+    "medial": "ـحـ",
+    "final": "ـح"
+   }
+  },
+  {
+   "id": "khe",
+   "glyph": "خ",
+   "name": "خے",
+   "sound": "خَ",
+   "soundSpeak": "خَ",
+   "exampleWord": "خرگوش",
+   "picture": "🐰",
+   "joins": true,
+   "forms": {
+    "isolated": "خ",
+    "initial": "خـ",
+    "medial": "ـخـ",
+    "final": "ـخ"
+   }
+  },
+  {
+   "id": "dal",
+   "glyph": "د",
+   "name": "دال",
+   "sound": "دَ",
+   "soundSpeak": "دَ",
+   "exampleWord": "دودھ",
+   "picture": "🥛",
+   "joins": false,
+   "forms": {
+    "isolated": "د",
+    "initial": "د",
+    "medial": "ـد",
+    "final": "ـد"
+   }
+  },
+  {
+   "id": "ddal",
+   "glyph": "ڈ",
+   "name": "ڈال",
+   "sound": "ڈَ",
+   "soundSpeak": "ڈَ",
+   "exampleWord": "ڈبہ",
+   "picture": "📦",
+   "joins": false,
+   "forms": {
+    "isolated": "ڈ",
+    "initial": "ڈ",
+    "medial": "ـڈ",
+    "final": "ـڈ"
+   }
+  },
+  {
+   "id": "zal",
+   "glyph": "ذ",
+   "name": "ذال",
+   "sound": "ذَ",
+   "soundSpeak": "ذَ",
+   "exampleWord": "ذائقہ",
+   "picture": "👅",
+   "joins": false,
+   "forms": {
+    "isolated": "ذ",
+    "initial": "ذ",
+    "medial": "ـذ",
+    "final": "ـذ"
+   }
+  },
+  {
+   "id": "re",
+   "glyph": "ر",
+   "name": "رے",
+   "sound": "رَ",
+   "soundSpeak": "رَ",
+   "exampleWord": "ریل",
+   "picture": "🚂",
+   "joins": false,
+   "forms": {
+    "isolated": "ر",
+    "initial": "ر",
+    "medial": "ـر",
+    "final": "ـر"
+   }
+  },
+  {
+   "id": "rre",
+   "glyph": "ڑ",
+   "name": "ڑے",
+   "sound": "ڑ",
+   "soundSpeak": "ڑ",
+   "exampleWord": "پہاڑ",
+   "picture": "⛰️",
+   "joins": false,
+   "forms": {
+    "isolated": "ڑ",
+    "initial": "ڑ",
+    "medial": "ـڑ",
+    "final": "ـڑ"
+   }
+  },
+  {
+   "id": "ze",
+   "glyph": "ز",
+   "name": "زے",
+   "sound": "زَ",
+   "soundSpeak": "زَ",
+   "exampleWord": "زمین",
+   "picture": "🌍",
+   "joins": false,
+   "forms": {
+    "isolated": "ز",
+    "initial": "ز",
+    "medial": "ـز",
+    "final": "ـز"
+   }
+  },
+  {
+   "id": "zhe",
+   "glyph": "ژ",
+   "name": "ژے",
+   "sound": "ژَ",
+   "soundSpeak": "ژَ",
+   "exampleWord": "ژالہ",
+   "picture": "🌨️",
+   "joins": false,
+   "forms": {
+    "isolated": "ژ",
+    "initial": "ژ",
+    "medial": "ـژ",
+    "final": "ـژ"
+   }
+  },
+  {
+   "id": "sin",
+   "glyph": "س",
+   "name": "سین",
+   "sound": "سَ",
+   "soundSpeak": "سَ",
+   "exampleWord": "سیب",
+   "picture": "🍎",
+   "joins": true,
+   "forms": {
+    "isolated": "س",
+    "initial": "سـ",
+    "medial": "ـسـ",
+    "final": "ـس"
+   }
+  },
+  {
+   "id": "shin",
+   "glyph": "ش",
+   "name": "شین",
+   "sound": "شَ",
+   "soundSpeak": "شَ",
+   "exampleWord": "شیر",
+   "picture": "🦁",
+   "joins": true,
+   "forms": {
+    "isolated": "ش",
+    "initial": "شـ",
+    "medial": "ـشـ",
+    "final": "ـش"
+   }
+  },
+  {
+   "id": "swad",
+   "glyph": "ص",
+   "name": "صاد",
+   "sound": "صَ",
+   "soundSpeak": "صَ",
+   "exampleWord": "صبح",
+   "picture": "🌅",
+   "joins": true,
+   "forms": {
+    "isolated": "ص",
+    "initial": "صـ",
+    "medial": "ـصـ",
+    "final": "ـص"
+   }
+  },
+  {
+   "id": "zwad",
+   "glyph": "ض",
+   "name": "ضاد",
+   "sound": "ضَ",
+   "soundSpeak": "ضَ",
+   "exampleWord": "ضرب",
+   "picture": "✖️",
+   "joins": true,
+   "forms": {
+    "isolated": "ض",
+    "initial": "ضـ",
+    "medial": "ـضـ",
+    "final": "ـض"
+   }
+  },
+  {
+   "id": "toe",
+   "glyph": "ط",
+   "name": "طوئے",
+   "sound": "طَ",
+   "soundSpeak": "طَ",
+   "exampleWord": "طبلہ",
+   "picture": "🥁",
+   "joins": true,
+   "forms": {
+    "isolated": "ط",
+    "initial": "طـ",
+    "medial": "ـطـ",
+    "final": "ـط"
+   }
+  },
+  {
+   "id": "zoe",
+   "glyph": "ظ",
+   "name": "ظوئے",
+   "sound": "ظَ",
+   "soundSpeak": "ظَ",
+   "exampleWord": "ظرف",
+   "picture": "✉️",
+   "joins": true,
+   "forms": {
+    "isolated": "ظ",
+    "initial": "ظـ",
+    "medial": "ـظـ",
+    "final": "ـظ"
+   }
+  },
+  {
+   "id": "ain",
+   "glyph": "ع",
+   "name": "عین",
+   "sound": "عَ",
+   "soundSpeak": "عَ",
+   "exampleWord": "عینک",
+   "picture": "👓",
+   "joins": true,
+   "forms": {
+    "isolated": "ع",
+    "initial": "عـ",
+    "medial": "ـعـ",
+    "final": "ـع"
+   }
+  },
+  {
+   "id": "ghain",
+   "glyph": "غ",
+   "name": "غین",
+   "sound": "غَ",
+   "soundSpeak": "غَ",
+   "exampleWord": "غبارہ",
+   "picture": "🎈",
+   "joins": true,
+   "forms": {
+    "isolated": "غ",
+    "initial": "غـ",
+    "medial": "ـغـ",
+    "final": "ـغ"
+   }
+  },
+  {
+   "id": "fe",
+   "glyph": "ف",
+   "name": "فے",
+   "sound": "فَ",
+   "soundSpeak": "فَ",
+   "exampleWord": "فوارہ",
+   "picture": "⛲",
+   "joins": true,
+   "forms": {
+    "isolated": "ف",
+    "initial": "فـ",
+    "medial": "ـفـ",
+    "final": "ـف"
+   }
+  },
+  {
+   "id": "qaf",
+   "glyph": "ق",
+   "name": "قاف",
+   "sound": "قَ",
+   "soundSpeak": "قَ",
+   "exampleWord": "قلم",
+   "picture": "🖊️",
+   "joins": true,
+   "forms": {
+    "isolated": "ق",
+    "initial": "قـ",
+    "medial": "ـقـ",
+    "final": "ـق"
+   }
+  },
+  {
+   "id": "kaf",
+   "glyph": "ک",
+   "name": "کاف",
+   "sound": "کَ",
+   "soundSpeak": "کَ",
+   "exampleWord": "کتا",
+   "picture": "🐕",
+   "joins": true,
+   "forms": {
+    "isolated": "ک",
+    "initial": "کـ",
+    "medial": "ـکـ",
+    "final": "ـک"
+   }
+  },
+  {
+   "id": "gaf",
+   "glyph": "گ",
+   "name": "گاف",
+   "sound": "گَ",
+   "soundSpeak": "گَ",
+   "exampleWord": "گائے",
+   "picture": "🐄",
+   "joins": true,
+   "forms": {
+    "isolated": "گ",
+    "initial": "گـ",
+    "medial": "ـگـ",
+    "final": "ـگ"
+   }
+  },
+  {
+   "id": "lam",
+   "glyph": "ل",
+   "name": "لام",
+   "sound": "لَ",
+   "soundSpeak": "لَ",
+   "exampleWord": "لڑکا",
+   "picture": "👦",
+   "joins": true,
+   "forms": {
+    "isolated": "ل",
+    "initial": "لـ",
+    "medial": "ـلـ",
+    "final": "ـل"
+   }
+  },
+  {
+   "id": "mim",
+   "glyph": "م",
+   "name": "میم",
+   "sound": "مَ",
+   "soundSpeak": "مَ",
+   "exampleWord": "مچھلی",
+   "picture": "🐟",
+   "joins": true,
+   "forms": {
+    "isolated": "م",
+    "initial": "مـ",
+    "medial": "ـمـ",
+    "final": "ـم"
+   }
+  },
+  {
+   "id": "nun",
+   "glyph": "ن",
+   "name": "نون",
+   "sound": "نَ",
+   "soundSpeak": "نَ",
+   "exampleWord": "ناک",
+   "picture": "👃",
+   "joins": true,
+   "forms": {
+    "isolated": "ن",
+    "initial": "نـ",
+    "medial": "ـنـ",
+    "final": "ـن"
+   }
+  },
+  {
+   "id": "wao",
+   "glyph": "و",
+   "name": "واؤ",
+   "sound": "وَ",
+   "soundSpeak": "وَ",
+   "exampleWord": "وقت",
+   "picture": "⏰",
+   "joins": false,
+   "forms": {
+    "isolated": "و",
+    "initial": "و",
+    "medial": "ـو",
+    "final": "ـو"
+   }
+  },
+  {
+   "id": "choti-he",
+   "glyph": "ہ",
+   "name": "چھوٹی ہے",
+   "sound": "ہَ",
+   "soundSpeak": "ہَ",
+   "exampleWord": "ہاتھی",
+   "picture": "🐘",
+   "joins": true,
+   "forms": {
+    "isolated": "ہ",
+    "initial": "ہـ",
+    "medial": "ـہـ",
+    "final": "ـہ"
+   }
+  },
+  {
+   "id": "do-chashmi-he",
+   "glyph": "ھ",
+   "name": "دو چشمی ہے",
+   "sound": "بھ",
+   "soundSpeak": "بھ",
+   "exampleWord": "بھالو",
+   "picture": "🐻",
+   "joins": true,
+   "forms": {
+    "isolated": "ھ",
+    "initial": "ھـ",
+    "medial": "ـھـ",
+    "final": "ـھ"
+   }
+  },
+  {
+   "id": "hamza",
+   "glyph": "ء",
+   "name": "ہمزہ",
+   "sound": "ء",
+   "soundSpeak": "ء",
+   "exampleWord": "دائرہ",
+   "picture": "⭕",
+   "joins": false,
+   "forms": {
+    "isolated": "ء",
+    "initial": "ء",
+    "medial": "ـء",
+    "final": "ـء"
+   }
+  },
+  {
+   "id": "choti-ye",
+   "glyph": "ی",
+   "name": "چھوٹی یے",
+   "sound": "یَ",
+   "soundSpeak": "یَ",
+   "exampleWord": "چابی",
+   "picture": "🔑",
+   "joins": true,
+   "forms": {
+    "isolated": "ی",
+    "initial": "یـ",
+    "medial": "ـیـ",
+    "final": "ـی"
+   }
+  },
+  {
+   "id": "bari-ye",
+   "glyph": "ے",
+   "name": "بڑی یے",
+   "sound": "ے",
+   "soundSpeak": "ے",
+   "exampleWord": "پتے",
+   "picture": "🍃",
+   "joins": false,
+   "forms": {
+    "isolated": "ے",
+    "initial": "ے",
+    "medial": "ـے",
+    "final": "ـے"
+   }
+  }
+ ],
+ "words": [
+  {
+   "id": "w1",
+   "text": "بلی",
+   "picture": "🐱",
+   "letters": [
+    "be",
+    "lam",
+    "choti-ye"
+   ]
+  },
+  {
+   "id": "w2",
+   "text": "گھر",
+   "picture": "🏠",
+   "letters": [
+    "gaf",
+    "do-chashmi-he",
+    "re"
+   ]
+  },
+  {
+   "id": "w3",
+   "text": "کتا",
+   "picture": "🐕",
+   "letters": [
+    "kaf",
+    "te",
+    "alif"
+   ]
+  },
+  {
+   "id": "w4",
+   "text": "سیب",
+   "picture": "🍎",
+   "letters": [
+    "sin",
+    "choti-ye",
+    "be"
+   ]
+  },
+  {
+   "id": "w5",
+   "text": "چاند",
+   "picture": "🌙",
+   "letters": [
+    "che",
+    "alif",
+    "nun",
+    "dal"
+   ]
+  },
+  {
+   "id": "w6",
+   "text": "پانی",
+   "picture": "💧",
+   "letters": [
+    "pe",
+    "alif",
+    "nun",
+    "choti-ye"
+   ]
+  },
+  {
+   "id": "w7",
+   "text": "دودھ",
+   "picture": "🥛",
+   "letters": [
+    "dal",
+    "wao",
+    "dal",
+    "do-chashmi-he"
+   ]
+  },
+  {
+   "id": "w8",
+   "text": "سانپ",
+   "picture": "🐍",
+   "letters": [
+    "sin",
+    "alif",
+    "nun",
+    "pe"
+   ]
+  },
+  {
+   "id": "w9",
+   "text": "شیر",
+   "picture": "🦁",
+   "letters": [
+    "shin",
+    "choti-ye",
+    "re"
+   ]
+  },
+  {
+   "id": "w10",
+   "text": "ناک",
+   "picture": "👃",
+   "letters": [
+    "nun",
+    "alif",
+    "kaf"
+   ]
+  },
+  {
+   "id": "w11",
+   "text": "کان",
+   "picture": "👂",
+   "letters": [
+    "kaf",
+    "alif",
+    "nun"
+   ]
+  },
+  {
+   "id": "w12",
+   "text": "ہاتھ",
+   "picture": "✋",
+   "letters": [
+    "choti-he",
+    "alif",
+    "te",
+    "do-chashmi-he"
+   ]
+  },
+  {
+   "id": "w13",
+   "text": "کیلا",
+   "picture": "🍌",
+   "letters": [
+    "kaf",
+    "choti-ye",
+    "lam",
+    "alif"
+   ]
+  },
+  {
+   "id": "w14",
+   "text": "انڈا",
+   "picture": "🥚",
+   "letters": [
+    "alif",
+    "nun",
+    "ddal",
+    "alif"
+   ]
+  },
+  {
+   "id": "w15",
+   "text": "مچھلی",
+   "picture": "🐟",
+   "letters": [
+    "mim",
+    "che",
+    "do-chashmi-he",
+    "lam",
+    "choti-ye"
+   ]
+  },
+  {
+   "id": "w16",
+   "text": "بکری",
+   "picture": "🐐",
+   "letters": [
+    "be",
+    "kaf",
+    "re",
+    "choti-ye"
+   ]
+  },
+  {
+   "id": "w17",
+   "text": "گاڑی",
+   "picture": "🚗",
+   "letters": [
+    "gaf",
+    "alif",
+    "rre",
+    "choti-ye"
+   ]
+  },
+  {
+   "id": "w18",
+   "text": "کتاب",
+   "picture": "📖",
+   "letters": [
+    "kaf",
+    "te",
+    "alif",
+    "be"
+   ]
+  },
+  {
+   "id": "w19",
+   "text": "پھول",
+   "picture": "🌸",
+   "letters": [
+    "pe",
+    "do-chashmi-he",
+    "wao",
+    "lam"
+   ]
+  },
+  {
+   "id": "w20",
+   "text": "درخت",
+   "picture": "🌳",
+   "letters": [
+    "dal",
+    "re",
+    "khe",
+    "te"
+   ]
+  },
+  {
+   "id": "w21",
+   "text": "بادل",
+   "picture": "☁️",
+   "letters": [
+    "be",
+    "alif",
+    "dal",
+    "lam"
+   ]
+  },
+  {
+   "id": "w22",
+   "text": "سورج",
+   "picture": "☀️",
+   "letters": [
+    "sin",
+    "wao",
+    "re",
+    "jim"
+   ]
+  },
+  {
+   "id": "w23",
+   "text": "چڑیا",
+   "picture": "🐦",
+   "letters": [
+    "che",
+    "rre",
+    "choti-ye",
+    "alif"
+   ]
+  },
+  {
+   "id": "w24",
+   "text": "تارا",
+   "picture": "⭐",
+   "letters": [
+    "te",
+    "alif",
+    "re",
+    "alif"
+   ]
+  },
+  {
+   "id": "w25",
+   "text": "گیند",
+   "picture": "⚽",
+   "letters": [
+    "gaf",
+    "choti-ye",
+    "nun",
+    "dal"
+   ]
+  },
+  {
+   "id": "w26",
+   "text": "ٹوپی",
+   "picture": "👒",
+   "letters": [
+    "tte",
+    "wao",
+    "pe",
+    "choti-ye"
+   ]
+  },
+  {
+   "id": "w27",
+   "text": "جوتا",
+   "picture": "👟",
+   "letters": [
+    "jim",
+    "wao",
+    "te",
+    "alif"
+   ]
+  },
+  {
+   "id": "w28",
+   "text": "اونٹ",
+   "picture": "🐪",
+   "letters": [
+    "alif",
+    "wao",
+    "nun",
+    "tte"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "text": "یہ بلی ہے۔",
+   "picture": "🐱"
+  },
+  {
+   "id": "s2",
+   "text": "چاند چمک رہا ہے۔",
+   "picture": "🌙"
+  },
+  {
+   "id": "s3",
+   "text": "علی کے پاس گیند ہے۔",
+   "picture": "⚽"
+  },
+  {
+   "id": "s4",
+   "text": "پھول بہت پیارا ہے۔",
+   "picture": "🌸"
+  },
+  {
+   "id": "s5",
+   "text": "مچھلی پانی میں ہے۔",
+   "picture": "🐟"
+  },
+  {
+   "id": "s6",
+   "text": "سورج نکل آیا۔",
+   "picture": "☀️"
+  },
+  {
+   "id": "s7",
+   "text": "بکری گھاس کھاتی ہے۔",
+   "picture": "🐐"
+  },
+  {
+   "id": "s8",
+   "text": "یہ میری کتاب ہے۔",
+   "picture": "📖"
+  }
+ ],
+ "stories": [
+  {
+   "id": "mina-the-sparrow",
+   "title": "ننھی چڑیا",
+   "cover": "🐦",
+   "pages": [
+    {
+     "text": "ایک ننھی چڑیا تھی۔",
+     "picture": "🐦"
+    },
+    {
+     "text": "چڑیا کا نام مینا تھا۔",
+     "picture": "💛"
+    },
+    {
+     "text": "مینا روز صبح گانا گاتی تھی۔",
+     "picture": "🎶"
+    },
+    {
+     "text": "ایک دن بادل آئے اور بارش ہوئی۔",
+     "picture": "🌧️"
+    },
+    {
+     "text": "مینا نے پتوں کے نیچے آرام کیا۔",
+     "picture": "🍃"
+    },
+    {
+     "text": "دھوپ نکلی تو مینا پھر خوشی سے گانے لگی۔",
+     "picture": "☀️"
+    }
+   ],
+   "question": {
+    "prompt": "بارش میں مینا کہاں گئی؟",
+    "options": [
+     {
+      "picture": "🍃",
+      "label": "پتوں کے نیچے"
+     },
+     {
+      "picture": "🏠",
+      "label": "گھر میں"
+     },
+     {
+      "picture": "🚗",
+      "label": "گاڑی میں"
+     }
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "alis-ball",
+   "title": "علی کی گیند",
+   "cover": "⚽",
+   "pages": [
+    {
+     "text": "علی کے پاس ایک لال گیند ہے۔",
+     "picture": "⚽"
+    },
+    {
+     "text": "علی باغ میں گیند سے کھیلتا ہے۔",
+     "picture": "🌳"
+    },
+    {
+     "text": "گیند اچھل کر جھاڑی میں چلی گئی۔",
+     "picture": "🌿"
+    },
+    {
+     "text": "ایک بلی نے گیند ڈھونڈ لی۔",
+     "picture": "🐱"
+    },
+    {
+     "text": "علی نے بلی کا شکریہ ادا کیا۔",
+     "picture": "😊"
+    },
+    {
+     "text": "اب دونوں مل کر کھیلتے ہیں۔",
+     "picture": "🎉"
+    }
+   ],
+   "question": {
+    "prompt": "گیند کس نے ڈھونڈی؟",
+    "options": [
+     {
+      "picture": "🐱",
+      "label": "بلی"
+     },
+     {
+      "picture": "🐕",
+      "label": "کتا"
+     },
+     {
+      "picture": "🐦",
+      "label": "چڑیا"
+     }
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "moon-and-stars",
+   "title": "چاند اور تارے",
+   "cover": "🌙",
+   "pages": [
+    {
+     "text": "رات کو آسمان پر چاند نکلا۔",
+     "picture": "🌙"
+    },
+    {
+     "text": "چاند کے ساتھ بہت سے تارے تھے۔",
+     "picture": "✨"
+    },
+    {
+     "text": "ایک چھوٹا تارا بہت شرمیلا تھا۔",
+     "picture": "⭐"
+    },
+    {
+     "text": "چاند نے کہا، تم بھی چمکو!",
+     "picture": "🌙"
+    },
+    {
+     "text": "چھوٹا تارا مسکرایا اور چمکنے لگا۔",
+     "picture": "🌟"
+    },
+    {
+     "text": "سارا آسمان روشن ہو گیا۔",
+     "picture": "🌌"
+    }
+   ],
+   "question": {
+    "prompt": "شرمیلا کون تھا؟",
+    "options": [
+     {
+      "picture": "⭐",
+      "label": "چھوٹا تارا"
+     },
+     {
+      "picture": "🌙",
+      "label": "چاند"
+     },
+     {
+      "picture": "☀️",
+      "label": "سورج"
+     }
+    ],
+    "answer": 0
+   }
+  }
+ ]
+}
