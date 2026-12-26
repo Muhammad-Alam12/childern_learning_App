@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:harf/features/explore/deen_data.dart';
 import 'package:harf/features/explore/deen_screens.dart';
 import 'package:harf/features/explore/quiz.dart';
+import 'package:harf/features/explore/quran_data.dart';
 import 'package:harf/features/home/home_screen.dart';
 
 import '../helpers.dart';
@@ -57,6 +58,41 @@ void main() {
       expect(ba.first.$1, 'ب$fatha');
     });
 
+    test('Qaida has 8 lessons, all with items', () {
+      final ls = qaidaLessons();
+      expect(ls.length, 8);
+      for (final l in ls) {
+        expect(l.items, isNotEmpty, reason: l.id);
+      }
+      final tanween = ls.firstWhere((l) => l.id == 'tanween');
+      expect(tanween.items.take(3).map((i) => i.$2), ['ban', 'bin', 'bun']);
+    });
+
+    test('12 short surahs, every one opens with Bismillah, ayat have meanings', () {
+      expect(surahs.length, 12);
+      for (final sr in surahs) {
+        expect(sr.ayat.first, same(bismillah), reason: sr.nameEn);
+        for (final a in sr.ayat) {
+          expect(a.en, isNotEmpty);
+          expect(a.ur, isNotEmpty);
+          for (final w in a.words) {
+            expect(a.arabic.contains(w.$1) || w.$1.contains(' '), isTrue, reason: '${sr.nameEn}: ${w.$1}');
+          }
+        }
+      }
+      final fatiha = surahs.firstWhere((s) => s.number == 1);
+      expect(fatiha.ayat.length, 7);
+      expect(fatiha.hasWords, isTrue);
+      expect(surahs.firstWhere((s) => s.number == 112).ayat.length, 5);
+    });
+
+    test('important people: 14 Masoomeen for Shia, companions for Sunni', () {
+      expect(importantPeople(shia).length, 14);
+      expect(importantPeople(shia).last.en, contains('twelfth Imam'));
+      expect(importantPeople(sunni).length, 10);
+      expect(moreDuas.length, greaterThanOrEqualTo(10));
+    });
+
     test('quiz answers are always among the options', () {
       for (final sect in [sunni, shia]) {
         for (final q in deenQuestions(sect)) {
@@ -103,7 +139,7 @@ void main() {
     });
 
     testWidgets('qaida and quiz open', (tester) async {
-      final h = await pumpApp(tester, stateWithChild(languages: ['en']), location: '/explore/deen/qaida');
+      final h = await pumpApp(tester, stateWithChild(languages: ['en']), location: '/explore/deen/qaida/explore');
       await settle(tester, 600);
       expect(find.byKey(const ValueKey('qaida-form-0')), findsOneWidget);
       h.router.go('/explore/deen/quiz');
@@ -122,6 +158,35 @@ void main() {
         await settle(tester, 500);
         expect(find.byType(DeenCardView), findsWidgets, reason: t);
       }
+    });
+
+    testWidgets('qaida lessons, surah word by word, and people open', (tester) async {
+      final h = await pumpApp(tester, stateWithChild(languages: ['en']), location: '/explore/deen/qaida');
+      await settle(tester, 500);
+      expect(find.byKey(const ValueKey('qaida-lesson-tanween')), findsOneWidget);
+      for (final l in qaidaLessons()) {
+        h.router.go('/explore/deen/qaida/${l.id}');
+        await settle(tester, 400);
+        expect(find.byKey(const ValueKey('qaida-item-0')), findsOneWidget, reason: l.id);
+      }
+      h.router.go('/explore/deen/surahs');
+      await settle(tester, 400);
+      expect(find.byKey(const ValueKey('surah-1')), findsOneWidget);
+      h.router.go('/explore/deen/surah/1');
+      await settle(tester, 400);
+      expect(find.byKey(const ValueKey('surah-word-hint')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('word-0-1')));
+      await settle(tester, 400);
+      expect(find.byKey(const ValueKey('surah-word-meaning')), findsOneWidget);
+      expect(find.text('of Allah'), findsOneWidget);
+      for (final sr in surahs) {
+        h.router.go('/explore/deen/surah/${sr.number}');
+        await settle(tester, 300);
+      }
+      h.router.go('/explore/deen/t/people');
+      await settle(tester, 400);
+      expect(find.byType(DeenCardView), findsWidgets);
+      await settle(tester, 2000);
     });
   });
 }

@@ -18,6 +18,22 @@ More: [splash](docs/screenshots/01_splash.png) · [Urdu welcome](docs/screenshot
 [sticker book](docs/screenshots/13_sticker_book.png) · [further along the map](docs/screenshots/14_home_world_map.png) ·
 [meet a letter, Urdu](docs/screenshots/15_meet_letter_ur.png)
 
+## What's new in 1.5: Qaida, Quran and important people (all free)
+
+- **Noorani Qaida in 8 lessons**: the letters, joined shapes, zabar/zer/pesh, tanween, long sounds
+  (madd), sukoon, shadd, and first Quran words. Tap any item to hear it.
+- **12 short surahs** (Al-Fatiha and Al-Asr, then Al-Fil to An-Nas), ayah by ayah with the meaning in
+  Urdu or English. Al-Fatiha, Al-Ikhlas, Al-Kawthar and Al-Asr are **word by word**: tap a word to see
+  and hear its meaning.
+- **13 more duas**: leaving and coming home, masjid, toilet, clothes, mirror, travel, for parents,
+  Rabbana atina, istighfar and sneezing.
+- **Important people**: the 14 Masoomeen for Shia families; the Prophet ﷺ, the four Khulafa-e-Rashideen,
+  Khadija, Aisha, Fatima, Hasan and Husain, and Bilal for Sunni families.
+- Everything is free. Recitation audio will come once a licensed qari recording is available; until
+  then the phone voice reads only meanings and single Qaida sounds.
+
+![Surah word by word](docs/screenshots/31_surah_fatiha.png)
+
 ## What's new in 1.4: My Deen
 
 A gentle Islamic basics corner for young children, inside ABC and 123 (green "My Deen" tile).

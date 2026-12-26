@@ -308,7 +308,12 @@ void main() {
 
   // ---------------------------------------------------------- ABC and 123 corner
   Future<void> explore(WidgetTester tester, String location, String name, {String ui = 'en'}) async {
-    await pumpApp(tester, progressed(ui: ui, langs: ['en', 'ur']), location: location, size: shotSize);
+    await pumpApp(
+      tester,
+      progressed(ui: ui, langs: ['en', 'ur']),
+      location: location,
+      size: shotSize,
+    );
     await settle(tester, 1200);
     for (var i = 0; i < 3; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
@@ -320,16 +325,51 @@ void main() {
 
   testWidgets('16 explore hub', (tester) => explore(tester, '/explore', '16_explore_hub'), skip: !enabled);
   testWidgets('17 English alphabet', (tester) => explore(tester, '/explore/abc/en', '17_alphabet_en'), skip: !enabled);
-  testWidgets('18 Urdu alphabet', (tester) => explore(tester, '/explore/abc/ur', '18_alphabet_ur', ui: 'ur'), skip: !enabled);
+  testWidgets(
+    '18 Urdu alphabet',
+    (tester) => explore(tester, '/explore/abc/ur', '18_alphabet_ur', ui: 'ur'),
+    skip: !enabled,
+  );
   testWidgets('19 letter page', (tester) => explore(tester, '/explore/letter/en/1', '19_letter_page'), skip: !enabled);
   testWidgets('20 test levels', (tester) => explore(tester, '/explore/test/ur/2', '20_test_ur'), skip: !enabled);
   testWidgets('21 numbers', (tester) => explore(tester, '/explore/number/en/5', '21_number'), skip: !enabled);
   testWidgets('22 math game', (tester) => explore(tester, '/explore/mathtest/en/4', '22_math_add'), skip: !enabled);
-  testWidgets('23 memory match', (tester) => explore(tester, '/explore/game/ur/match', '23_memory_match'), skip: !enabled);
-  testWidgets('24 trace one by one', (tester) => explore(tester, '/explore/trace/ur/3', '24_trace_series_ur'), skip: !enabled);
+  testWidgets(
+    '23 memory match',
+    (tester) => explore(tester, '/explore/game/ur/match', '23_memory_match'),
+    skip: !enabled,
+  );
+  testWidgets(
+    '24 trace one by one',
+    (tester) => explore(tester, '/explore/trace/ur/3', '24_trace_series_ur'),
+    skip: !enabled,
+  );
   testWidgets('25 my deen', (tester) => explore(tester, '/explore/deen', '25_deen_choose'), skip: !enabled);
   testWidgets('26 kalima', (tester) => explore(tester, '/explore/deen/t/kalima', '26_deen_kalima'), skip: !enabled);
-  testWidgets('27 duas', (tester) => explore(tester, '/explore/deen/t/duas', '27_deen_duas_ur', ui: 'ur'), skip: !enabled);
+  testWidgets(
+    '27 duas',
+    (tester) => explore(tester, '/explore/deen/t/duas', '27_deen_duas_ur', ui: 'ur'),
+    skip: !enabled,
+  );
   testWidgets('28 qaida', (tester) => explore(tester, '/explore/deen/qaida', '28_deen_qaida'), skip: !enabled);
-  testWidgets('29 wudu game', (tester) => explore(tester, '/explore/deen/wudu-game', '29_deen_wudu_game'), skip: !enabled);
+  testWidgets(
+    '29 wudu game',
+    (tester) => explore(tester, '/explore/deen/wudu-game', '29_deen_wudu_game'),
+    skip: !enabled,
+  );
+  testWidgets(
+    '30 qaida lesson',
+    (tester) => explore(tester, '/explore/deen/qaida/tanween', '30_qaida_tanween'),
+    skip: !enabled,
+  );
+  testWidgets(
+    '31 surah word by word',
+    (tester) => explore(tester, '/explore/deen/surah/1', '31_surah_fatiha'),
+    skip: !enabled,
+  );
+  testWidgets(
+    '32 important people',
+    (tester) => explore(tester, '/explore/deen/t/people', '32_deen_people_ur', ui: 'ur'),
+    skip: !enabled,
+  );
 }

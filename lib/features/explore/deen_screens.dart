@@ -13,6 +13,7 @@ import '../../widgets/ui/components.dart';
 import 'deen_data.dart';
 import 'explore_kit.dart';
 import 'quiz.dart';
+import 'quran_data.dart';
 
 // =================================================================== sect setting
 
@@ -157,7 +158,7 @@ class DeenHubScreen extends ConsumerWidget {
           tile('wudugame', s.wuduGame, '🚿', HarfColors.teal, '/explore/deen/wudu-game'),
           tile('namaz', s.namaz, '🕌', HarfColors.coral, '/explore/deen/t/namaz'),
           tile('duas', s.duas, '🙏', HarfColors.berry, '/explore/deen/t/duas'),
-          tile('surahs', s.surahs, '📖', const Color(0xFF5F3DC4), '/explore/deen/t/surahs'),
+          tile('surahs', s.surahs, '📖', const Color(0xFF5F3DC4), '/explore/deen/surahs'),
           tile('names', s.names, '✨', const Color(0xFFA61E4D), '/explore/deen/t/names'),
           ExploreTile(
             key: const ValueKey('deen-qaida'),
@@ -167,6 +168,7 @@ class DeenHubScreen extends ConsumerWidget {
             color: HarfColors.leaf,
             onTap: () => context.push('/explore/deen/qaida'),
           ),
+          tile('people', s.people, '🌟', HarfColors.teal, '/explore/deen/t/people'),
           tile('adab', s.adab, '❤️', HarfColors.sky, '/explore/deen/t/adab'),
           tile('months', s.months, '🌙', HarfColors.plum, '/explore/deen/t/months'),
           tile('quiz', s.deenQuiz, '🏅', HarfColors.coral, '/explore/deen/quiz'),
@@ -193,6 +195,7 @@ class DeenTopicScreen extends ConsumerWidget {
     'names' => k.s.names,
     'adab' => k.s.adab,
     'months' => k.s.months,
+    'people' => k.s.people,
     _ => k.s.deen,
   };
 
@@ -200,12 +203,18 @@ class DeenTopicScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final k = ExploreKit(ref);
     final sect = _sect(ref);
-    final sections = deenTopic(topic, sect);
+    final sections = topicSections(topic, sect);
     final numbered = topic == 'wudu';
     return ExploreScaffold(
       title: _title(k),
       color: HarfColors.mint,
-      trailing: topic == 'kalima' || topic == 'pillars' || topic == 'wudu' || topic == 'namaz' || topic == 'months'
+      trailing:
+          topic == 'kalima' ||
+              topic == 'pillars' ||
+              topic == 'wudu' ||
+              topic == 'namaz' ||
+              topic == 'months' ||
+              topic == 'people'
           ? const SectToggle()
           : null,
       body: ListView(
@@ -662,6 +671,306 @@ class DeenQuizScreen extends ConsumerWidget {
       testId: 'deen-$sect',
       level: 0,
       makeQuestions: (rnd) => deenQuizQuestions(k, sect, rnd),
+    );
+  }
+}
+
+// =================================================================== sections with extras
+
+/// The sections a topic page shows, including the extra duas and the
+/// important people from quran_data.dart.
+List<DeenSection> topicSections(String id, String sect) => switch (id) {
+  'duas' => [
+    DeenSection(titleEn: 'Daily duas', titleUr: 'روزانہ کی دعائیں', cards: deenTopic('duas', sect).single.cards),
+    const DeenSection(titleEn: 'More duas', titleUr: 'مزید دعائیں', cards: moreDuas),
+  ],
+  'people' => [DeenSection(cards: importantPeople(sect))],
+  _ => deenTopic(id, sect),
+};
+
+// =================================================================== qaida lessons
+
+class QaidaLessonsScreen extends ConsumerWidget {
+  const QaidaLessonsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final k = ExploreKit(ref);
+    final ui = k.ui == 'ur' ? 'ur' : 'en';
+    final lessons = qaidaLessons();
+    return ExploreScaffold(
+      title: k.s.qaida,
+      color: HarfColors.mint,
+      body: TileGrid(
+        children: [
+          ExploreTile(
+            key: const ValueKey('qaida-explore'),
+            label: k.s.letterExplorer,
+            glyph: 'بَ بِ بُ',
+            glyphStyle: arabicStyle(30, color: Colors.white),
+            color: HarfColors.leaf,
+            onTap: () => context.push('/explore/deen/qaida/explore'),
+          ),
+          for (final (i, l) in lessons.indexed)
+            ExploreTile(
+              key: ValueKey('qaida-lesson-${l.id}'),
+              label: l.title(ui),
+              glyph: l.items.first.$1,
+              glyphStyle: arabicStyle(30, color: Colors.white),
+              color: HarfColors.tiles[i % HarfColors.tiles.length],
+              onTap: () => context.push('/explore/deen/qaida/${l.id}'),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class QaidaLessonScreen extends ConsumerWidget {
+  const QaidaLessonScreen({super.key, required this.id});
+  final String id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final k = ExploreKit(ref);
+    final ui = k.ui == 'ur' ? 'ur' : 'en';
+    final lesson = qaidaLessons().firstWhere((l) => l.id == id, orElse: () => qaidaLessons().first);
+    final wide = lesson.id == 'joined' || lesson.id == 'words';
+    return ExploreScaffold(
+      title: lesson.title(ui),
+      color: HarfColors.mint,
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 2, 18, 8),
+            child: Text(
+              lesson.hint(ui),
+              textAlign: TextAlign.center,
+              textDirection: ui == 'ur' ? TextDirection.rtl : TextDirection.ltr,
+              style: contentStyle(
+                ui == 'ur' ? 'NotoNastaliqUrdu' : 'Andika',
+                18,
+                color: HarfColors.inkSoft,
+              ).copyWith(height: ui == 'ur' ? 1.8 : 1.3),
+            ),
+          ),
+          Expanded(
+            child: GridView.count(
+              key: ValueKey('qaida-grid-$id'),
+              crossAxisCount: wide ? 2 : 3,
+              childAspectRatio: wide ? 1.6 : 1,
+              padding: const EdgeInsets.fromLTRB(14, 4, 14, 24),
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              children: [
+                for (final (i, (ar, sound)) in lesson.items.indexed)
+                  Chunky(
+                    key: ValueKey('qaida-item-$i'),
+                    semanticLabel: sound,
+                    color: Colors.white,
+                    border: BorderSide(color: HarfColors.tiles[(i ~/ 3) % HarfColors.tiles.length], width: 3),
+                    radius: 20,
+                    padding: const EdgeInsets.all(4),
+                    onTap: () {
+                      Fx.tap(ref);
+                      k.say('ar', ar.replaceAll('\u0640', '').replaceAll('  ', ' '));
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              ar,
+                              textDirection: TextDirection.rtl,
+                              style: arabicStyle(34, color: HarfColors.plumDeep).copyWith(height: 1.6),
+                            ),
+                          ),
+                        ),
+                        Text(sound, style: displayStyle(context, 15, color: HarfColors.inkSoft)),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// =================================================================== surahs
+
+class SurahListScreen extends ConsumerWidget {
+  const SurahListScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final k = ExploreKit(ref);
+    final ui = k.ui == 'ur' ? 'ur' : 'en';
+    return ExploreScaffold(
+      title: k.s.surahs,
+      color: HarfColors.mint,
+      body: TileGrid(
+        children: [
+          for (final (i, sr) in surahs.indexed)
+            ExploreTile(
+              key: ValueKey('surah-${sr.number}'),
+              label: sr.name(ui),
+              glyph: sr.nameAr,
+              glyphStyle: arabicStyle(26, color: Colors.white),
+              color: HarfColors.tiles[i % HarfColors.tiles.length],
+              footer: sr.hasWords ? Text(k.s.wordByWord, style: displayStyle(context, 14, color: Colors.white)) : null,
+              onTap: () => context.push('/explore/deen/surah/${sr.number}'),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class SurahScreen extends ConsumerStatefulWidget {
+  const SurahScreen({super.key, required this.number});
+  final int number;
+  @override
+  ConsumerState<SurahScreen> createState() => _SurahScreenState();
+}
+
+class _SurahScreenState extends ConsumerState<SurahScreen> {
+  late final k = ExploreKit(ref);
+  (String, String, String)? _word;
+
+  @override
+  Widget build(BuildContext context) {
+    final ui = k.ui == 'ur' ? 'ur' : 'en';
+    final sr = surahs.firstWhere((s) => s.number == widget.number, orElse: () => surahs.first);
+    final meaningFont = ui == 'ur' ? 'NotoNastaliqUrdu' : 'Andika';
+    final dir = ui == 'ur' ? TextDirection.rtl : TextDirection.ltr;
+    return ExploreScaffold(
+      title: sr.name(ui),
+      color: HarfColors.mint,
+      body: Column(
+        children: [
+          if (sr.hasWords)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              margin: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: _word == null ? HarfColors.butter : HarfColors.sun,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: _word == null
+                  ? Text(
+                      k.s.tapWord,
+                      key: const ValueKey('surah-word-hint'),
+                      textAlign: TextAlign.center,
+                      textDirection: dir,
+                      style: contentStyle(meaningFont, 17).copyWith(height: ui == 'ur' ? 1.8 : 1.3),
+                    )
+                  : Row(
+                      key: const ValueKey('surah-word-meaning'),
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          _word!.$1,
+                          textDirection: TextDirection.rtl,
+                          style: arabicStyle(26, color: HarfColors.plumDeep),
+                        ),
+                        const SizedBox(width: 12),
+                        Flexible(
+                          child: Text(
+                            ui == 'ur' ? _word!.$3 : _word!.$2,
+                            textDirection: dir,
+                            style: contentStyle(
+                              meaningFont,
+                              20,
+                              weight: FontWeight.w700,
+                            ).copyWith(height: ui == 'ur' ? 1.8 : 1.3),
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
+              children: [
+                for (final (i, a) in sr.ayat.indexed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: HarfCard(
+                      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (a.words.isEmpty)
+                            Text(
+                              a.arabic,
+                              textAlign: TextAlign.center,
+                              textDirection: TextDirection.rtl,
+                              style: arabicStyle(28, color: HarfColors.plumDeep),
+                            )
+                          else
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              textDirection: TextDirection.rtl,
+                              spacing: 6,
+                              runSpacing: 6,
+                              children: [
+                                for (final (j, w) in a.words.indexed)
+                                  Chunky(
+                                    key: ValueKey('word-$i-$j'),
+                                    semanticLabel: w.$2,
+                                    color: _word == w ? HarfColors.sun : Colors.white,
+                                    border: const BorderSide(color: HarfColors.line, width: 2),
+                                    radius: 16,
+                                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                                    onTap: () {
+                                      Fx.tap(ref);
+                                      setState(() => _word = w);
+                                      k.instruct(ui == 'ur' ? w.$3 : w.$2);
+                                    },
+                                    child: Text(
+                                      w.$1,
+                                      textDirection: TextDirection.rtl,
+                                      style: arabicStyle(26, color: HarfColors.plumDeep).copyWith(height: 1.7),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          const SizedBox(height: 6),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  ui == 'ur' ? a.ur : a.en,
+                                  textDirection: dir,
+                                  style: contentStyle(meaningFont, 18).copyWith(height: ui == 'ur' ? 1.9 : 1.35),
+                                ),
+                              ),
+                              RoundButton(
+                                key: ValueKey('ayah-say-$i'),
+                                icon: Icons.volume_up_rounded,
+                                size: 56,
+                                color: HarfColors.sky,
+                                iconColor: Colors.white,
+                                label: k.s.deenListen,
+                                onTap: () => k.instruct(ui == 'ur' ? a.ur : a.en),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

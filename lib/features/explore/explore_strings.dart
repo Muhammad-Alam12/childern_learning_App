@@ -117,6 +117,12 @@ class ExploreStrings {
   String get wuduDone => _('wuduDone');
   String get deenListen => _('deenListen');
   String get qaidaHint => _('qaidaHint');
+  String get people => _('people');
+  String get wordByWord => _('wordByWord');
+  String get tapWord => _('tapWord');
+  String get letterExplorer => _('letterExplorer');
+  String get moreDuasTitle => _('moreDuasTitle');
+  String get dailyDuasTitle => _('dailyDuasTitle');
   String get vToUrdu => _('vToUrdu');
   String get vToEnglish => _('vToEnglish');
   String get learn => _('learn');
@@ -230,6 +236,12 @@ class ExploreStrings {
       'wuduDone': 'Well done! Your wudu is complete.',
       'deenListen': 'Listen',
       'qaidaHint': 'Tap a letter to hear zabar, zer and pesh.',
+      'people': 'Important people',
+      'wordByWord': 'Word by word',
+      'tapWord': 'Tap a word to see its meaning.',
+      'letterExplorer': 'Letter explorer',
+      'moreDuasTitle': 'More duas',
+      'dailyDuasTitle': 'Daily duas',
       'vToUrdu': 'Which is the Urdu word?',
       'vToEnglish': 'Which is the English word?',
       'learn': 'Learn',
@@ -337,6 +349,12 @@ class ExploreStrings {
       'wuduDone': 'شاباش! آپ کا وضو مکمل ہو گیا۔',
       'deenListen': 'سنیں',
       'qaidaHint': 'حرف چنیں اور زبر، زیر، پیش سنیں۔',
+      'people': 'اہم شخصیات',
+      'wordByWord': 'لفظ بہ لفظ',
+      'tapWord': 'معنی دیکھنے کے لیے لفظ کو چھوئیں۔',
+      'letterExplorer': 'حروف کی سیر',
+      'moreDuasTitle': 'مزید دعائیں',
+      'dailyDuasTitle': 'روزانہ کی دعائیں',
       'vToUrdu': 'اردو لفظ کون سا ہے؟',
       'vToEnglish': 'انگریزی لفظ کون سا ہے؟',
       'learn': 'سیکھو',
@@ -444,6 +462,12 @@ class ExploreStrings {
       'wuduDone': 'أحسنت! اكتمل وضوؤك.',
       'deenListen': 'استمع',
       'qaidaHint': 'اختر حرفًا لتسمع الفتحة والكسرة والضمة.',
+      'people': 'شخصيات مهمة',
+      'wordByWord': 'كلمة كلمة',
+      'tapWord': 'المس كلمة لترى معناها.',
+      'letterExplorer': 'استكشاف الحروف',
+      'moreDuasTitle': 'أدعية أخرى',
+      'dailyDuasTitle': 'أدعية يومية',
       'vToUrdu': 'ما الكلمة الأردية؟',
       'vToEnglish': 'ما الكلمة الإنجليزية؟',
       'learn': 'تعلّم',

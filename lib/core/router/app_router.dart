@@ -141,7 +141,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/explore/deen/t/:topic',
         pageBuilder: (c, s) => _page(s, DeenTopicScreen(topic: s.pathParameters['topic']!)),
       ),
-      GoRoute(path: '/explore/deen/qaida', pageBuilder: (c, s) => _page(s, const QaidaScreen())),
+      GoRoute(path: '/explore/deen/qaida', pageBuilder: (c, s) => _page(s, const QaidaLessonsScreen())),
+      GoRoute(path: '/explore/deen/qaida/explore', pageBuilder: (c, s) => _page(s, const QaidaScreen())),
+      GoRoute(
+        path: '/explore/deen/qaida/:id',
+        pageBuilder: (c, s) => _page(s, QaidaLessonScreen(id: s.pathParameters['id']!)),
+      ),
+      GoRoute(path: '/explore/deen/surahs', pageBuilder: (c, s) => _page(s, const SurahListScreen())),
+      GoRoute(
+        path: '/explore/deen/surah/:n',
+        pageBuilder: (c, s) => _page(s, SurahScreen(number: int.tryParse(s.pathParameters['n']!) ?? 1)),
+      ),
       GoRoute(path: '/explore/deen/wudu-game', pageBuilder: (c, s) => _page(s, const WuduGameScreen())),
       GoRoute(path: '/explore/deen/quiz', pageBuilder: (c, s) => _page(s, const DeenQuizScreen())),
       GoRoute(path: '/time-up', pageBuilder: (c, s) => _page(s, const TimeUpScreen())),
