@@ -305,4 +305,26 @@ void main() {
     await settle(tester, 1500);
     await shot(tester, '15_meet_letter_ur');
   }, skip: !enabled);
+
+  // ---------------------------------------------------------- ABC and 123 corner
+  Future<void> explore(WidgetTester tester, String location, String name, {String ui = 'en'}) async {
+    await pumpApp(tester, progressed(ui: ui, langs: ['en', 'ur']), location: location, size: shotSize);
+    await settle(tester, 1200);
+    for (var i = 0; i < 3; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+      await tester.pump();
+    }
+    await shot(tester, name);
+    await settle(tester, 1500);
+  }
+
+  testWidgets('16 explore hub', (tester) => explore(tester, '/explore', '16_explore_hub'), skip: !enabled);
+  testWidgets('17 English alphabet', (tester) => explore(tester, '/explore/abc/en', '17_alphabet_en'), skip: !enabled);
+  testWidgets('18 Urdu alphabet', (tester) => explore(tester, '/explore/abc/ur', '18_alphabet_ur', ui: 'ur'), skip: !enabled);
+  testWidgets('19 letter page', (tester) => explore(tester, '/explore/letter/en/1', '19_letter_page'), skip: !enabled);
+  testWidgets('20 test levels', (tester) => explore(tester, '/explore/test/ur/2', '20_test_ur'), skip: !enabled);
+  testWidgets('21 numbers', (tester) => explore(tester, '/explore/number/en/5', '21_number'), skip: !enabled);
+  testWidgets('22 math game', (tester) => explore(tester, '/explore/mathtest/en/4', '22_math_add'), skip: !enabled);
+  testWidgets('23 memory match', (tester) => explore(tester, '/explore/game/ur/match', '23_memory_match'), skip: !enabled);
+  testWidgets('24 trace one by one', (tester) => explore(tester, '/explore/trace/ur/3', '24_trace_series_ur'), skip: !enabled);
 }

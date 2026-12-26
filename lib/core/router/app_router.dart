@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/explore/explore_screens.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/lesson/lesson_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
@@ -13,7 +14,7 @@ import '../../features/time_up/time_up_screen.dart';
 import '../providers.dart';
 
 /// Routes a child can be on; the daily time limit applies to these.
-const childRoutes = ['/home', '/lesson', '/stickers', '/garden'];
+const childRoutes = ['/home', '/lesson', '/stickers', '/garden', '/explore'];
 
 /// The location on top, including pages opened with push.
 String currentPath(GoRouter r) {
@@ -64,6 +65,47 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/stickers', pageBuilder: (c, s) => _page(s, const StickerBookScreen())),
       GoRoute(path: '/garden', pageBuilder: (c, s) => _page(s, const GardenScreen())),
+      // The ABC and 123 corner (lib/features/explore).
+      GoRoute(path: '/explore', pageBuilder: (c, s) => _page(s, const ExploreHubScreen())),
+      GoRoute(path: '/explore/abc/:lang', pageBuilder: (c, s) => _page(s, AlphabetScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/letter/:lang/:i',
+        pageBuilder: (c, s) =>
+            _page(s, LetterScreen(lang: s.pathParameters['lang']!, index: int.tryParse(s.pathParameters['i']!) ?? 0)),
+      ),
+      GoRoute(
+        path: '/explore/trace/:set/:i',
+        pageBuilder: (c, s) =>
+            _page(s, TraceSeriesScreen(set: s.pathParameters['set']!, index: int.tryParse(s.pathParameters['i']!) ?? 0)),
+      ),
+      GoRoute(path: '/explore/games/:lang', pageBuilder: (c, s) => _page(s, GamesScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/game/:lang/:game',
+        pageBuilder: (c, s) =>
+            _page(s, MemoryGameScreen(lang: s.pathParameters['lang']!, game: s.pathParameters['game']!)),
+      ),
+      GoRoute(path: '/explore/tests/:lang', pageBuilder: (c, s) => _page(s, TestsScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/test/:lang/:level',
+        pageBuilder: (c, s) => _page(
+          s,
+          LetterTestScreen(lang: s.pathParameters['lang']!, level: int.tryParse(s.pathParameters['level']!) ?? 1),
+        ),
+      ),
+      GoRoute(path: '/explore/numbers/:lang', pageBuilder: (c, s) => _page(s, NumbersScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/number/:lang/:n',
+        pageBuilder: (c, s) =>
+            _page(s, NumberScreen(lang: s.pathParameters['lang']!, value: int.tryParse(s.pathParameters['n']!) ?? 0)),
+      ),
+      GoRoute(path: '/explore/math/:lang', pageBuilder: (c, s) => _page(s, MathLevelsScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/mathtest/:lang/:level',
+        pageBuilder: (c, s) => _page(
+          s,
+          MathTestScreen(lang: s.pathParameters['lang']!, level: int.tryParse(s.pathParameters['level']!) ?? 1),
+        ),
+      ),
       GoRoute(path: '/time-up', pageBuilder: (c, s) => _page(s, const TimeUpScreen())),
       GoRoute(path: '/parent', pageBuilder: (c, s) => _page(s, const ParentScreen())),
     ],

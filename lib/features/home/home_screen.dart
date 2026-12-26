@@ -8,6 +8,7 @@ import '../../core/feedback.dart';
 import '../../core/providers.dart';
 import '../../core/storage/app_state.dart';
 import '../../core/theme/app_theme.dart';
+import '../explore/explore_strings.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../learning/curriculum.dart';
 import '../../widgets/bouncy.dart';
@@ -153,6 +154,29 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 context.push('/lesson/$lang/${node.id}');
               },
               topInset: MediaQuery.paddingOf(context).top + 84 + (child.languages.length > 1 ? 72 : 0),
+            ),
+          ),
+          // The ABC and 123 corner: full alphabets, games, tests and numbers.
+          PositionedDirectional(
+            end: 16,
+            bottom: MediaQuery.paddingOf(context).bottom + 20,
+            child: Chunky(
+              key: const ValueKey('open-explore'),
+              onTap: () => context.push('/explore'),
+              semanticLabel: ExploreStrings.of(effectiveUiLocale(s.settings.uiLocale)).explore,
+              color: HarfColors.sun,
+              lipColor: HarfColors.sunDeep,
+              radius: 32,
+              height: 64,
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Pic('🔤', size: 26),
+                  const SizedBox(width: 8),
+                  Text('ABC 123', style: displayStyle(context, 20, weight: FontWeight.w700)),
+                ],
+              ),
             ),
           ),
           // Top bar floats over the map on a soft frosted strip.

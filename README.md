@@ -18,6 +18,27 @@ More: [splash](docs/screenshots/01_splash.png) · [Urdu welcome](docs/screenshot
 [sticker book](docs/screenshots/13_sticker_book.png) · [further along the map](docs/screenshots/14_home_world_map.png) ·
 [meet a letter, Urdu](docs/screenshots/15_meet_letter_ur.png)
 
+## What's new in 1.2: the ABC and 123 corner
+
+A new **ABC 123** button on the home map opens a free-play corner for **English and Urdu**. The lessons,
+world map, rewards and grown-up area are unchanged.
+
+| | | | |
+| --- | --- | --- | --- |
+| ![Explore hub](docs/screenshots/16_explore_hub.png) | ![English alphabet](docs/screenshots/17_alphabet_en.png) | ![Urdu alphabet](docs/screenshots/18_alphabet_ur.png) | ![Letter page](docs/screenshots/19_letter_page.png) |
+| ABC and 123 corner | All 26 English letters | All 38 Urdu letters | One letter: name, sound, pictures, tracing |
+| ![Test](docs/screenshots/20_test_ur.png) | ![Number](docs/screenshots/21_number.png) | ![Math](docs/screenshots/22_math_add.png) | ![Trace one by one](docs/screenshots/24_trace_series_ur.png) |
+| Leveled tests | Numbers 0-20 | Math games | Trace one by one |
+
+- **Full alphabets**: every English (A-Z) and Urdu (ا to ے) letter with pictures: the pack's example word plus an animal and a thing for each letter (for example B: ball, bear, banana; ب: بلی، بکری، بطخ). Letters that never start a word (ڑ، ھ، ے ...) show where they sit in the word instead.
+- **One letter at a time**: big letter (capital and small, or the Urdu joined shapes), buttons for its **name** and its **sound**, a **"Sing it"** chant (letter, sound, sound, every picture word), the word with the letter coloured, and arrows to go through the alphabet one by one.
+- **Ways to remember**: look at the shape, hear the name and sound, sing it, draw it, and (Urdu) its shapes at the start, middle and end of a word.
+- **Draw every letter**: on each letter page, and in **"Trace one by one"**, which walks through the whole alphabet (or numbers) and moves on after each good drawing. Two modes: **with help** (glowing guide) and **on my own** (blank board; the drawing is fitted to the letter's size and judged on its shape).
+- **Memory games**: memory match (letter and picture pairs), sound hunt, shape shadow (a blurred letter), big and small (A/a) or letter shapes (ـبـ to ب), first letter, what comes next, missing letter.
+- **Leveled tests**, 5 levels per language: listen and find, picture to letter, sound to letter, missing letter, draw from memory. Stars (1-3) are saved per child; each level opens once the one before has a star. Choices drop to fewer for 3-4 year olds, and look-alike sounds (س/ص/ث, c/k ...) are never offered together.
+- **Numbers and math**: numbers 0-20 in English and Urdu (۰-۲۰), with the spoken name, pictures to **count along** (each one grows as it is counted), and tracing. Six math levels: count, find the number, which is more, add, take away, number order.
+- Content lives in `lib/features/explore/explore_data.dart`; interface words for English, Urdu and Arabic in `explore_strings.dart`. Recorded clips (`letter-<id>-name.mp3`, `letter-<id>-sound.mp3`) are reused automatically.
+
 ## What's new in 1.1
 
 An original redesign ([docs/DESIGN.md](docs/DESIGN.md)): a pastel, chunky look with a rounded display
@@ -104,7 +125,7 @@ lib/
   learning/     curriculum (path), lesson planner, scoring, spaced review
   tracing/      glyph sampling and tolerance-based scoring
   core/         audio, storage, providers, router, theme, time limit, parent gate
-  features/     splash, onboarding, home map, lesson + activities, rewards, time-up, parent area
+  features/     splash, onboarding, home map, lesson + activities, explore (ABC and 123 corner), rewards, time-up, parent area
   widgets/      ui/ (chunky components), critters/ (the cast), art/ (drawn pictures), letter buddy, confetti, logo
 assets/packs/   en, ur, ar content packs (+ audio/ for recorded clips)
 assets/sfx/     generated sound effects (tool/gen_sfx.py)
