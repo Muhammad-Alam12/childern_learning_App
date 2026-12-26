@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/feedback.dart';
+import '../core/theme/app_theme.dart';
+import 'ui/chunky.dart';
 
 /// Squishes on press, springs back, clicks and buzzes softly.
 class Bouncy extends ConsumerStatefulWidget {
@@ -39,8 +41,8 @@ class _BouncyState extends ConsumerState<Bouncy> {
               }
             : null,
         child: AnimatedScale(
-          scale: _down ? 0.9 : 1,
-          duration: const Duration(milliseconds: 160),
+          scale: _down && !HarfMotion.reduced(context) ? 0.92 : 1,
+          duration: HarfMotion.fast,
           curve: _down ? Curves.easeOut : Curves.elasticOut,
           child: widget.child,
         ),
@@ -49,7 +51,8 @@ class _BouncyState extends ConsumerState<Bouncy> {
   }
 }
 
-/// A big round icon button for children: no reading needed.
+/// A big round icon button for children: no reading needed. Chunky, with a
+/// darker lip that it presses into. Never smaller than [kChildTapTarget].
 class RoundButton extends StatelessWidget {
   const RoundButton({
     super.key,
@@ -69,19 +72,18 @@ class RoundButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Bouncy(
+    final s = size < kChildTapTarget ? kChildTapTarget : size;
+    final lip = color == Colors.white ? HarfColors.line : HarfColors.deep(color, 0.14);
+    return Chunky(
       onTap: onTap,
       semanticLabel: label,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 10, offset: const Offset(0, 4))],
-        ),
-        child: Icon(icon, size: size * 0.5, color: iconColor ?? Theme.of(context).colorScheme.primary),
-      ),
+      color: color,
+      lipColor: lip,
+      shape: const CircleBorder(),
+      depth: s * 0.07,
+      width: s,
+      height: s,
+      child: Icon(icon, size: s * 0.5, color: iconColor ?? Theme.of(context).colorScheme.primary),
     );
   }
 }
@@ -114,10 +116,9 @@ class _ShakeState extends State<Shake> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _c,
-    builder: (_, child) => Transform.translate(
-      offset: Offset(sin(_c.value * pi * 6) * 10 * (1 - _c.value), 0),
-      child: child,
-    ),
+    builder: (_, child) => HarfMotion.reduced(context)
+        ? child!
+        : Transform.translate(offset: Offset(sin(_c.value * pi * 6) * 10 * (1 - _c.value), 0), child: child),
     child: widget.child,
   );
 }
@@ -130,6 +131,7 @@ class PopIn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (HarfMotion.reduced(context)) return child;
     final total = const Duration(milliseconds: 520) + delay;
     final start = delay.inMilliseconds / total.inMilliseconds;
     return TweenAnimationBuilder<double>(

@@ -1,26 +1,119 @@
 import 'package:flutter/material.dart';
 
-/// Warm, high-contrast palette with rounded shapes.
+/// Harf design tokens. See docs/DESIGN.md for the art direction behind them.
+///
+/// Pastel grounds carry the calm; saturated accents carry meaning (go, right,
+/// listen). Every accent that holds white text or icons is at least 3:1
+/// against white, and body text colours are at least 4.5:1 on every ground
+/// (checked by test/core/design_tokens_test.dart).
 class HarfColors {
-  static const cream = Color(0xFFFFF4E0);
-  static const paper = Color(0xFFFFFBF3);
-  static const coral = Color(0xFFFF6B4A);
-  static const coralDark = Color(0xFFD94A2B);
-  static const sun = Color(0xFFFFC93C);
-  static const leaf = Color(0xFF2FAE60);
-  static const leafLight = Color(0xFFBFEBC9);
-  static const sky = Color(0xFF3FA9F5);
-  static const skyLight = Color(0xFFD6EEFF);
-  static const plum = Color(0xFF7C4DFF);
-  static const ink = Color(0xFF2B2340);
-  static const inkSoft = Color(0xFF5C5470);
-  static const locked = Color(0xFFD9D2C5);
+  // Grounds (pastels)
+  static const cream = Color(0xFFFFF6EA);
+  static const paper = Color(0xFFFFFDF8);
+  static const peach = Color(0xFFFFE8DA);
+  static const mint = Color(0xFFDFF5E7);
+  static const skyLight = Color(0xFFDDEEFF);
+  static const lilac = Color(0xFFECE5FF);
+  static const butter = Color(0xFFFFF2C2);
+  static const rose = Color(0xFFFFE1EA);
 
-  /// Tile colours for letter buddies, picked by index.
+  // Accents (saturated). The *Deep shade is the pressed "lip" under a button.
+  static const coral = Color(0xFFE8590C); // tangerine: primary action
+  static const coralDark = Color(0xFFB4410A);
+  static const sun = Color(0xFFFFC93C); // highlight, stars, current stop
+  static const sunDeep = Color(0xFFE0A500);
+  static const leaf = Color(0xFF1F8A4C); // right / go on / done
+  static const leafDeep = Color(0xFF166B3A);
+  static const leafLight = Color(0xFFCFF0DA);
+  static const sky = Color(0xFF1C7ED6); // listen / speak
+  static const skyDeep = Color(0xFF1662A8);
+  static const plum = Color(0xFF7048E8); // words, shapes
+  static const plumDeep = Color(0xFF5230C0);
+  static const berry = Color(0xFFC2255C);
+  static const teal = Color(0xFF0C8599);
+
+  // Ink
+  static const ink = Color(0xFF2A2140);
+  static const inkSoft = Color(0xFF5B5370);
+  static const locked = Color(0xFFD8D2C8);
+  static const lockedDeep = Color(0xFFB9B1A4);
+  static const line = Color(0xFFEDE4D6);
+
+  // Grown-up area: calmer, neutral.
+  static const adultBg = Color(0xFFF5F3EF);
+  static const adultCard = Colors.white;
+  static const adultLine = Color(0xFFE6E1D8);
+  static const adultAccent = Color(0xFF3B5B7A);
+
+  /// Tile colours for letter buddies, picked by index. All hold white glyphs at 3:1+.
   static const tiles = [
-    Color(0xFFFF6B4A), Color(0xFF3FA9F5), Color(0xFF2FAE60), Color(0xFF7C4DFF), //
-    Color(0xFFFF9F1C), Color(0xFFE84393), Color(0xFF00A8A8), Color(0xFF8D6E63),
+    Color(0xFFE8590C), Color(0xFF1C7ED6), Color(0xFF1F8A4C), Color(0xFF7048E8), //
+    Color(0xFFD6336C), Color(0xFF0C8599), Color(0xFFC2410C), Color(0xFF5C7CFA),
   ];
+
+  /// Darker shade of [c] for chunky depth lips and pressed states.
+  static Color deep(Color c, [double amount = 0.22]) {
+    final h = HSLColor.fromColor(c);
+    return h.withLightness((h.lightness - amount).clamp(0.0, 1.0)).toColor();
+  }
+}
+
+/// 4-point spacing scale.
+class HarfSpace {
+  static const xs = 4.0;
+  static const sm = 8.0;
+  static const md = 12.0;
+  static const lg = 16.0;
+  static const xl = 24.0;
+  static const xxl = 32.0;
+}
+
+/// Corner radii: everything a child touches is soft and chunky.
+class HarfRadii {
+  static const chip = 20.0;
+  static const button = 28.0;
+  static const card = 28.0;
+  static const bigCard = 36.0;
+  static const sheet = 32.0;
+}
+
+/// Minimum touch size for anything a child taps (dp).
+const kChildTapTarget = 56.0;
+
+/// Shadows: a solid "lip" under pressable things plus one soft ambient shadow.
+class HarfShadows {
+  static List<BoxShadow> lip(Color deep, double depth) => [
+    BoxShadow(color: deep, offset: Offset(0, depth), blurRadius: 0),
+  ];
+  static List<BoxShadow> soft([double alpha = 0.08]) => [
+    BoxShadow(
+      color: const Color(0xFF2A2140).withValues(alpha: alpha),
+      blurRadius: 18,
+      offset: const Offset(0, 6),
+    ),
+  ];
+  static List<BoxShadow> card = [
+    const BoxShadow(color: Color(0xFFEADFCD), offset: Offset(0, 6), blurRadius: 0),
+    BoxShadow(color: const Color(0xFF2A2140).withValues(alpha: 0.05), blurRadius: 16, offset: const Offset(0, 8)),
+  ];
+}
+
+/// Motion rules: short, springy, and off when the phone or the grown-up asks
+/// for less motion (MediaQuery.disableAnimations, set by both).
+class HarfMotion {
+  static const fast = Duration(milliseconds: 160);
+  static const base = Duration(milliseconds: 280);
+  static const slow = Duration(milliseconds: 420);
+  static const page = Duration(milliseconds: 380);
+
+  static const press = Curves.easeOut;
+  static const spring = Curves.elasticOut;
+  static const enter = Curves.easeOutCubic;
+
+  static bool reduced(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
+  /// [d], or zero when motion is reduced.
+  static Duration of(BuildContext context, Duration d) => reduced(context) ? Duration.zero : d;
 }
 
 /// Font families. Emoji falls back to the system font on phones and to the
@@ -33,16 +126,26 @@ String uiFontFor(String localeCode) => switch (localeCode) {
   _ => 'Andika',
 };
 
+/// Rounded display face for titles and buttons. Fredoka covers Latin only, so
+/// Urdu and Arabic titles keep their reading fonts.
+String displayFontFor(String localeCode) => switch (localeCode) {
+  'ur' || 'ar' => uiFontFor(localeCode),
+  _ => 'Fredoka',
+};
+
 /// Nastaliq needs a lot more line height than other scripts.
 double lineHeightFor(String fontFamily) => switch (fontFamily) {
   'NotoNastaliqUrdu' => 1.9,
   'NotoNaskhArabic' => 1.45,
+  'Fredoka' => 1.2,
   _ => 1.25,
 };
 
 ThemeData buildTheme(String localeCode) {
   final family = uiFontFor(localeCode);
+  final display = displayFontFor(localeCode);
   final h = lineHeightFor(family);
+  final dh = lineHeightFor(display);
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
@@ -56,14 +159,17 @@ ThemeData buildTheme(String localeCode) {
     fontFamily: family,
     fontFamilyFallback: const ['Andika', ...emojiFallback],
   );
+  TextStyle? d(TextStyle? t, double size, {FontWeight w = FontWeight.w600}) =>
+      t?.copyWith(fontFamily: display, fontSize: size, height: dh, color: HarfColors.ink, fontWeight: w);
   TextStyle? s(TextStyle? t, {FontWeight? w}) => t?.copyWith(height: h, color: HarfColors.ink, fontWeight: w);
   final t = base.textTheme;
+  final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(HarfRadii.button));
   return base.copyWith(
     textTheme: t.copyWith(
-      displaySmall: s(t.displaySmall, w: FontWeight.w700),
-      headlineMedium: s(t.headlineMedium, w: FontWeight.w700),
-      headlineSmall: s(t.headlineSmall, w: FontWeight.w700),
-      titleLarge: s(t.titleLarge, w: FontWeight.w700),
+      displaySmall: d(t.displaySmall, 40, w: FontWeight.w700),
+      headlineMedium: d(t.headlineMedium, 30, w: FontWeight.w700),
+      headlineSmall: d(t.headlineSmall, 25),
+      titleLarge: d(t.titleLarge, 22),
       titleMedium: s(t.titleMedium, w: FontWeight.w700),
       bodyLarge: s(t.bodyLarge),
       bodyMedium: s(t.bodyMedium),
@@ -71,23 +177,43 @@ ThemeData buildTheme(String localeCode) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(64, 56),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-        textStyle: TextStyle(fontFamily: family, fontSize: 18, fontWeight: FontWeight.w700, height: h),
+        minimumSize: const Size(64, kChildTapTarget),
+        shape: shape,
+        textStyle: TextStyle(fontFamily: display, fontSize: 20, fontWeight: FontWeight.w600, height: dh),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        minimumSize: const Size(64, 52),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+        minimumSize: const Size(64, kChildTapTarget),
+        shape: shape,
         side: const BorderSide(color: HarfColors.coral, width: 2),
+        foregroundColor: HarfColors.coralDark,
       ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(minimumSize: const Size(64, kChildTapTarget), foregroundColor: HarfColors.coralDark),
+    ),
+    chipTheme: ChipThemeData(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HarfRadii.chip)),
+      side: const BorderSide(color: HarfColors.line),
+      backgroundColor: Colors.white,
+      selectedColor: HarfColors.peach,
+      labelStyle: TextStyle(fontFamily: family, color: HarfColors.ink, height: h),
     ),
     cardTheme: CardThemeData(
       color: Colors.white,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: HarfColors.paper,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(HarfRadii.bigCard)),
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: HarfColors.paper,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(HarfRadii.sheet))),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -101,6 +227,55 @@ ThemeData buildTheme(String localeCode) {
   );
 }
 
+/// Calm theme for the grown-up area: neutral ground, plain cards, no bounce.
+ThemeData buildAdultTheme(ThemeData kid) => kid.copyWith(
+  scaffoldBackgroundColor: HarfColors.adultBg,
+  colorScheme: kid.colorScheme.copyWith(primary: HarfColors.adultAccent, secondary: HarfColors.adultAccent),
+  appBarTheme: AppBarTheme(
+    backgroundColor: HarfColors.adultBg,
+    surfaceTintColor: Colors.transparent,
+    foregroundColor: HarfColors.ink,
+    elevation: 0,
+    titleTextStyle: kid.textTheme.titleLarge,
+  ),
+  cardTheme: CardThemeData(
+    color: HarfColors.adultCard,
+    elevation: 0,
+    margin: EdgeInsets.zero,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(18),
+      side: const BorderSide(color: HarfColors.adultLine),
+    ),
+  ),
+  chipTheme: kid.chipTheme.copyWith(
+    selectedColor: const Color(0xFFDCE6F0),
+    side: const BorderSide(color: HarfColors.adultLine),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    checkmarkColor: HarfColors.adultAccent,
+  ),
+  switchTheme: SwitchThemeData(
+    thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : null),
+    trackColor: WidgetStateProperty.resolveWith(
+      (s) => s.contains(WidgetState.selected) ? HarfColors.adultAccent : null,
+    ),
+  ),
+  outlinedButtonTheme: OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      minimumSize: const Size(64, kChildTapTarget),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      side: const BorderSide(color: HarfColors.adultAccent, width: 1.5),
+      foregroundColor: HarfColors.adultAccent,
+    ),
+  ),
+  filledButtonTheme: FilledButtonThemeData(
+    style: FilledButton.styleFrom(
+      minimumSize: const Size(64, kChildTapTarget),
+      backgroundColor: HarfColors.adultAccent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+    ),
+  ),
+);
+
 /// Text style for content in a pack's own script.
 TextStyle contentStyle(String fontFamily, double size, {Color color = HarfColors.ink, FontWeight? weight}) => TextStyle(
   fontFamily: fontFamily,
@@ -110,5 +285,24 @@ TextStyle contentStyle(String fontFamily, double size, {Color color = HarfColors
   fontWeight: weight,
   fontFamilyFallback: const ['Andika', ...emojiFallback],
 );
+
+/// Display (title) style for the interface language.
+TextStyle displayStyle(
+  BuildContext context,
+  double size, {
+  Color color = HarfColors.ink,
+  FontWeight weight = FontWeight.w600,
+}) {
+  final code = Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
+  final f = displayFontFor(code);
+  return TextStyle(
+    fontFamily: f,
+    fontSize: size,
+    height: lineHeightFor(f),
+    color: color,
+    fontWeight: weight,
+    fontFamilyFallback: const ['Andika', ...emojiFallback],
+  );
+}
 
 const emojiStyle = TextStyle(fontFamilyFallback: emojiFallback, height: 1.15);

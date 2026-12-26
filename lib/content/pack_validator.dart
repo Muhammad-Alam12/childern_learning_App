@@ -1,3 +1,4 @@
+import 'art_ids.dart';
 import 'pack.dart';
 
 /// Checks a pack against the content rules in CONTENT_GUIDE.md.
@@ -17,6 +18,12 @@ class PackValidator {
       if (!ok) issues.add('${p.id}: $msg');
     }
 
+    void picture(String pic, String what) {
+      check(pic.isNotEmpty, '$what has no picture');
+      final art = artIdOf(pic);
+      check(art == null || artPictureIds.contains(art), '$what uses unknown drawn picture "$pic"');
+    }
+
     check(p.id.isNotEmpty, 'id is empty');
     check(p.ttsLocale.contains('-'), 'ttsLocale "${p.ttsLocale}" should look like en-US');
     check(p.unitSize >= 2 && p.unitSize <= 8, 'unitSize must be 2..8');
@@ -31,7 +38,7 @@ class PackValidator {
       check(l.name.isNotEmpty, 'letter ${l.id} has no name');
       check(l.soundSpeak.isNotEmpty, 'letter ${l.id} has no soundSpeak');
       check(l.exampleWord.isNotEmpty, 'letter ${l.id} has no exampleWord');
-      check(l.picture.isNotEmpty, 'letter ${l.id} has no picture');
+      picture(l.picture, 'letter ${l.id}');
       if (p.hasLetterForms) {
         final f = l.forms;
         check(f != null, 'letter ${l.id} needs forms (isolated/initial/medial/final)');
@@ -58,7 +65,7 @@ class PackValidator {
     final wordIds = <String>{};
     for (final w in p.words) {
       check(wordIds.add(w.id), 'duplicate word id ${w.id}');
-      check(w.picture.isNotEmpty, 'word ${w.id} has no picture');
+      picture(w.picture, 'word ${w.id}');
       check(w.letters.isNotEmpty, 'word ${w.id} has no letters');
       final unknown = w.letters.where((id) => !letterIds.contains(id)).toList();
       check(unknown.isEmpty, 'word ${w.id} uses unknown letters $unknown');
@@ -73,7 +80,7 @@ class PackValidator {
     for (final s in p.sentences) {
       check(sentenceIds.add(s.id), 'duplicate sentence id ${s.id}');
       check(tokenize(s.text).isNotEmpty, 'sentence ${s.id} is empty');
-      check(s.picture.isNotEmpty, 'sentence ${s.id} has no picture');
+      picture(s.picture, 'sentence ${s.id}');
     }
 
     check(p.stories.length == storiesRequired, 'needs $storiesRequired stories, has ${p.stories.length}');
@@ -83,13 +90,18 @@ class PackValidator {
       check(s.title.isNotEmpty, 'story ${s.id} has no title');
       check(s.pages.length >= minStorySentences && s.pages.length <= maxStorySentences,
           'story ${s.id} needs $minStorySentences-$maxStorySentences sentences, has ${s.pages.length}');
+      picture(s.cover, 'story ${s.id} cover');
       for (final page in s.pages) {
         check(page.text.trim().isNotEmpty, 'story ${s.id} has an empty page');
+        picture(page.picture, 'story ${s.id} page');
       }
       final q = s.question;
       if (q != null) {
         check(q.options.length >= 2, 'story ${s.id} question needs 2+ options');
         check(q.answer >= 0 && q.answer < q.options.length, 'story ${s.id} answer index out of range');
+        for (final o in q.options) {
+          picture(o.picture, 'story ${s.id} option ${o.label}');
+        }
       }
     }
     return issues;

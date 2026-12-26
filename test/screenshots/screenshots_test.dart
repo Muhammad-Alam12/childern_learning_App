@@ -12,6 +12,7 @@ import 'package:harf/core/providers.dart';
 import 'package:harf/core/storage/app_state.dart';
 import 'package:harf/features/home/home_screen.dart';
 import 'package:harf/features/lesson/activities/choice.dart';
+import 'package:harf/features/rewards/garden_screen.dart';
 import 'package:harf/features/onboarding/onboarding_screen.dart';
 import 'package:harf/features/splash/splash_screen.dart';
 import 'package:harf/learning/curriculum.dart';
@@ -40,6 +41,11 @@ Future<void> _loadFont(String family, List<String> paths) async {
 
 Future<void> loadRealFonts() async {
   await _loadFont('Andika', ['assets/fonts/Andika-Regular.ttf', 'assets/fonts/Andika-Bold.ttf']);
+  await _loadFont('Fredoka', [
+    'assets/fonts/Fredoka-Medium.ttf',
+    'assets/fonts/Fredoka-SemiBold.ttf',
+    'assets/fonts/Fredoka-Bold.ttf',
+  ]);
   await _loadFont('NotoNastaliqUrdu', ['assets/fonts/NotoNastaliqUrdu.ttf']);
   await _loadFont('NotoNaskhArabic', ['assets/fonts/NotoNaskhArabic.ttf']);
   final root = _flutterRoot();
@@ -89,11 +95,17 @@ void main() {
 
   setUp(() async {
     resetHomeHint();
+    resetGardenMemory();
     await loadRealFonts();
   });
 
   testWidgets('01 splash', (tester) async {
-    await pumpApp(tester, AppState(settings: AppSettings(uiLocale: 'en')), location: '/splash', size: shotSize);
+    await pumpApp(
+      tester,
+      AppState(settings: AppSettings(uiLocale: 'en')),
+      location: '/splash',
+      size: shotSize,
+    );
     await tester.pump(const Duration(milliseconds: 1200));
     expect(find.byType(SplashScreen), findsOneWidget);
     await shot(tester, '01_splash');
@@ -101,7 +113,12 @@ void main() {
   }, skip: !enabled);
 
   testWidgets('02 onboarding languages', (tester) async {
-    await pumpApp(tester, AppState(settings: AppSettings(uiLocale: 'en')), location: '/onboarding', size: shotSize);
+    await pumpApp(
+      tester,
+      AppState(settings: AppSettings(uiLocale: 'en')),
+      location: '/onboarding',
+      size: shotSize,
+    );
     await tester.tap(find.text('Next'));
     await settle(tester, 800);
     await tester.tap(find.text('اردو'));
@@ -111,7 +128,12 @@ void main() {
   }, skip: !enabled);
 
   testWidgets('03 onboarding welcome in Urdu', (tester) async {
-    await pumpApp(tester, AppState(settings: AppSettings(uiLocale: 'ur')), location: '/onboarding', size: shotSize);
+    await pumpApp(
+      tester,
+      AppState(settings: AppSettings(uiLocale: 'ur')),
+      location: '/onboarding',
+      size: shotSize,
+    );
     await settle(tester, 600);
     await shot(tester, '03_onboarding_welcome_ur');
   }, skip: !enabled);
@@ -125,7 +147,11 @@ void main() {
   }, skip: !enabled);
 
   testWidgets('05 home map Urdu', (tester) async {
-    final h = await pumpApp(tester, progressed(ui: 'ur', active: 'ur'), size: shotSize);
+    final h = await pumpApp(
+      tester,
+      progressed(ui: 'ur', active: 'ur'),
+      size: shotSize,
+    );
     await markDone(h, 'ur', 3);
     h.container.read(appProvider.notifier).setActiveLanguage('ur');
     await settle(tester, 1200);
@@ -133,7 +159,12 @@ void main() {
   }, skip: !enabled);
 
   testWidgets('06 letter tracing', (tester) async {
-    await pumpApp(tester, progressed(langs: ['en']), location: '/lesson/en/u0-letters', size: shotSize);
+    await pumpApp(
+      tester,
+      progressed(langs: ['en']),
+      location: '/lesson/en/u0-letters',
+      size: shotSize,
+    );
     await settle(tester, 600);
     await tester.tap(find.bySemanticsLabel('Next'));
     await settle(tester, 800);
@@ -145,7 +176,15 @@ void main() {
     final box = tester.getRect(canvas);
     // trace the top curve of the "s"
     final g = await tester.startGesture(box.topLeft + Offset(box.width * 0.74, box.height * 0.24));
-    for (final p in [const Offset(0.62, 0.17), const Offset(0.48, 0.15), const Offset(0.36, 0.2), const Offset(0.3, 0.3), const Offset(0.36, 0.4), const Offset(0.5, 0.47), const Offset(0.6, 0.52)]) {
+    for (final p in [
+      const Offset(0.62, 0.17),
+      const Offset(0.48, 0.15),
+      const Offset(0.36, 0.2),
+      const Offset(0.3, 0.3),
+      const Offset(0.36, 0.4),
+      const Offset(0.5, 0.47),
+      const Offset(0.6, 0.52),
+    ]) {
       await g.moveTo(box.topLeft + Offset(box.width * p.dx, box.height * p.dy));
       await tester.pump(const Duration(milliseconds: 16));
     }
@@ -179,7 +218,12 @@ void main() {
   }, skip: !enabled);
 
   testWidgets('09 Arabic letter shapes', (tester) async {
-    await pumpApp(tester, progressed(langs: ['ar'], active: 'ar', ui: 'ar'), location: '/lesson/ar/u0-forms', size: shotSize);
+    await pumpApp(
+      tester,
+      progressed(langs: ['ar'], active: 'ar', ui: 'ar'),
+      location: '/lesson/ar/u0-forms',
+      size: shotSize,
+    );
     await settle(tester, 1500);
     // past alif (which does not join) to ب, a joining letter
     await tester.tap(find.bySemanticsLabel('التالي'));
@@ -191,7 +235,11 @@ void main() {
   }, skip: !enabled);
 
   testWidgets('10 blending in Urdu', (tester) async {
-    final h = await pumpApp(tester, progressed(langs: ['ur'], active: 'ur', ui: 'ur'), size: shotSize);
+    final h = await pumpApp(
+      tester,
+      progressed(langs: ['ur'], active: 'ur', ui: 'ur'),
+      size: shotSize,
+    );
     h.router.go('/lesson/ur/u1-blend');
     await settle(tester, 800);
     await tester.tap(find.byKey(const ValueKey('blend-letter-0')));
@@ -199,5 +247,62 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('blend-letter-1')));
     await settle(tester, 700);
     await shot(tester, '10_blending_ur');
+  }, skip: !enabled);
+
+  testWidgets('11 rewards: lesson complete with a new sticker', (tester) async {
+    await pumpApp(
+      tester,
+      progressed(langs: ['en']),
+      location: '/lesson/en/u0-sounds',
+      size: shotSize,
+    );
+    var steps = 0;
+    while (find.byType(ChoiceBoard).evaluate().isNotEmpty && steps < 20) {
+      final board = tester.widget<ChoiceBoard>(find.byType(ChoiceBoard));
+      await tester.tap(find.byKey(ValueKey('option-${board.answerId}')));
+      await settle(tester, 1600);
+      steps++;
+    }
+    await settle(tester, 1500);
+    await shot(tester, '11_rewards_sticker');
+  }, skip: !enabled);
+
+  testWidgets('12 garden', (tester) async {
+    final h = await pumpApp(tester, progressed(), size: shotSize);
+    await markDone(h, 'en', 14);
+    await markDone(h, 'ur', 9);
+    h.router.push('/garden');
+    await settle(tester, 1000);
+    await shot(tester, '12_garden');
+    await settle(tester, 2500);
+  }, skip: !enabled);
+
+  testWidgets('13 sticker book', (tester) async {
+    final h = await pumpApp(tester, progressed(), size: shotSize);
+    await markDone(h, 'en', 13);
+    h.router.push('/stickers');
+    await settle(tester, 1500);
+    await shot(tester, '13_sticker_book');
+  }, skip: !enabled);
+
+  testWidgets('14 world map further along (forest, mountains)', (tester) async {
+    final h = await pumpApp(tester, progressed(langs: ['en']), size: shotSize);
+    final cur = h.container.read(curriculumProvider('en'))!;
+    final idx = cur.nodes.indexWhere((n) => n.unit == 3);
+    await markDone(h, 'en', idx + 1);
+    h.container.read(appProvider.notifier).setActiveLanguage('en');
+    await settle(tester, 1600);
+    await shot(tester, '14_home_world_map');
+  }, skip: !enabled);
+
+  testWidgets('15 meet a letter (Urdu)', (tester) async {
+    await pumpApp(
+      tester,
+      progressed(langs: ['ur'], active: 'ur', ui: 'ur'),
+      location: '/lesson/ur/u0-letters',
+      size: shotSize,
+    );
+    await settle(tester, 1500);
+    await shot(tester, '15_meet_letter_ur');
   }, skip: !enabled);
 }

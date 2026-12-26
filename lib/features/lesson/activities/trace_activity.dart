@@ -8,7 +8,6 @@ import '../../../learning/lesson_plan.dart';
 import '../../../tracing/glyph_sampler.dart';
 import '../../../tracing/tracing_scorer.dart';
 import '../../../widgets/bouncy.dart';
-import '../../../widgets/common.dart';
 import '../lesson_context.dart';
 
 /// Finger tracing over a big letter.
@@ -28,8 +27,12 @@ class TraceView extends StatefulWidget {
 }
 
 class _TraceViewState extends State<TraceView> with TickerProviderStateMixin {
-  late final AnimationController _hint = AnimationController(vsync: this, duration: const Duration(milliseconds: 2200))..repeat();
-  late final AnimationController _celebrate = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  late final AnimationController _hint = AnimationController(vsync: this, duration: const Duration(milliseconds: 2200))
+    ..repeat();
+  late final AnimationController _celebrate = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
   GlyphSample? _sample;
   final List<List<Offset>> _strokes = [];
   int _checks = 0;
@@ -37,6 +40,26 @@ class _TraceViewState extends State<TraceView> with TickerProviderStateMixin {
   bool _done = false;
   int _stars = 0;
   String? _note;
+  final Stopwatch _clock = Stopwatch()..start();
+  final List<Sparkle> _sparkles = [];
+  Offset? _lastSparkle;
+  final Random _rnd = Random(3);
+
+  void _addSparkle(Offset p) {
+    if (HarfMotion.reduced(context)) return;
+    if (_lastSparkle != null && (p - _lastSparkle!).distance < 14) return;
+    _lastSparkle = p;
+    final now = _clock.elapsedMilliseconds;
+    _sparkles.removeWhere((s) => now - s.born > Sparkle.life);
+    _sparkles.add(
+      Sparkle(
+        p + Offset(_rnd.nextDouble() * 12 - 6, _rnd.nextDouble() * 12 - 6),
+        now,
+        HarfColors.tiles[_rnd.nextInt(HarfColors.tiles.length)],
+        4 + _rnd.nextDouble() * 5,
+      ),
+    );
+  }
 
   Letter get letter => widget.ctx.pack.letter(widget.item.letterId);
   double get size => widget.canvasSize;
@@ -121,48 +144,68 @@ class _TraceViewState extends State<TraceView> with TickerProviderStateMixin {
                   scale: _done && i < _stars ? 1 : 0.0,
                   duration: Duration(milliseconds: 400 + i * 150),
                   curve: Curves.elasticOut,
-                  child: const Padding(padding: EdgeInsets.symmetric(horizontal: 4), child: Pic('⭐', size: 30)),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 4),
+                    child: Icon(
+                      Icons.star_rounded,
+                      color: HarfColors.sun,
+                      size: 40,
+                      shadows: [Shadow(color: HarfColors.sunDeep, offset: Offset(0, 3))],
+                    ),
+                  ),
                 ),
             ],
           ),
         ),
         Expanded(
           child: Center(
-            child: Shake(
-              trigger: _shake,
-              child: Container(
-                width: size + 24,
-                height: size + 24,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(40),
-                  boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 0, offset: const Offset(0, 8))],
-                ),
-                child: GestureDetector(
-                  key: const ValueKey('trace-canvas'),
-                  onPanStart: _done ? null : (d) => setState(() => _strokes.add([d.localPosition])),
-                  onPanUpdate: _done
-                      ? null
-                      : (d) => setState(() {
-                          if (_strokes.isEmpty) _strokes.add([]);
-                          _strokes.last.add(d.localPosition);
-                        }),
-                  onPanEnd: _done ? null : (_) => _evaluate(explicit: false),
-                  child: AnimatedBuilder(
-                    animation: Listenable.merge([_hint, _celebrate]),
-                    builder: (_, _) => CustomPaint(
-                      size: Size.square(size),
-                      painter: TracePainter(
-                        letter: letter,
-                        font: ctx.font,
-                        dir: ctx.dir,
-                        sample: s,
-                        strokes: _strokes,
-                        hintT: _hint.value,
-                        done: _done,
-                        celebrateT: _celebrate.value,
-                        brush: tolerance * 0.9,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Shake(
+                trigger: _shake,
+                child: Container(
+                  width: size + 24,
+                  height: size + 24,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(40),
+                    border: Border.all(color: HarfColors.skyLight, width: 4),
+                    boxShadow: HarfShadows.card,
+                  ),
+                  child: GestureDetector(
+                    key: const ValueKey('trace-canvas'),
+                    onPanStart: _done
+                        ? null
+                        : (d) => setState(() {
+                            _strokes.add([d.localPosition]);
+                            _addSparkle(d.localPosition);
+                          }),
+                    onPanUpdate: _done
+                        ? null
+                        : (d) => setState(() {
+                            if (_strokes.isEmpty) _strokes.add([]);
+                            _strokes.last.add(d.localPosition);
+                            _addSparkle(d.localPosition);
+                          }),
+                    onPanEnd: _done ? null : (_) => _evaluate(explicit: false),
+                    child: AnimatedBuilder(
+                      animation: Listenable.merge([_hint, _celebrate]),
+                      builder: (_, _) => CustomPaint(
+                        size: Size.square(size),
+                        painter: TracePainter(
+                          letter: letter,
+                          font: ctx.font,
+                          dir: ctx.dir,
+                          sample: s,
+                          strokes: _strokes,
+                          hintT: _hint.value,
+                          done: _done,
+                          celebrateT: _celebrate.value,
+                          brush: tolerance * 0.9,
+                          sparkles: _sparkles,
+                          now: _clock.elapsedMilliseconds,
+                        ),
                       ),
                     ),
                   ),
@@ -171,10 +214,8 @@ class _TraceViewState extends State<TraceView> with TickerProviderStateMixin {
             ),
           ),
         ),
-        SizedBox(
-          height: 34,
-          child: _note == null ? null : Text(_note!, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: HarfColors.coralDark)),
-        ),
+        // The "keep going" note is said by the guide and shown in its bubble.
+        SizedBox(height: _note == null ? 16 : 18),
         Padding(
           padding: const EdgeInsets.only(bottom: 20, top: 4),
           child: Row(
@@ -219,8 +260,12 @@ class TracePainter extends CustomPainter {
     required this.done,
     required this.celebrateT,
     required this.brush,
+    this.sparkles = const [],
+    this.now = 0,
   });
 
+  final List<Sparkle> sparkles;
+  final int now;
   final Letter letter;
   final String font;
   final TextDirection dir;
@@ -235,11 +280,32 @@ class TracePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final s = size.width;
     final smp = sample;
-    // Faint filled letter with an outline as the guide (once it is measured).
+    // Faint filled letter, a softly glowing guide path, then a crisp outline.
     if (smp != null) {
-      final fill = glyphPainter(letter.glyph, font, s, dir,
-          color: done ? const Color(0xFFBFEBC9) : const Color(0xFFF1EBE0), fontSize: smp.fontSize);
+      final fill = glyphPainter(
+        letter.glyph,
+        font,
+        s,
+        dir,
+        color: done ? const Color(0xFFCFF0DA) : const Color(0xFFF3EEE6),
+        fontSize: smp.fontSize,
+      );
       fill.paint(canvas, smp.origin);
+      final glowA = done ? 0.5 : 0.28 + 0.22 * (0.5 + 0.5 * sin(hintT * 2 * pi));
+      final glow = glyphPainter(
+        letter.glyph,
+        font,
+        s,
+        dir,
+        fontSize: smp.fontSize,
+        foreground: Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 12
+          ..strokeJoin = StrokeJoin.round
+          ..color = (done ? HarfColors.leaf : HarfColors.sky).withValues(alpha: glowA)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 7),
+      );
+      glow.paint(canvas, smp.origin);
       final outline = glyphPainter(
         letter.glyph,
         font,
@@ -249,19 +315,33 @@ class TracePainter extends CustomPainter {
         foreground: Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3
-          ..color = done ? HarfColors.leaf : const Color(0xFFB8AC98),
+          ..color = done ? HarfColors.leaf : const Color(0xFF8FB8E0),
       );
       outline.paint(canvas, smp.origin);
     } else {
-      final fill = glyphPainter(letter.glyph, font, s, dir, color: const Color(0xFFF1EBE0));
+      final fill = glyphPainter(letter.glyph, font, s, dir, color: const Color(0xFFF3EEE6));
       fill.paint(canvas, glyphOrigin(fill, s));
     }
 
-    // Child's strokes.
+    // Child's strokes: a soft glow under a bright crayon line with a shine.
+    final inkColor = done ? HarfColors.leaf : HarfColors.coral;
+    final glowInk = Paint()
+      ..color = inkColor.withValues(alpha: 0.3)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = brush * 1.5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
     final ink = Paint()
-      ..color = done ? HarfColors.leaf : HarfColors.coral
+      ..color = inkColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = brush
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final shine = Paint()
+      ..color = Colors.white.withValues(alpha: 0.45)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = brush * 0.22
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     for (final st in strokes) {
@@ -273,7 +353,28 @@ class TracePainter extends CustomPainter {
       for (final p in st.skip(1)) {
         path.lineTo(p.dx, p.dy);
       }
+      canvas.drawPath(path, glowInk);
       canvas.drawPath(path, ink);
+      canvas.drawPath(path.shift(Offset(-brush * 0.12, -brush * 0.12)), shine);
+    }
+
+    // Sparkle trail behind the finger.
+    for (final sp in sparkles) {
+      final age = (now - sp.born) / Sparkle.life;
+      if (age < 0 || age >= 1) continue;
+      final r = sp.size * (1 - age * 0.6);
+      final o = sp.at + Offset(0, -10 * age);
+      final paint = Paint()..color = sp.color.withValues(alpha: 1 - age);
+      canvas.drawPath(
+        Path()
+          ..moveTo(o.dx, o.dy - r)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx + r, o.dy)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx, o.dy + r)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx - r, o.dy)
+          ..quadraticBezierTo(o.dx, o.dy, o.dx, o.dy - r)
+          ..close(),
+        paint,
+      );
     }
 
     if (smp == null || done) {
@@ -281,7 +382,11 @@ class TracePainter extends CustomPainter {
         final p = Paint()..color = HarfColors.sun.withValues(alpha: 1 - celebrateT);
         for (var i = 0; i < 10; i++) {
           final a = i * pi / 5;
-          canvas.drawCircle(Offset(s / 2 + cos(a) * s * 0.42 * celebrateT, s / 2 + sin(a) * s * 0.42 * celebrateT), 7, p);
+          canvas.drawCircle(
+            Offset(s / 2 + cos(a) * s * 0.42 * celebrateT, s / 2 + sin(a) * s * 0.42 * celebrateT),
+            7,
+            p,
+          );
         }
       }
       return;
@@ -313,7 +418,16 @@ class TracePainter extends CustomPainter {
   void _bubble(Canvas canvas, Offset at, String label, bool active) {
     canvas.drawCircle(at, 14, Paint()..color = active ? HarfColors.sky : const Color(0xFF9CCFF5));
     final tp = TextPainter(
-      text: TextSpan(text: label, style: const TextStyle(fontFamily: 'Andika', fontSize: 16, color: Colors.white, fontWeight: FontWeight.w700, height: 1)),
+      text: TextSpan(
+        text: label,
+        style: const TextStyle(
+          fontFamily: 'Andika',
+          fontSize: 16,
+          color: Colors.white,
+          fontWeight: FontWeight.w700,
+          height: 1,
+        ),
+      ),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, at - Offset(tp.width / 2, tp.height / 2));
@@ -336,4 +450,14 @@ class TracePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(TracePainter old) => true;
+}
+
+/// One sparkle of the tracing trail.
+class Sparkle {
+  Sparkle(this.at, this.born, this.color, this.size);
+  static const life = 650;
+  final Offset at;
+  final int born;
+  final Color color;
+  final double size;
 }

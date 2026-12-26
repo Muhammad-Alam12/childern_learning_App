@@ -381,7 +381,7 @@
    "sound": "ظَ",
    "soundSpeak": "ظَ",
    "exampleWord": "ظرف",
-   "picture": "✉️",
+   "picture": "art:pot",
    "joins": true,
    "forms": {
     "isolated": "ظ",
@@ -904,7 +904,7 @@
   {
    "id": "w26",
    "text": "ٹوپی",
-   "picture": "👒",
+   "picture": "art:red-cap",
    "letters": [
     "tte",
     "wao",
@@ -1030,11 +1030,11 @@
   {
    "id": "alis-ball",
    "title": "علی کی گیند",
-   "cover": "⚽",
+   "cover": "art:red-ball",
    "pages": [
     {
      "text": "علی کے پاس ایک لال گیند ہے۔",
-     "picture": "⚽"
+     "picture": "art:red-ball"
     },
     {
      "text": "علی باغ میں گیند سے کھیلتا ہے۔",

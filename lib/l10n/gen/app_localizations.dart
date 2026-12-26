@@ -782,6 +782,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} years'**
   String yearsOld(int n);
+
+  /// No description provided for @calmMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Calmer motion'**
+  String get calmMotion;
+
+  /// No description provided for @calmMotionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer bouncing and moving animations'**
+  String get calmMotionHint;
+
+  /// No description provided for @region0.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunny Meadow'**
+  String get region0;
+
+  /// No description provided for @region1.
+  ///
+  /// In en, this message translates to:
+  /// **'Shell Beach'**
+  String get region1;
+
+  /// No description provided for @region2.
+  ///
+  /// In en, this message translates to:
+  /// **'Whisper Forest'**
+  String get region2;
+
+  /// No description provided for @region3.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Mountains'**
+  String get region3;
+
+  /// No description provided for @region4.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Dunes'**
+  String get region4;
+
+  /// No description provided for @region5.
+  ///
+  /// In en, this message translates to:
+  /// **'Starry Sky'**
+  String get region5;
+
+  /// No description provided for @region6.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowy Valley'**
+  String get region6;
+
+  /// No description provided for @region7.
+  ///
+  /// In en, this message translates to:
+  /// **'Coral Sea'**
+  String get region7;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

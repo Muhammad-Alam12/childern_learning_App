@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../content/art_ids.dart';
 import '../core/theme/app_theme.dart';
+import 'art/art_pictures.dart';
 import 'bouncy.dart';
+import 'ui/chunky.dart';
 
 enum AnswerState { idle, correct, wrong }
 
-/// A big tappable answer card (picture, word or letter inside).
+/// A big tappable answer card (picture, word or letter inside): a chunky white
+/// tile that presses down; green and springy when right, soft and faded when not.
 class AnswerCard extends StatelessWidget {
   const AnswerCard({
     super.key,
@@ -27,37 +31,32 @@ class AnswerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final border = switch (state) {
-      AnswerState.correct => HarfColors.leaf,
-      AnswerState.wrong => HarfColors.locked,
-      AnswerState.idle => Colors.transparent,
+    final (bg, lip, border) = switch (state) {
+      AnswerState.correct => (const Color(0xFFE6F8EC), HarfColors.leaf, HarfColors.leaf),
+      AnswerState.wrong => (const Color(0xFFF4F1EC), HarfColors.locked, HarfColors.locked),
+      AnswerState.idle => (Colors.white, HarfColors.line, HarfColors.line),
     };
     return Shake(
       trigger: shake,
-      child: Bouncy(
-        onTap: onTap,
-        sound: false,
-        semanticLabel: semanticLabel,
-        child: AnimatedScale(
-          scale: state == AnswerState.correct ? 1.08 : 1,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.elasticOut,
-          child: AnimatedOpacity(
-            opacity: state == AnswerState.wrong ? 0.45 : 1,
-            duration: const Duration(milliseconds: 250),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 220),
-              width: width,
-              height: height,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: state == AnswerState.correct ? const Color(0xFFE9F9EE) : Colors.white,
-                borderRadius: BorderRadius.circular(30),
-                border: Border.all(color: border, width: 5),
-                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 0, offset: const Offset(0, 6))],
-              ),
-              child: child,
-            ),
+      child: AnimatedScale(
+        scale: state == AnswerState.correct ? 1.06 : 1,
+        duration: HarfMotion.of(context, const Duration(milliseconds: 300)),
+        curve: Curves.elasticOut,
+        child: AnimatedOpacity(
+          opacity: state == AnswerState.wrong ? 0.5 : 1,
+          duration: HarfMotion.of(context, const Duration(milliseconds: 250)),
+          child: Chunky(
+            onTap: onTap,
+            sound: false,
+            semanticLabel: semanticLabel,
+            color: bg,
+            lipColor: lip,
+            border: BorderSide(color: border, width: 3),
+            radius: 30,
+            depth: 7,
+            width: width,
+            height: height,
+            child: child,
           ),
         ),
       ),
@@ -65,18 +64,22 @@ class AnswerCard extends StatelessWidget {
   }
 }
 
-/// An emoji picture, sized.
+/// A picture, sized: an emoji, or one of Harf's own drawings (`art:<id>`).
 class Pic extends StatelessWidget {
   const Pic(this.emoji, {super.key, this.size = 72});
   final String emoji;
   final double size;
   @override
-  Widget build(BuildContext context) => Text(
-    emoji,
-    textAlign: TextAlign.center,
-    textDirection: TextDirection.ltr,
-    style: emojiStyle.copyWith(fontSize: size),
-  );
+  Widget build(BuildContext context) {
+    final art = artIdOf(emoji);
+    if (art != null) return ArtPicture(art, size: size);
+    return Text(
+      emoji,
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.ltr,
+      style: emojiStyle.copyWith(fontSize: size),
+    );
+  }
 }
 
 /// A big speaker button that pulses gently to invite a tap.
@@ -91,8 +94,7 @@ class SpeakerButton extends StatefulWidget {
 }
 
 class _SpeakerButtonState extends State<SpeakerButton> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))
-    ..repeat(reverse: true);
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
 
   @override
   void dispose() {
@@ -101,18 +103,46 @@ class _SpeakerButtonState extends State<SpeakerButton> with SingleTickerProvider
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _c,
-    builder: (_, child) => Transform.scale(scale: 1 + 0.06 * Curves.easeInOut.transform(_c.value), child: child),
-    child: RoundButton(
-      icon: Icons.volume_up_rounded,
-      onTap: widget.onTap,
-      size: widget.size,
-      color: HarfColors.sky,
-      iconColor: Colors.white,
-      label: widget.label,
-    ),
-  );
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduced = HarfMotion.reduced(context);
+    if (reduced && _c.isAnimating) _c.stop();
+    if (!reduced && !_c.isAnimating) _c.repeat(reverse: true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.size;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (_, child) {
+        final v = Curves.easeInOut.transform(_c.value);
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            // soft sound rings
+            Container(
+              width: s * (1.18 + 0.12 * v),
+              height: s * (1.18 + 0.12 * v),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: HarfColors.sky.withValues(alpha: 0.14 * (1 - v) + 0.06),
+              ),
+            ),
+            Transform.scale(scale: 1 + 0.04 * v, child: child),
+          ],
+        );
+      },
+      child: RoundButton(
+        icon: Icons.volume_up_rounded,
+        onTap: widget.onTap,
+        size: s,
+        color: HarfColors.sky,
+        iconColor: Colors.white,
+        label: widget.label,
+      ),
+    );
+  }
 }
 
 /// Arrow that points forward; Material mirrors it automatically in RTL.

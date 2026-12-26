@@ -58,7 +58,7 @@
    "sound": "تَ",
    "soundSpeak": "تَ",
    "exampleWord": "تمر",
-   "picture": "🌴",
+   "picture": "art:dates",
    "joins": true,
    "forms": {
     "isolated": "ت",
@@ -810,7 +810,7 @@
     },
     {
      "text": "تتدحرج الكرة تحت الكرسي.",
-     "picture": "🛋️"
+     "picture": "art:chair-ball"
     },
     {
      "text": "تجد سوسو الكرة وتفرح.",
@@ -843,11 +843,11 @@
   {
    "id": "apple-tree",
    "title": "شجرة التفاح",
-   "cover": "🌳",
+   "cover": "art:apple-tree",
    "pages": [
     {
      "text": "في الحديقة شجرة تفاح كبيرة.",
-     "picture": "🌳"
+     "picture": "art:apple-tree"
     },
     {
      "text": "جاء عصفور وجلس على الغصن.",

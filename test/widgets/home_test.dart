@@ -11,7 +11,7 @@ void main() {
   testWidgets('home map shows greeting, units and stages, and speaks the hint', (tester) async {
     final h = await pumpApp(tester, stateWithChild(languages: ['en']));
     expect(find.text('Hi Amna!'), findsOneWidget);
-    expect(find.byType(PathMap), findsOneWidget);
+    expect(find.byType(WorldMap), findsOneWidget);
     expect(find.text('Unit 1'), findsOneWidget);
     expect(find.text('Sounds'), findsWidgets);
     expect(h.audio.said, contains('Tap the glowing circle to play!'));

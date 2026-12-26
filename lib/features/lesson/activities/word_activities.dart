@@ -6,6 +6,7 @@ import '../../../learning/lesson_plan.dart';
 import '../../../widgets/bouncy.dart';
 import '../../../widgets/common.dart';
 import '../../../widgets/letter_buddy.dart';
+import '../../../widgets/ui/chunky.dart';
 import '../lesson_context.dart';
 import 'choice.dart';
 import 'letter_activities.dart';
@@ -24,6 +25,7 @@ class BlendView extends StatefulWidget {
 class _BlendViewState extends State<BlendView> {
   final Set<int> _tapped = {};
   final Map<int, int> _wiggle = {};
+  bool _squeeze = false;
   bool _merged = false;
   bool _asking = false;
 
@@ -45,9 +47,13 @@ class _BlendViewState extends State<BlendView> {
   }
 
   Future<void> _merge() async {
-    if (_merged) return;
+    if (_merged || _squeeze) return;
+    // The letters slide together, then become one word.
+    setState(() => _squeeze = true);
+    await Future<void>.delayed(const Duration(milliseconds: 480));
+    if (!mounted) return;
     setState(() => _merged = true);
-    await Future<void>.delayed(const Duration(milliseconds: 650));
+    await Future<void>.delayed(const Duration(milliseconds: 450));
     if (!mounted) return;
     await widget.ctx.sayWord(word);
     await Future<void>.delayed(const Duration(milliseconds: 400));
@@ -64,7 +70,11 @@ class _BlendViewState extends State<BlendView> {
         prompt: Bouncy(
           onTap: () => ctx.sayWord(word),
           semanticLabel: word.text,
-          child: Text(word.text, textDirection: ctx.dir, style: ctx.text(64, weight: FontWeight.w700)),
+          child: Text(
+            word.text,
+            textDirection: ctx.dir,
+            style: ctx.text(64, weight: FontWeight.w700),
+          ),
         ),
         answerId: word.id,
         onAttempt: ctx.onAttempt,
@@ -91,34 +101,53 @@ class _BlendViewState extends State<BlendView> {
                       key: const ValueKey('merged'),
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 6),
-                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(36)),
-                        child: Text(word.text, textDirection: ctx.dir, style: ctx.text(72, color: HarfColors.plum, weight: FontWeight.w700)),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(36),
+                          border: Border.all(color: HarfColors.lilac, width: 4),
+                          boxShadow: HarfShadows.lip(HarfColors.plum.withValues(alpha: 0.35), 6),
+                        ),
+                        child: Text(
+                          word.text,
+                          textDirection: ctx.dir,
+                          style: ctx.text(72, color: HarfColors.plum, weight: FontWeight.w700),
+                        ),
                       ),
                     )
                   : LayoutBuilder(
                       key: const ValueKey('tiles'),
                       builder: (context, box) => Row(
-                      mainAxisSize: MainAxisSize.min,
-                      textDirection: ctx.dir,
-                      children: [
-                        for (var i = 0; i < letters.length; i++)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6),
-                            child: LetterBuddy(
-                              key: ValueKey('blend-letter-$i'),
-                              glyph: letters[i].glyph,
-                              fontFamily: ctx.font,
-                              size: ((box.maxWidth - 24) / letters.length - 12).clamp(48.0, 92.0),
-                              color: tileColor(ctx.pack, letters[i].id),
-                              wiggleKey: _wiggle[i] ?? 0,
-                              highlight: _tapped.contains(i),
-                              textDirection: ctx.dir,
-                              onTap: () => _tapLetter(i),
-                              semanticLabel: letters[i].name,
+                        mainAxisSize: MainAxisSize.min,
+                        textDirection: ctx.dir,
+                        children: [
+                          for (var i = 0; i < letters.length; i++)
+                            AnimatedSlide(
+                              duration: HarfMotion.of(context, const Duration(milliseconds: 420)),
+                              curve: Curves.easeInBack,
+                              offset: _squeeze
+                                  ? Offset(
+                                      ((letters.length - 1) / 2 - i) * 0.6 * (ctx.dir == TextDirection.rtl ? -1 : 1),
+                                      0,
+                                    )
+                                  : Offset.zero,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 6),
+                                child: LetterBuddy(
+                                  key: ValueKey('blend-letter-$i'),
+                                  glyph: letters[i].glyph,
+                                  fontFamily: ctx.font,
+                                  size: ((box.maxWidth - 24) / letters.length - 12).clamp(48.0, 92.0),
+                                  color: tileColor(ctx.pack, letters[i].id),
+                                  wiggleKey: _wiggle[i] ?? 0,
+                                  highlight: _tapped.contains(i),
+                                  textDirection: ctx.dir,
+                                  onTap: () => _tapLetter(i),
+                                  semanticLabel: letters[i].name,
+                                ),
+                              ),
                             ),
-                          ),
-                      ],
-                    ),
+                        ],
+                      ),
                     ),
             ),
           ),
@@ -126,18 +155,19 @@ class _BlendViewState extends State<BlendView> {
         const SizedBox(height: 30),
         const Spacer(),
         AnimatedScale(
-          scale: allTapped && !_merged ? 1 : 0.0,
-          duration: const Duration(milliseconds: 400),
+          scale: allTapped && !_squeeze ? 1 : 0.0,
+          duration: HarfMotion.of(context, const Duration(milliseconds: 400)),
           curve: Curves.elasticOut,
-          child: Bouncy(
+          child: Chunky(
             key: const ValueKey('blend-push'),
             onTap: allTapped ? _merge : null,
             semanticLabel: ctx.l10n.stageBlend,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 16),
-              decoration: BoxDecoration(color: HarfColors.coral, borderRadius: BorderRadius.circular(40)),
-              child: const Text('👉 👈', style: TextStyle(fontSize: 40, fontFamilyFallback: emojiFallback)),
-            ),
+            color: HarfColors.coral,
+            lipColor: HarfColors.coralDark,
+            radius: 40,
+            depth: 7,
+            padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 10),
+            child: const Text('👉 👈', style: TextStyle(fontSize: 40, fontFamilyFallback: emojiFallback)),
           ),
         ),
         const SizedBox(height: 36),
@@ -173,12 +203,20 @@ class _WordToPictureViewState extends State<WordToPictureView> {
         semanticLabel: word.text,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 4),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(36)),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(36),
+            boxShadow: HarfShadows.card,
+          ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             textDirection: ctx.dir,
             children: [
-              Text(word.text, textDirection: ctx.dir, style: ctx.text(64, weight: FontWeight.w700)),
+              Text(
+                word.text,
+                textDirection: ctx.dir,
+                style: ctx.text(64, weight: FontWeight.w700),
+              ),
               const SizedBox(width: 10),
               const Icon(Icons.volume_up_rounded, color: HarfColors.sky, size: 32),
             ],
@@ -221,7 +259,19 @@ class _PictureToWordViewState extends State<PictureToWordView> {
     final ctx = widget.ctx;
     final word = ctx.pack.word(widget.item.wordId);
     return ChoiceBoard(
-      prompt: PopIn(child: Pic(word.picture, size: 130)),
+      prompt: PopIn(
+        child: Container(
+          width: 190,
+          height: 190,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: HarfColors.skyLight,
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 6),
+          ),
+          child: Pic(word.picture, size: 110),
+        ),
+      ),
       answerId: word.id,
       cardHeight: 100,
       onAttempt: (ok) {
@@ -239,7 +289,11 @@ class _PictureToWordViewState extends State<PictureToWordView> {
               fit: BoxFit.scaleDown,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text(ctx.pack.word(id).text, textDirection: ctx.dir, style: ctx.text(42, weight: FontWeight.w700)),
+                child: Text(
+                  ctx.pack.word(id).text,
+                  textDirection: ctx.dir,
+                  style: ctx.text(42, weight: FontWeight.w700),
+                ),
               ),
             ),
           ),

@@ -24,6 +24,7 @@ class HarfApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final code = effectiveUiLocale(ref.watch(appProvider.select((s) => s.settings.uiLocale)));
     final router = ref.watch(routerProvider);
+    final calm = ref.watch(appProvider.select((s) => s.settings.calmMotion));
     return MaterialApp.router(
       title: 'Harf',
       debugShowCheckedModeBanner: false,
@@ -37,7 +38,13 @@ class HarfApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
-      builder: (context, child) => UsageTicker(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) {
+        final body = UsageTicker(child: child ?? const SizedBox.shrink());
+        // The grown-up's "calmer motion" switch works like the phone's own
+        // "remove animations": every animated widget reads disableAnimations.
+        if (!calm) return body;
+        return MediaQuery(data: MediaQuery.of(context).copyWith(disableAnimations: true), child: body);
+      },
     );
   }
 }

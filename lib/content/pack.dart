@@ -124,7 +124,8 @@ class Letter {
   final String soundSpeak;
   final String exampleWord;
 
-  /// A picture id. In v1 every picture is an emoji, drawn by the system font.
+  /// A picture: an emoji (drawn by the system font) or `art:<id>`, an
+  /// illustration Harf draws itself (lib/widgets/art).
   final String picture;
   final LetterForms? forms;
   final bool joins;

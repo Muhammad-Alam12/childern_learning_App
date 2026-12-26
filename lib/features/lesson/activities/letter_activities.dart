@@ -101,8 +101,11 @@ class _PickLetterViewState extends State<PickLetterView> {
           ChoiceOption(
             id: id,
             label: ctx.pack.letter(id).name,
-            child: Text(ctx.pack.letter(id).glyph,
-                textDirection: ctx.dir, style: ctx.text(64, color: tileColor(ctx.pack, id), weight: FontWeight.w700).copyWith(height: 1.15)),
+            child: Text(
+              ctx.pack.letter(id).glyph,
+              textDirection: ctx.dir,
+              style: ctx.text(64, color: tileColor(ctx.pack, id), weight: FontWeight.w700).copyWith(height: 1.15),
+            ),
           ),
       ],
     );
@@ -151,55 +154,78 @@ class _MeetLetterViewState extends State<MeetLetterView> {
     return Column(
       children: [
         const Spacer(),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          textDirection: ctx.dir,
-          children: [
-            PopIn(
-              child: LetterBuddy(
-                glyph: l.glyph,
-                fontFamily: ctx.font,
-                size: 170,
-                color: tileColor(ctx.pack, l.id),
-                wiggleKey: _wiggle,
-                textDirection: ctx.dir,
-                onTap: _play,
-                semanticLabel: l.name,
-              ),
-            ),
-            if (l.upper != null) ...[
-              const SizedBox(width: 16),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 20),
+          decoration: BoxDecoration(
+            color: tileColor(ctx.pack, l.id).withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(64),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            textDirection: ctx.dir,
+            children: [
               PopIn(
-                delay: const Duration(milliseconds: 200),
                 child: LetterBuddy(
-                  glyph: l.upper!,
+                  glyph: l.glyph,
                   fontFamily: ctx.font,
-                  size: 110,
-                  color: tileColor(ctx.pack, l.id).withValues(alpha: 0.75),
+                  size: 160,
+                  color: tileColor(ctx.pack, l.id),
+                  wiggleKey: _wiggle,
                   textDirection: ctx.dir,
                   onTap: _play,
+                  semanticLabel: l.name,
                 ),
               ),
+              if (l.upper != null) ...[
+                const SizedBox(width: 16),
+                PopIn(
+                  delay: const Duration(milliseconds: 200),
+                  child: LetterBuddy(
+                    glyph: l.upper!,
+                    fontFamily: ctx.font,
+                    size: 110,
+                    color: tileColor(ctx.pack, l.id).withValues(alpha: 0.75),
+                    textDirection: ctx.dir,
+                    onTap: _play,
+                  ),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
-        const SizedBox(height: 18),
-        Text(l.name, textDirection: ctx.dir, style: ctx.text(34, weight: FontWeight.w700)),
-        Text(l.sound, textDirection: ctx.dir, style: ctx.text(24, color: HarfColors.inkSoft)),
+        const SizedBox(height: 14),
+        Text(
+          l.name,
+          textDirection: ctx.dir,
+          style: ctx.text(34, weight: FontWeight.w700),
+        ),
+        Text(
+          l.sound,
+          textDirection: ctx.dir,
+          style: ctx.text(24, color: HarfColors.inkSoft),
+        ),
         const SizedBox(height: 16),
         Bouncy(
           onTap: () => ctx.sayExample(l),
           semanticLabel: l.exampleWord,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(28),
+              boxShadow: HarfShadows.card,
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               textDirection: ctx.dir,
               children: [
                 Pic(l.picture, size: 52),
                 const SizedBox(width: 14),
-                Text(l.exampleWord, textDirection: ctx.dir, style: ctx.text(30, weight: FontWeight.w700)),
+                Text(
+                  l.exampleWord,
+                  textDirection: ctx.dir,
+                  style: ctx.text(30, weight: FontWeight.w700),
+                ),
               ],
             ),
           ),
@@ -269,7 +295,13 @@ class _FormsIntroViewState extends State<FormsIntroView> {
     return Column(
       children: [
         const Spacer(),
-        LetterBuddy(glyph: letter.glyph, fontFamily: ctx.font, size: 120, color: tileColor(ctx.pack, letter.id), textDirection: ctx.dir),
+        LetterBuddy(
+          glyph: letter.glyph,
+          fontFamily: ctx.font,
+          size: 120,
+          color: tileColor(ctx.pack, letter.id),
+          textDirection: ctx.dir,
+        ),
         const SizedBox(height: 24),
         Directionality(
           textDirection: ctx.dir,
@@ -291,12 +323,20 @@ class _FormsIntroViewState extends State<FormsIntroView> {
                     decoration: BoxDecoration(
                       color: _lit == i ? const Color(0xFFFFF0C2) : Colors.white,
                       borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: _lit == i ? HarfColors.sun : Colors.transparent, width: 4),
+                      border: Border.all(color: _lit == i ? HarfColors.sun : HarfColors.line, width: 4),
+                      boxShadow: HarfShadows.lip(_lit == i ? HarfColors.sunDeep : HarfColors.line, 4),
                     ),
                     child: Column(
                       children: [
-                        Text(cards[i].$1, textDirection: ctx.dir, style: ctx.text(44, weight: FontWeight.w700).copyWith(height: 1.5)),
-                        Text(cards[i].$2, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: HarfColors.inkSoft)),
+                        Text(
+                          cards[i].$1,
+                          textDirection: ctx.dir,
+                          style: ctx.text(44, weight: FontWeight.w700).copyWith(height: 1.5),
+                        ),
+                        Text(
+                          cards[i].$2,
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: HarfColors.inkSoft),
+                        ),
                       ],
                     ),
                   ),
@@ -348,8 +388,16 @@ class _PickFormViewState extends State<PickFormView> {
     return ChoiceBoard(
       prompt: Container(
         padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 4),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(36)),
-        child: Text(form, textDirection: ctx.dir, style: ctx.text(96, color: HarfColors.plum, weight: FontWeight.w700)),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(36),
+          boxShadow: HarfShadows.card,
+        ),
+        child: Text(
+          form,
+          textDirection: ctx.dir,
+          style: ctx.text(96, color: HarfColors.plum, weight: FontWeight.w700),
+        ),
       ),
       answerId: target.id,
       onAttempt: (ok) {
@@ -363,8 +411,11 @@ class _PickFormViewState extends State<PickFormView> {
           ChoiceOption(
             id: id,
             label: ctx.pack.letter(id).name,
-            child: Text(ctx.pack.letter(id).glyph,
-                textDirection: ctx.dir, style: ctx.text(60, color: tileColor(ctx.pack, id), weight: FontWeight.w700).copyWith(height: 1.3)),
+            child: Text(
+              ctx.pack.letter(id).glyph,
+              textDirection: ctx.dir,
+              style: ctx.text(60, color: tileColor(ctx.pack, id), weight: FontWeight.w700).copyWith(height: 1.3),
+            ),
           ),
       ],
     );

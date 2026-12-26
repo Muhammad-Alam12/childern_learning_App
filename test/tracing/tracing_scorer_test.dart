@@ -2,7 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:harf/tracing/tracing_scorer.dart';
 
 /// A vertical bar "letter" sampled every 5 px, like the letter l.
-List<Offset> bar() => [for (double y = 20; y <= 280; y += 5) for (double x = 140; x <= 160; x += 5) Offset(x, y)];
+List<Offset> bar() => [
+  for (double y = 20; y <= 280; y += 5)
+    for (double x = 140; x <= 160; x += 5) Offset(x, y),
+];
 
 void main() {
   const scorer = TracingScorer(tolerance: 25);
@@ -34,7 +37,9 @@ void main() {
 
   test('scribbling all over the screen fails on precision', () {
     final r = scorer.score(bar(), [
-      [for (double y = 0; y <= 300; y += 20) ...[Offset(0, y), Offset(300, y)]],
+      [
+        for (double y = 0; y <= 300; y += 20) ...[Offset(0, y), Offset(300, y)],
+      ],
     ]);
     expect(r.coverage, greaterThan(0.9));
     expect(r.precision, lessThan(0.55));

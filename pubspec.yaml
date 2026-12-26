@@ -1,7 +1,7 @@
 name: harf
 description: "Harf - learn to read in your own language (English, Urdu, Arabic). Offline, no ads."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.11.5
@@ -38,6 +38,7 @@ flutter:
     - assets/packs/ar/audio/
     - assets/sfx/
     - assets/fonts/OFL-Andika.txt
+    - assets/fonts/OFL-Fredoka.txt
     - assets/fonts/OFL-NotoNaskhArabic.txt
     - assets/fonts/OFL-NotoNastaliqUrdu.txt
   fonts:
@@ -45,6 +46,14 @@ flutter:
       fonts:
         - asset: assets/fonts/Andika-Regular.ttf
         - asset: assets/fonts/Andika-Bold.ttf
+          weight: 700
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Fredoka-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Fredoka-Bold.ttf
           weight: 700
     - family: NotoNastaliqUrdu
       fonts:
@@ -57,17 +66,17 @@ flutter_launcher_icons:
   android: true
   ios: false
   image_path: "assets/icon/app_icon.png"
-  adaptive_icon_background: "#FFF4E0"
+  adaptive_icon_background: "#FFF6EA"
   adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
   min_sdk_android: 24
 
 # Native launch screen (cream + logo) shown until Flutter draws its first
 # frame, which is the animated splash (lib/features/splash).
 flutter_native_splash:
-  color: "#FFF4E0"
+  color: "#FFF6EA"
   image: assets/splash/splash_logo.png
   android_12:
-    color: "#FFF4E0"
+    color: "#FFF6EA"
     image: assets/splash/splash_logo_android12.png
   android: true
   ios: false

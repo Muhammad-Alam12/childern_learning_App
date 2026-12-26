@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:harf/content/art_ids.dart';
 import 'package:harf/content/pack.dart';
 import 'package:harf/content/pack_validator.dart';
 
@@ -87,7 +88,12 @@ void main() {
         {'id': 'a', 'glyph': 'ب', 'name': 'ba', 'soundSpeak': 'ba', 'exampleWord': 'w', 'picture': '🐱'},
       ],
       'words': [
-        {'id': 'w1', 'text': 'بت', 'picture': '🐱', 'letters': ['a', 'zz']},
+        {
+          'id': 'w1',
+          'text': 'بت',
+          'picture': '🐱',
+          'letters': ['a', 'zz'],
+        },
       ],
       'sentences': [],
       'stories': [],
@@ -104,9 +110,21 @@ void main() {
 
     test('reports duplicate ids and a misspelled word', () {
       final j = base();
-      (j['letters'] as List).add({'id': 'a', 'glyph': 'ت', 'name': 't', 'soundSpeak': 't', 'exampleWord': 'w', 'picture': '🐯'});
+      (j['letters'] as List).add({
+        'id': 'a',
+        'glyph': 'ت',
+        'name': 't',
+        'soundSpeak': 't',
+        'exampleWord': 'w',
+        'picture': '🐯',
+      });
       j['words'] = [
-        {'id': 'w1', 'text': 'تب', 'picture': '🐱', 'letters': ['a']},
+        {
+          'id': 'w1',
+          'text': 'تب',
+          'picture': '🐱',
+          'letters': ['a'],
+        },
       ];
       final issues = PackValidator.validate(Pack.fromJson(j));
       expect(issues.any((i) => i.contains('duplicate letter id')), isTrue);
@@ -119,5 +137,42 @@ void main() {
     expect(bareWord('ہے۔'), 'ہے');
     expect(bareWord('السماء.'), 'السماء');
     expect(bareWord('"Let'), 'let');
+  });
+
+  group('pictures match their words (v1.1 audit)', () {
+    String pageOf(String lang, String story, int i) => packs[lang]!.story(story).pages[i].picture;
+
+    test('English story and sentence fixes', () {
+      expect(pageOf('en', 'pip-the-pup', 1), 'art:red-cap', reason: 'Pip has a red cap (was a sun hat)');
+      expect(pageOf('en', 'pip-the-pup', 2), 'art:log', reason: 'a big log (was a tree)');
+      expect(pageOf('en', 'sam-and-the-bug', 0), 'art:bug-net', reason: 'a bug net (was a goal net)');
+      expect(pageOf('en', 'max-in-a-box', 3), 'art:mud', reason: 'mud (was sweat drops)');
+      expect(packs['en']!.sentence('s8').picture, 'art:red-cap');
+      expect(packs['en']!.letter('y').picture, 'art:yak', reason: 'yak (was an ox)');
+    });
+
+    test('Urdu and Arabic fixes', () {
+      expect(pageOf('ur', 'alis-ball', 0), 'art:red-ball', reason: 'a red ball (was a football)');
+      expect(packs['ur']!.letter('zoe').picture, 'art:pot', reason: 'ظرف is a vessel in Urdu');
+      expect(packs['ar']!.letter('ta').picture, 'art:dates', reason: 'تمر are dates (was a palm tree)');
+      expect(pageOf('ar', 'susu-the-cat', 3), 'art:chair-ball', reason: 'under the chair (was a sofa)');
+      expect(pageOf('ar', 'apple-tree', 0), 'art:apple-tree');
+    });
+
+    test('no story page uses the sun-hat emoji any more', () {
+      for (final p in packs.values) {
+        for (final s in p.stories) {
+          for (final pg in s.pages) {
+            expect(pg.picture, isNot('👒'), reason: '${p.id}/${s.id}: ${pg.text}');
+          }
+        }
+      }
+    });
+
+    test('the validator rejects unknown drawn pictures', () {
+      expect(artPictureIds, contains('red-cap'));
+      expect(isArtPicture('art:red-cap'), isTrue);
+      expect(artIdOf('🐶'), isNull);
+    });
   });
 }

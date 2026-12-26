@@ -31,7 +31,8 @@ class _ParentScreenState extends ConsumerState<ParentScreen> {
     final s = ref.watch(appProvider);
     final packs = ref.watch(packsProvider);
     final ctl = ref.read(appProvider.notifier);
-    final reportChild = s.children.where((c) => c.id == (_reportChild ?? s.activeChild?.id)).firstOrNull ?? s.activeChild;
+    final reportChild =
+        s.children.where((c) => c.id == (_reportChild ?? s.activeChild?.id)).firstOrNull ?? s.activeChild;
     final usedLangs = {for (final c in s.children) ...c.languages}.where(packs.containsKey).toList();
 
     Widget section(String title, List<Widget> children, {Widget? trailing}) => Padding(
@@ -42,7 +43,12 @@ class _ParentScreenState extends ConsumerState<ParentScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(children: [Expanded(child: Text(title, style: t.titleLarge)), ?trailing]),
+              Row(
+                children: [
+                  Expanded(child: Text(title, style: t.titleLarge)),
+                  ?trailing,
+                ],
+              ),
               const SizedBox(height: 10),
               ...children,
             ],
@@ -51,27 +57,26 @@ class _ParentScreenState extends ConsumerState<ParentScreen> {
       ),
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: HarfColors.cream,
-        title: Text(l.parentTitle, style: t.titleLarge),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          tooltip: l.back,
-          onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
+    return Theme(
+      data: buildAdultTheme(Theme.of(context)),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l.parentTitle, style: t.titleLarge),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_rounded),
+            tooltip: l.back,
+            onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
+          ),
         ),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: [
-          section(
-            l.children,
-            [
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          children: [
+            section(l.children, [
               for (final c in s.children)
                 ListTile(
                   key: ValueKey('child-${c.id}'),
                   contentPadding: EdgeInsets.zero,
-                  leading: CircleAvatar(backgroundColor: HarfColors.cream, child: Pic(c.avatar, size: 24)),
+                  leading: CircleAvatar(backgroundColor: HarfColors.adultBg, child: Pic(c.avatar, size: 24)),
                   title: Text(c.name, style: t.titleMedium),
                   subtitle: Text(
                     '${l.yearsOld(c.age)} · ${c.languages.where(packs.containsKey).map((x) => packs[x]!.nativeName).join(' · ')}',
@@ -86,27 +91,23 @@ class _ParentScreenState extends ConsumerState<ParentScreen> {
                 icon: const Icon(Icons.person_add_alt_1_rounded),
                 label: Text(ctl.canAddChild ? l.addChild : l.upToFour),
               ),
-            ],
-            trailing: Text('${s.children.length}/${AppState.maxChildren}', style: t.bodyMedium),
-          ),
-          section(l.dailyLimit, [
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final m in TimeLimit.options)
-                  ChoiceChip(
-                    label: Text(m == 0 ? l.limitOff : l.minutesShort(m)),
-                    selected: s.settings.dailyLimitMinutes == m,
-                    onSelected: (_) => ctl.setDailyLimit(m),
-                  ),
-              ],
-            ),
-          ]),
-          if (reportChild != null)
-            section(
-              l.progressReport,
-              [
+            ], trailing: Text('${s.children.length}/${AppState.maxChildren}', style: t.bodyMedium)),
+            section(l.dailyLimit, [
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final m in TimeLimit.options)
+                    ChoiceChip(
+                      label: Text(m == 0 ? l.limitOff : l.minutesShort(m)),
+                      selected: s.settings.dailyLimitMinutes == m,
+                      onSelected: (_) => ctl.setDailyLimit(m),
+                    ),
+                ],
+              ),
+            ]),
+            if (reportChild != null)
+              section(l.progressReport, [
                 if (s.children.length > 1)
                   Wrap(
                     spacing: 8,
@@ -120,63 +121,75 @@ class _ParentScreenState extends ConsumerState<ParentScreen> {
                     ],
                   ),
                 ProgressReport(child: reportChild),
-              ],
-            ),
-          section(l.voices, [for (final code in usedLangs) VoiceStatusTile(pack: packs[code]!)]),
-          section(l.aboutHarf, [
-            Text(l.appLanguage, style: t.titleMedium),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final code in supportedUiLanguages)
-                  ChoiceChip(
-                    label: Text(const {'en': 'English', 'ur': 'اردو', 'ar': 'العربية'}[code]!,
-                        style: TextStyle(fontFamily: uiFontFor(code), height: lineHeightFor(uiFontFor(code)))),
-                    selected: effectiveUiLocale(s.settings.uiLocale) == code,
-                    onSelected: (_) => ctl.setUiLocale(code),
+              ]),
+            section(l.voices, [for (final code in usedLangs) VoiceStatusTile(pack: packs[code]!)]),
+            section(l.aboutHarf, [
+              Text(l.appLanguage, style: t.titleMedium),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final code in supportedUiLanguages)
+                    ChoiceChip(
+                      label: Text(
+                        const {'en': 'English', 'ur': 'اردو', 'ar': 'العربية'}[code]!,
+                        style: TextStyle(fontFamily: uiFontFor(code), height: lineHeightFor(uiFontFor(code))),
+                      ),
+                      selected: effectiveUiLocale(s.settings.uiLocale) == code,
+                      onSelected: (_) => ctl.setUiLocale(code),
+                    ),
+                ],
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.soundEffects),
+                value: s.settings.soundOn,
+                onChanged: ctl.setSound,
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.vibration),
+                value: s.settings.hapticsOn,
+                onChanged: ctl.setHaptics,
+              ),
+              SwitchListTile(
+                key: const ValueKey('calm-motion'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.calmMotion),
+                subtitle: Text(l.calmMotionHint, style: t.bodyMedium?.copyWith(color: HarfColors.inkSoft)),
+                value: s.settings.calmMotion,
+                onChanged: ctl.setCalmMotion,
+              ),
+              ListTile(
+                key: const ValueKey('show-intro'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.replay_rounded),
+                title: Text(l.showIntro),
+                onTap: () {
+                  ctl.setOnboardingDone(false);
+                  context.go('/onboarding');
+                },
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.description_outlined),
+                title: Text(l.licences),
+                onTap: () => showLicensePage(context: context, applicationName: 'Harf', applicationVersion: '1.1.0'),
+              ),
+              const SizedBox(height: 6),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.shield_outlined, color: HarfColors.leafDeep),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(l.privacyNote, style: t.bodyMedium?.copyWith(color: HarfColors.inkSoft)),
                   ),
-              ],
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l.soundEffects),
-              value: s.settings.soundOn,
-              onChanged: ctl.setSound,
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l.vibration),
-              value: s.settings.hapticsOn,
-              onChanged: ctl.setHaptics,
-            ),
-            ListTile(
-              key: const ValueKey('show-intro'),
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.replay_rounded),
-              title: Text(l.showIntro),
-              onTap: () {
-                ctl.setOnboardingDone(false);
-                context.go('/onboarding');
-              },
-            ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.description_outlined),
-              title: Text(l.licences),
-              onTap: () => showLicensePage(context: context, applicationName: 'Harf', applicationVersion: '1.0.0'),
-            ),
-            const SizedBox(height: 6),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.shield_outlined, color: HarfColors.leaf),
-                const SizedBox(width: 10),
-                Expanded(child: Text(l.privacyNote, style: t.bodyMedium?.copyWith(color: HarfColors.inkSoft))),
-              ],
-            ),
-          ]),
-        ],
+                ],
+              ),
+            ]),
+          ],
+        ),
       ),
     );
   }
@@ -215,7 +228,10 @@ class ProgressReport extends ConsumerWidget {
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     height: 6 + 48 * (m / maxDay),
-                    decoration: BoxDecoration(color: HarfColors.sky, borderRadius: BorderRadius.circular(6)),
+                    decoration: BoxDecoration(
+                      color: HarfColors.adultAccent.withValues(alpha: 0.75),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
                   ),
                 ),
             ],
@@ -254,7 +270,7 @@ class _LangReport extends ConsumerWidget {
           child: LinearProgressIndicator(
             value: pack.letters.isEmpty ? 0 : learned / pack.letters.length,
             minHeight: 12,
-            backgroundColor: HarfColors.cream,
+            backgroundColor: HarfColors.adultBg,
             valueColor: const AlwaysStoppedAnimation(HarfColors.leaf),
           ),
         ),
@@ -274,8 +290,12 @@ class _LangReport extends ConsumerWidget {
                 if (pack.letterOrNull(id) != null)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-                    decoration: BoxDecoration(color: const Color(0xFFFFE6DE), borderRadius: BorderRadius.circular(14)),
-                    child: Text(pack.letter(id).glyph, textDirection: pack.direction, style: contentStyle(pack.fontFamily, 26, weight: FontWeight.w700)),
+                    decoration: BoxDecoration(color: const Color(0xFFE9EEF3), borderRadius: BorderRadius.circular(12)),
+                    child: Text(
+                      pack.letter(id).glyph,
+                      textDirection: pack.direction,
+                      style: contentStyle(pack.fontFamily, 26, weight: FontWeight.w700),
+                    ),
                   ),
             ],
           ),
@@ -298,7 +318,7 @@ class VoiceStatusTile extends ConsumerWidget {
       contentPadding: EdgeInsets.zero,
       leading: Icon(
         available == false ? Icons.volume_off_rounded : Icons.record_voice_over_rounded,
-        color: available == false ? HarfColors.coralDark : HarfColors.leaf,
+        color: available == false ? HarfColors.coralDark : HarfColors.leafDeep,
       ),
       title: Text(available == false ? l.voiceMissing(pack.nativeName) : l.voiceReady(pack.nativeName)),
     );
@@ -310,10 +330,13 @@ Future<void> showChildEditor(BuildContext context, WidgetRef ref, {ChildProfile?
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
-  backgroundColor: HarfColors.paper,
-  builder: (_) => Padding(
-    padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-    child: ChildEditor(child: child),
+  backgroundColor: HarfColors.adultBg,
+  builder: (_) => Theme(
+    data: buildAdultTheme(Theme.of(context)),
+    child: Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      child: ChildEditor(child: child),
+    ),
   ),
 );
 
@@ -434,8 +457,16 @@ class _ChildEditorState extends ConsumerState<ChildEditor> {
             Wrap(
               spacing: 8,
               children: [
-                ChoiceChip(label: Text(l.startBeginner), selected: !_someLetters, onSelected: (_) => setState(() => _someLetters = false)),
-                ChoiceChip(label: Text(l.startSomeLetters), selected: _someLetters, onSelected: (_) => setState(() => _someLetters = true)),
+                ChoiceChip(
+                  label: Text(l.startBeginner),
+                  selected: !_someLetters,
+                  onSelected: (_) => setState(() => _someLetters = false),
+                ),
+                ChoiceChip(
+                  label: Text(l.startSomeLetters),
+                  selected: _someLetters,
+                  onSelected: (_) => setState(() => _someLetters = true),
+                ),
               ],
             ),
             const SizedBox(height: 18),

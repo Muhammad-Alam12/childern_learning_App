@@ -9,7 +9,9 @@ import '../../core/theme/app_theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../widgets/bouncy.dart';
 import '../../widgets/common.dart';
+import '../../widgets/critters/critter.dart';
 import '../../widgets/harf_logo.dart';
+import '../../widgets/ui/components.dart';
 
 const avatarChoices = ['🦊', '🐼', '🦁', '🐰', '🐢', '🦉', '🐬', '🦄'];
 
@@ -76,80 +78,108 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: PageView(
-                controller: _pc,
-                onPageChanged: (p) => setState(() => _page = p),
-                physics: const NeverScrollableScrollPhysics(),
-                children: [_welcome(l), _languages(l), _child(l), _ready(l)],
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              const [HarfColors.peach, HarfColors.skyLight, HarfColors.mint, HarfColors.butter][_page],
+              HarfColors.cream,
+            ],
+            stops: const [0, 0.55],
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: PageView(
+                  controller: _pc,
+                  onPageChanged: (p) => setState(() => _page = p),
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [_welcome(l), _languages(l), _child(l), _ready(l)],
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
-              child: Row(
-                children: [
-                  if (_page > 0)
-                    RoundButton(
-                      icon: Icons.arrow_back_rounded,
-                      onTap: () => _go(_page - 1),
-                      size: 56,
-                      label: l.back,
-                    )
-                  else
-                    const SizedBox(width: 56),
-                  Expanded(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (var i = 0; i < pages; i++)
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 250),
-                            margin: const EdgeInsets.symmetric(horizontal: 4),
-                            width: i == _page ? 26 : 10,
-                            height: 10,
-                            decoration: BoxDecoration(
-                              color: i == _page ? HarfColors.coral : HarfColors.locked,
-                              borderRadius: BorderRadius.circular(5),
-                            ),
-                          ),
-                      ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
+                child: Row(
+                  children: [
+                    if (_page > 0)
+                      RoundButton(
+                        icon: Icons.arrow_back_rounded,
+                        onTap: () => _go(_page - 1),
+                        size: 56,
+                        label: l.back,
+                        iconColor: HarfColors.inkSoft,
+                      )
+                    else
+                      const SizedBox(width: 56),
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            for (var i = 0; i < pages; i++)
+                              AnimatedContainer(
+                                duration: const Duration(milliseconds: 250),
+                                margin: const EdgeInsets.symmetric(horizontal: 4),
+                                width: i == _page ? 26 : 10,
+                                height: 10,
+                                decoration: BoxDecoration(
+                                  color: i == _page ? HarfColors.coral : HarfColors.lockedDeep,
+                                  borderRadius: BorderRadius.circular(5),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
                     ),
+                    HarfButton(
+                      key: const ValueKey('onboarding-next'),
+                      label: _page == pages - 1 ? l.start : l.next,
+                      kind: _page == pages - 1 ? HarfButtonKind.go : HarfButtonKind.primary,
+                      onTap: _canContinue ? (_page == pages - 1 ? _finish : () => _go(_page + 1)) : null,
                     ),
-                  ),
-                  FilledButton(
-                    onPressed: _canContinue ? (_page == pages - 1 ? _finish : () => _go(_page + 1)) : null,
-                    child: Text(_page == pages - 1 ? l.start : l.next),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _scroll(List<Widget> children) => ListView(
-    padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
-    children: children,
-  );
+  Widget _scroll(List<Widget> children) =>
+      ListView(padding: const EdgeInsets.fromLTRB(24, 24, 24, 12), children: children);
 
   Widget _welcome(AppLocalizations l) {
     final t = Theme.of(context).textTheme;
     final current = effectiveUiLocale(ref.watch(appProvider).settings.uiLocale);
     const names = {'en': 'English', 'ur': 'اردو', 'ar': 'العربية'};
     return _scroll([
-      const SizedBox(height: 12),
-      const Center(child: HarfLogo(size: 140)),
+      const SizedBox(height: 4),
+      const Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Critter(kind: CritterKind.fox, pose: CritterPose.happy, size: 112),
+          SizedBox(width: 4),
+          HarfLogo(size: 116),
+          SizedBox(width: 4),
+          Critter(kind: CritterKind.owl, pose: CritterPose.idle, size: 92),
+        ],
+      ),
       const SizedBox(height: 20),
       Text(l.onboardWhoTitle, style: t.headlineMedium, textAlign: TextAlign.center),
       const SizedBox(height: 12),
-      Text(l.onboardWhoBody, style: t.bodyLarge?.copyWith(color: HarfColors.inkSoft), textAlign: TextAlign.center),
+      Text(
+        l.onboardWhoBody,
+        style: t.bodyLarge?.copyWith(color: HarfColors.inkSoft),
+        textAlign: TextAlign.center,
+      ),
       const SizedBox(height: 28),
       Text(l.appLanguage, style: t.titleMedium, textAlign: TextAlign.center),
       const SizedBox(height: 10),
@@ -159,14 +189,23 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         runSpacing: 10,
         children: [
           for (final code in supportedUiLanguages)
-            ChoiceChip(
-              label: Text(names[code]!, style: TextStyle(fontFamily: uiFontFor(code), fontSize: 18, height: lineHeightFor(uiFontFor(code)))),
+            HarfChip(
               selected: current == code,
-              onSelected: (_) {
+              semanticLabel: names[code],
+              onTap: () {
                 ref.read(appProvider.notifier).setUiLocale(code);
                 final packs = ref.read(packsProvider);
                 if (packs.containsKey(code)) setState(() => _langs.add(code));
               },
+              child: Text(
+                names[code]!,
+                style: TextStyle(
+                  fontFamily: uiFontFor(code),
+                  fontSize: 18,
+                  height: lineHeightFor(uiFontFor(code)),
+                  color: HarfColors.ink,
+                ),
+              ),
             ),
         ],
       ),
@@ -177,9 +216,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final t = Theme.of(context).textTheme;
     final packs = ref.watch(packsProvider).values.toList();
     return _scroll([
+      const Center(
+        child: Critter(kind: CritterKind.owl, pose: CritterPose.thinking, size: 96),
+      ),
+      const SizedBox(height: 6),
       Text(l.onboardLanguagesTitle, style: t.headlineSmall, textAlign: TextAlign.center),
       const SizedBox(height: 8),
-      Text(l.onboardLanguagesBody, style: t.bodyLarge?.copyWith(color: HarfColors.inkSoft), textAlign: TextAlign.center),
+      Text(
+        l.onboardLanguagesBody,
+        style: t.bodyLarge?.copyWith(color: HarfColors.inkSoft),
+        textAlign: TextAlign.center,
+      ),
       const SizedBox(height: 20),
       for (final p in packs) ...[
         LanguageCard(
@@ -195,6 +242,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   Widget _child(AppLocalizations l) {
     final t = Theme.of(context).textTheme;
     return _scroll([
+      const Center(
+        child: Critter(kind: CritterKind.turtle, pose: CritterPose.happy, size: 96),
+      ),
+      const SizedBox(height: 6),
       Text(l.onboardChildTitle, style: t.headlineSmall, textAlign: TextAlign.center),
       const SizedBox(height: 20),
       TextField(
@@ -210,12 +261,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       const SizedBox(height: 8),
       Wrap(
         spacing: 10,
+        runSpacing: 10,
         children: [
           for (var a = 3; a <= 7; a++)
-            ChoiceChip(
-              label: Text('$a', style: const TextStyle(fontSize: 20, fontFamily: 'Andika')),
+            HarfChip(
               selected: _age == a,
-              onSelected: (_) => setState(() => _age = a),
+              onTap: () => setState(() => _age = a),
+              child: Text(
+                '$a',
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontFamily: 'Fredoka',
+                  fontWeight: FontWeight.w600,
+                  color: HarfColors.ink,
+                ),
+              ),
             ),
         ],
       ),
@@ -237,7 +297,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             width: 44,
             height: 44,
             decoration: const BoxDecoration(color: HarfColors.leafLight, shape: BoxShape.circle),
-            child: Icon(icon, color: HarfColors.leaf),
+            child: Icon(icon, color: HarfColors.leafDeep),
           ),
           const SizedBox(width: 14),
           Expanded(child: Text(text, style: t.bodyLarge)),
@@ -245,17 +305,47 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       ),
     );
     return _scroll([
-      Center(child: PopIn(child: Pic(_avatar, size: 96))),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          const Critter(kind: CritterKind.cat, pose: CritterPose.cheer, size: 82),
+          Container(
+            width: 104,
+            height: 104,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+              border: Border.all(color: HarfColors.sun, width: 5),
+              boxShadow: HarfShadows.lip(HarfColors.sunDeep, 5),
+            ),
+            child: PopIn(child: Pic(_avatar, size: 60)),
+          ),
+          const Critter(kind: CritterKind.fox, pose: CritterPose.cheer, size: 82),
+        ],
+      ),
       const SizedBox(height: 12),
       Text(l.onboardReadyTitle, style: t.headlineMedium, textAlign: TextAlign.center),
       const SizedBox(height: 8),
       if (name.isNotEmpty)
-        Text(l.onboardReadyBody(name), style: t.bodyLarge?.copyWith(color: HarfColors.inkSoft), textAlign: TextAlign.center),
+        Text(
+          l.onboardReadyBody(name),
+          style: t.bodyLarge?.copyWith(color: HarfColors.inkSoft),
+          textAlign: TextAlign.center,
+        ),
       const SizedBox(height: 20),
-      promise(Icons.block_rounded, l.promiseNoAds),
-      promise(Icons.wifi_off_rounded, l.promiseOffline),
-      promise(Icons.save_rounded, l.promiseProgress),
-      promise(Icons.spa_rounded, l.promiseCalm),
+      HarfCard(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        child: Column(
+          children: [
+            promise(Icons.block_rounded, l.promiseNoAds),
+            promise(Icons.wifi_off_rounded, l.promiseOffline),
+            promise(Icons.save_rounded, l.promiseProgress),
+            promise(Icons.spa_rounded, l.promiseCalm),
+          ],
+        ),
+      ),
     ]);
   }
 }
@@ -269,17 +359,17 @@ class LanguageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sample = pack.letters.take(3).map((l) => l.glyph).join(pack.isRtl ? ' ' : ' ');
-    return Bouncy(
-      onTap: onTap,
-      semanticLabel: pack.name,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        decoration: BoxDecoration(
-          color: selected ? const Color(0xFFFFE6DE) : Colors.white,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: selected ? HarfColors.coral : Colors.transparent, width: 3),
-        ),
+    return Semantics(
+      selected: selected,
+      child: Chunky(
+        onTap: onTap,
+        semanticLabel: pack.name,
+        color: selected ? const Color(0xFFFFEDE3) : Colors.white,
+        lipColor: selected ? HarfColors.coral : HarfColors.line,
+        border: BorderSide(color: selected ? HarfColors.coral : HarfColors.line, width: 3),
+        radius: 26,
+        depth: 6,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           children: [
             Container(
@@ -287,14 +377,21 @@ class LanguageCard extends StatelessWidget {
               height: 64,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: HarfColors.cream, borderRadius: BorderRadius.circular(18)),
-              child: Text(sample, textDirection: pack.direction, style: contentStyle(pack.fontFamily, 22).copyWith(height: 1.2)),
+              child: Text(
+                sample,
+                textDirection: pack.direction,
+                style: contentStyle(pack.fontFamily, 22).copyWith(height: 1.2),
+              ),
             ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(pack.nativeName, style: contentStyle(pack.fontFamily, 22, weight: FontWeight.w700).copyWith(height: 1.4)),
+                  Text(
+                    pack.nativeName,
+                    style: contentStyle(pack.fontFamily, 22, weight: FontWeight.w700).copyWith(height: 1.4),
+                  ),
                   if (pack.nativeName != pack.name)
                     Text(pack.name, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: HarfColors.inkSoft)),
                 ],
@@ -304,7 +401,7 @@ class LanguageCard extends StatelessWidget {
               duration: const Duration(milliseconds: 200),
               child: selected
                   ? const Icon(Icons.check_circle_rounded, color: HarfColors.coral, size: 34, key: ValueKey(1))
-                  : const Icon(Icons.circle_outlined, color: HarfColors.locked, size: 34, key: ValueKey(0)),
+                  : const Icon(Icons.circle_outlined, color: HarfColors.lockedDeep, size: 34, key: ValueKey(0)),
             ),
           ],
         ),
@@ -324,19 +421,18 @@ class AvatarPicker extends StatelessWidget {
     runSpacing: 10,
     children: [
       for (final a in avatarChoices)
-        Bouncy(
-          onTap: () => onPick(a),
-          semanticLabel: a,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
+        Semantics(
+          selected: a == selected,
+          child: Chunky(
+            onTap: () => onPick(a),
+            semanticLabel: a,
+            shape: const CircleBorder(),
+            color: a == selected ? HarfColors.peach : Colors.white,
+            lipColor: a == selected ? HarfColors.coral : HarfColors.line,
+            border: BorderSide(color: a == selected ? HarfColors.coral : HarfColors.line, width: 3),
+            depth: 4,
             width: 64,
             height: 64,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              border: Border.all(color: a == selected ? HarfColors.coral : Colors.transparent, width: 4),
-            ),
             child: Pic(a, size: 34),
           ),
         ),

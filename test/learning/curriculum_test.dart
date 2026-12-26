@@ -20,7 +20,19 @@ void main() {
     for (final code in ['en', 'ur', 'ar']) {
       final c = Curriculum.build(packs[code]!);
       final types = c.nodes.map((n) => n.type).toSet();
-      expect(types, containsAll([NodeType.sounds, NodeType.letters, NodeType.blend, NodeType.words, NodeType.sentences, NodeType.story, NodeType.review]), reason: code);
+      expect(
+        types,
+        containsAll([
+          NodeType.sounds,
+          NodeType.letters,
+          NodeType.blend,
+          NodeType.words,
+          NodeType.sentences,
+          NodeType.story,
+          NodeType.review,
+        ]),
+        reason: code,
+      );
       expect(types.contains(NodeType.forms), code != 'en', reason: code);
       expect(c.nodes.where((n) => n.type == NodeType.story), hasLength(3), reason: code);
       expect(c.units.expand((u) => u).toList(), packs[code]!.letters.map((l) => l.id).toList());

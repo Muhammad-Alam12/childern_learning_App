@@ -995,7 +995,7 @@
    "sound": "/y/",
    "soundSpeak": "yuh",
    "exampleWord": "yak",
-   "picture": "🐂"
+   "picture": "art:yak"
   },
   {
    "id": "z",
@@ -1339,7 +1339,7 @@
   {
    "id": "s8",
    "text": "Dad has a red cap.",
-   "picture": "👒"
+   "picture": "art:red-cap"
   }
  ],
  "stories": [
@@ -1354,11 +1354,11 @@
     },
     {
      "text": "Pip has a red cap.",
-     "picture": "👒"
+     "picture": "art:red-cap"
     },
     {
      "text": "Pip runs to a big log.",
-     "picture": "🌲"
+     "picture": "art:log"
     },
     {
      "text": "A cat sits on the log.",
@@ -1399,7 +1399,7 @@
    "pages": [
     {
      "text": "Sam has a net.",
-     "picture": "🥅"
+     "picture": "art:bug-net"
     },
     {
      "text": "A big bug sits on a twig.",
@@ -1426,7 +1426,7 @@
     "prompt": "What does Sam have?",
     "options": [
      {
-      "picture": "🥅",
+      "picture": "art:bug-net",
       "label": "net"
      },
      {
@@ -1456,11 +1456,11 @@
     },
     {
      "text": "The box tips and rolls!",
-     "picture": "🌀"
+     "picture": "art:box-tumble"
     },
     {
      "text": "Max lands in the mud.",
-     "picture": "💦"
+     "picture": "art:mud"
     },
     {
      "text": "Max sits up and grins.",
@@ -1475,7 +1475,7 @@
     "prompt": "Where does Max land?",
     "options": [
      {
-      "picture": "💦",
+      "picture": "art:mud",
       "label": "mud"
      },
      {

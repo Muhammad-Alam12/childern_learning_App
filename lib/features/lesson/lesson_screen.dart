@@ -16,11 +16,15 @@ import '../../learning/lesson_plan.dart';
 import '../../widgets/bouncy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/confetti.dart';
+import '../../widgets/critters/critter.dart';
+import '../../widgets/ui/components.dart';
 import 'activities/letter_activities.dart';
 import 'activities/reading_activities.dart';
 import 'activities/trace_activity.dart';
 import 'activities/word_activities.dart';
+import 'guide.dart';
 import 'lesson_context.dart';
+import 'sticker_reveal.dart';
 
 class LessonScreen extends ConsumerStatefulWidget {
   const LessonScreen({super.key, required this.lang, required this.nodeId, this.random});
@@ -41,6 +45,7 @@ class _QueuedItem {
 class _LessonScreenState extends ConsumerState<LessonScreen> {
   late final List<_QueuedItem> _queue;
   late final AudioService _audio = ref.read(audioProvider);
+  final GuideController _guide = GuideController();
   PathNode? _node;
   int _index = 0;
   int _tries = 0;
@@ -81,6 +86,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       _firstAnswerRecorded = true;
       ref.read(appProvider.notifier).recordAnswer(widget.lang, letterId, correct: correct);
     }
+    _guide.react(correct);
     if (correct) {
       Fx.correct(ref);
       setState(() => _burst++);
@@ -130,11 +136,15 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       }
     }
     final praise = [l.praise1, l.praise2, l.praise3, l.praise4][Random().nextInt(4)];
-    ref.read(audioProvider).say(Utterance(
-      lang: ui,
-      locale: ttsLocaleForUi(ui),
-      text: passed ? '$praise ${sticker != null ? l.newSticker : ''}' : l.lessonPractice,
-    ));
+    ref
+        .read(audioProvider)
+        .say(
+          Utterance(
+            lang: ui,
+            locale: ttsLocaleForUi(ui),
+            text: passed ? '$praise ${sticker != null ? l.newSticker : ''}' : l.lessonPractice,
+          ),
+        );
   }
 
   void _close() {
@@ -161,6 +171,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   @override
   void dispose() {
     _audio.stop();
+    _guide.dispose();
     super.dispose();
   }
 
@@ -170,7 +181,11 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final pack = ref.watch(packsProvider)[widget.lang];
     final child = ref.watch(appProvider).activeChild;
     if (pack == null || child == null || _queue.isEmpty) {
-      return Scaffold(body: Center(child: RoundButton(icon: Icons.home_rounded, onTap: _close, label: l.home)));
+      return Scaffold(
+        body: Center(
+          child: RoundButton(icon: Icons.home_rounded, onTap: _close, label: l.home),
+        ),
+      );
     }
     final ctx = LessonContext(
       pack: pack,
@@ -180,62 +195,76 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       childAge: child.age,
       onAttempt: _onAttempt,
       onDone: _onDone,
+      guide: _guide,
     );
     final progress = _finished ? 1.0 : (_index / max(_queue.length, _originalCount)).clamp(0.0, 1.0);
 
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
-                  child: Row(
-                    children: [
-                      RoundButton(icon: Icons.close_rounded, onTap: _close, size: 52, label: l.home, iconColor: HarfColors.inkSoft),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: TweenAnimationBuilder<double>(
-                            tween: Tween(end: progress),
-                            duration: const Duration(milliseconds: 500),
-                            curve: Curves.easeOutCubic,
-                            builder: (_, v, _) => LinearProgressIndicator(
-                              value: v,
-                              minHeight: 18,
-                              backgroundColor: Colors.white,
-                              valueColor: const AlwaysStoppedAnimation(HarfColors.leaf),
-                            ),
-                          ),
+      body: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [HarfColors.cream, Color(0xFFFFF0DC)],
+          ),
+        ),
+        child: SafeArea(
+          child: Stack(
+            children: [
+              Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 8, 14, 4),
+                    child: Row(
+                      children: [
+                        RoundButton(
+                          icon: Icons.close_rounded,
+                          onTap: _close,
+                          size: 56,
+                          label: l.home,
+                          iconColor: HarfColors.inkSoft,
                         ),
-                      ),
-                      const SizedBox(width: 14),
-                      Pic(child.avatar, size: 34),
-                    ],
+                        const SizedBox(width: 12),
+                        Expanded(child: HarfProgressBar(value: progress)),
+                        const SizedBox(width: 12),
+                        Container(
+                          width: 48,
+                          height: 48,
+                          alignment: Alignment.center,
+                          decoration: const BoxDecoration(color: HarfColors.peach, shape: BoxShape.circle),
+                          child: Pic(child.avatar, size: 28),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: _finished
-                      ? _Complete(score: _score, sticker: _sticker, onHome: _close, onNext: _next, onRetry: _retry)
-                      : AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 380),
-                          switchInCurve: Curves.easeOutCubic,
-                          transitionBuilder: (child, a) => FadeTransition(
-                            opacity: a,
-                            child: SlideTransition(
-                              position: Tween(begin: const Offset(0.08, 0), end: Offset.zero).animate(a),
-                              child: child,
+                  if (!_finished)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(10, 2, 16, 0),
+                      child: GuideBar(controller: _guide, height: 78),
+                    ),
+                  Expanded(
+                    child: _finished
+                        ? _Complete(score: _score, sticker: _sticker, onHome: _close, onNext: _next, onRetry: _retry)
+                        : AnimatedSwitcher(
+                            duration: HarfMotion.of(context, const Duration(milliseconds: 380)),
+                            switchInCurve: Curves.easeOutCubic,
+                            transitionBuilder: (child, a) => FadeTransition(
+                              opacity: a,
+                              child: SlideTransition(
+                                position: Tween(begin: const Offset(0.08, 0), end: Offset.zero).animate(a),
+                                child: child,
+                              ),
                             ),
+                            child: KeyedSubtree(key: ValueKey('item-$_index'), child: _activity(ctx, _current)),
                           ),
-                          child: KeyedSubtree(key: ValueKey('item-$_index'), child: _activity(ctx, _current)),
-                        ),
-                ),
-              ],
-            ),
-            Positioned.fill(child: Confetti(burst: _burst, big: _finished, count: _finished ? 70 : 28)),
-          ],
+                  ),
+                ],
+              ),
+              Positioned.fill(
+                child: Confetti(burst: _burst, big: _finished, count: _finished ? 70 : 28),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -258,7 +287,13 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
 }
 
 class _Complete extends StatelessWidget {
-  const _Complete({required this.score, required this.sticker, required this.onHome, required this.onNext, required this.onRetry});
+  const _Complete({
+    required this.score,
+    required this.sticker,
+    required this.onHome,
+    required this.onNext,
+    required this.onRetry,
+  });
   final double score;
   final String? sticker;
   final VoidCallback onHome;
@@ -271,64 +306,77 @@ class _Complete extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final passed = Progression.passed(score);
     final stars = score >= 0.95 ? 3 : (score >= 0.85 ? 2 : (passed ? 1 : 0));
+    final pose = passed ? CritterPose.cheer : CritterPose.happy;
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         child: Column(
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 for (var i = 0; i < 3; i++)
                   PopIn(
                     delay: Duration(milliseconds: 150 * i),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Opacity(opacity: i < stars ? 1 : 0.25, child: Pic('⭐', size: i == 1 ? 72 : 56)),
+                    child: Icon(
+                      Icons.star_rounded,
+                      size: i == 1 ? 84 : 64,
+                      color: i < stars ? HarfColors.sun : HarfColors.locked,
+                      shadows: [
+                        Shadow(
+                          color: i < stars ? HarfColors.sunDeep : HarfColors.lockedDeep,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
                   ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 4),
             Text(passed ? l.lessonDone : l.lessonPractice, style: t.headlineMedium, textAlign: TextAlign.center),
             if (sticker != null) ...[
-              const SizedBox(height: 22),
-              PopIn(
-                delay: const Duration(milliseconds: 500),
-                child: Container(
-                  width: 150,
-                  height: 150,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: HarfColors.sun, width: 6),
-                  ),
-                  child: Pic(sticker!, size: 86),
-                ),
-              ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 14),
+              StickerReveal(sticker: sticker!, size: 168),
+              const SizedBox(height: 8),
               Text(l.newSticker, style: t.titleMedium, textAlign: TextAlign.center),
-              const SizedBox(height: 4),
-              Text('🌱 ${l.gardenGrew}', style: t.bodyLarge, textAlign: TextAlign.center),
+              const SizedBox(height: 2),
+              Text(
+                '🌱 ${l.gardenGrew}',
+                style: t.bodyLarge?.copyWith(color: HarfColors.inkSoft),
+                textAlign: TextAlign.center,
+              ),
             ],
-            const SizedBox(height: 30),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (final k in CritterKind.values)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Critter(
+                      kind: k,
+                      pose: k == CritterKind.fox ? pose : (passed ? CritterPose.happy : CritterPose.idle),
+                      size: 70,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 RoundButton(icon: Icons.home_rounded, onTap: onHome, size: 72, label: l.home),
                 const SizedBox(width: 28),
                 if (passed)
-                  Bouncy(
+                  RoundButton(
+                    key: const ValueKey('lesson-next'),
+                    icon: forwardIcon,
                     onTap: onNext,
-                    semanticLabel: l.nextLesson,
-                    child: Container(
-                      key: const ValueKey('lesson-next'),
-                      width: 96,
-                      height: 96,
-                      decoration: const BoxDecoration(color: HarfColors.leaf, shape: BoxShape.circle),
-                      child: const Icon(forwardIcon, color: Colors.white, size: 52),
-                    ),
+                    size: 96,
+                    color: HarfColors.leaf,
+                    iconColor: Colors.white,
+                    label: l.nextLesson,
                   )
                 else
                   RoundButton(

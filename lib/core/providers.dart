@@ -83,6 +83,11 @@ class AppController extends Notifier<AppState> {
     _commit();
   }
 
+  void setCalmMotion(bool on) {
+    state.settings.calmMotion = on;
+    _commit();
+  }
+
   void setOnboardingDone(bool done) {
     state.settings.onboardingDone = done;
     _commit();

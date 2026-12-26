@@ -131,6 +131,7 @@ class AppSettings {
     this.soundOn = true,
     this.hapticsOn = true,
     this.onboardingDone = false,
+    this.calmMotion = false,
   });
 
   /// 'en', 'ur' or 'ar'; null follows the phone.
@@ -142,12 +143,16 @@ class AppSettings {
   bool hapticsOn;
   bool onboardingDone;
 
+  /// Fewer animations, on top of the phone's own "remove animations" setting.
+  bool calmMotion;
+
   Map<String, dynamic> toJson() => {
     'ui': uiLocale,
     'limit': dailyLimitMinutes,
     'sound': soundOn,
     'haptics': hapticsOn,
     'onboarded': onboardingDone,
+    'calm': calmMotion,
   };
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
@@ -156,6 +161,7 @@ class AppSettings {
     soundOn: (j['sound'] as bool?) ?? true,
     hapticsOn: (j['haptics'] as bool?) ?? true,
     onboardingDone: (j['onboarded'] as bool?) ?? false,
+    calmMotion: (j['calm'] as bool?) ?? false,
   );
 }
 

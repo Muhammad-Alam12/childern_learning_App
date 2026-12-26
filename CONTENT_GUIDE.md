@@ -43,7 +43,7 @@ The new language then appears in onboarding, the child editor, the home map and 
       "sound": "بَ",             // short label shown under the letter
       "soundSpeak": "بَ",        // what text-to-speech says for the sound
       "exampleWord": "بطه",
-      "picture": "🦆",           // picture id; v1 uses emoji (Unicode 9 or older for Android 7)
+      "picture": "🦆",           // an emoji (Unicode 9 or older for Android 7) or "art:<id>" (see Pictures)
       "joins": true,             // false for letters that never join to the next one
       "forms": {                 // required when hasLetterForms is true
         "isolated": "ب", "initial": "بـ", "medial": "ـبـ", "final": "ـب"
@@ -74,6 +74,34 @@ The new language then appears in onboarding, the child editor, the home map and 
 - 20-30 words; every word's `letters` exist and spell the word exactly (no diacritics, no letters outside the pack).
 - At least 2 sentences; exactly 3 stories of 5-6 sentences; question answers are in range.
 - Stroke points sit inside 0..1.
+- Every picture (letters, words, sentences, story covers, pages and answer options) is set, and an `art:` picture names a drawing Harf has.
+
+### Pictures
+
+A picture must show exactly what the word or sentence says. Use an emoji when one matches; when none does
+(no "red cap", "log", "bug net" or "dates" emoji on Android 7), use one of Harf's own drawings, made in code
+in `lib/widgets/art/art_pictures.dart`:
+
+| id | shows | used for |
+| --- | --- | --- |
+| `art:red-cap` | a red baseball cap | "Pip has a red cap", "Dad has a red cap", ٹوپی |
+| `art:log` | a log lying down | "Pip runs to a big log" |
+| `art:bug-net` | a bug-catching net | "Sam has a net" |
+| `art:mud` | a mud puddle | "Max lands in the mud" |
+| `art:box-tumble` | a box tipping over | "The box tips and rolls!" |
+| `art:pot` | a clay pot | Urdu ظرف (vessel) |
+| `art:red-ball` | a plain red ball | Urdu "a red ball" |
+| `art:dates` | dates with a palm frond | Arabic تمر |
+| `art:chair-ball` | a ball under a chair | Arabic "under the chair" |
+| `art:apple-tree` | a tree with red apples | Arabic شجرة التفاح |
+| `art:yak` | a yak | English "yak" |
+
+To add one, draw it in that file (a 100x100 box), add its id to `lib/content/art_ids.dart`, and the tests
+check that every id has a drawing.
+
+The v1.1 audit replaced these mismatches: sun hat for "red cap", tree for "log", goal net for a bug net,
+sweat drops for "mud", whirlwind for "rolls", ox for "yak", football for "a red ball", envelope for Urdu ظرف,
+palm tree for "dates", sofa for "chair", plain tree for "apple tree".
 
 ### Writing good content
 

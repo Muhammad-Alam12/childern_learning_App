@@ -27,7 +27,7 @@ Future<void> main() async {
   unawaited(audio.init());
 
   LicenseRegistry.addLicense(() async* {
-    for (final f in ['Andika', 'NotoNaskhArabic', 'NotoNastaliqUrdu']) {
+    for (final f in ['Andika', 'Fredoka', 'NotoNaskhArabic', 'NotoNastaliqUrdu']) {
       final text = await rootBundle.loadString('assets/fonts/OFL-$f.txt');
       yield LicenseEntryWithLineBreaks([f], text);
     }

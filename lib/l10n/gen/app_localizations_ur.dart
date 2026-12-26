@@ -382,4 +382,34 @@ class AppLocalizationsUr extends AppLocalizations {
   String yearsOld(int n) {
     return '$n سال';
   }
+
+  @override
+  String get calmMotion => 'کم حرکت';
+
+  @override
+  String get calmMotionHint => 'اچھلنے اور ہلنے والی حرکتیں کم کریں';
+
+  @override
+  String get region0 => 'دھوپ والا سبزہ زار';
+
+  @override
+  String get region1 => 'سیپیوں والا ساحل';
+
+  @override
+  String get region2 => 'سرگوشی والا جنگل';
+
+  @override
+  String get region3 => 'بادلوں والے پہاڑ';
+
+  @override
+  String get region4 => 'سنہرے ٹیلے';
+
+  @override
+  String get region5 => 'تاروں بھرا آسمان';
+
+  @override
+  String get region6 => 'برفیلی وادی';
+
+  @override
+  String get region7 => 'مرجان کا سمندر';
 }

@@ -38,8 +38,8 @@ class ReadAlongText extends StatelessWidget {
       textDirection: ctx.dir,
       child: Wrap(
         alignment: WrapAlignment.center,
-        spacing: 6,
-        runSpacing: 6,
+        spacing: 2,
+        runSpacing: 4,
         children: [
           for (var i = 0; i < tokens.length; i++)
             GestureDetector(
@@ -53,10 +53,11 @@ class ReadAlongText extends StatelessWidget {
               },
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color: wordStates[i] ?? (i == highlight ? HarfColors.sun : Colors.transparent),
                   borderRadius: BorderRadius.circular(14),
+                  boxShadow: i == highlight && wordStates[i] == null ? HarfShadows.lip(HarfColors.sunDeep, 3) : null,
                 ),
                 child: AnimatedScale(
                   scale: i == highlight ? 1.08 : 1,
@@ -93,9 +94,13 @@ class _ReadSentenceViewState extends State<ReadSentenceView> {
   }
 
   Future<void> _read() async {
-    await widget.ctx.say(sentence.text, clipId: 'sentence-${sentence.id}', onWord: (i) {
-      if (mounted) setState(() => _hi = i);
-    });
+    await widget.ctx.say(
+      sentence.text,
+      clipId: 'sentence-${sentence.id}',
+      onWord: (i) {
+        if (mounted) setState(() => _hi = i);
+      },
+    );
     if (mounted) setState(() => _hi = -1);
   }
 
@@ -119,7 +124,14 @@ class _ReadSentenceViewState extends State<ReadSentenceView> {
           child: ReadAlongText(text: sentence.text, ctx: ctx, highlight: _hi, size: 36),
         ),
         const SizedBox(height: 8),
-        RoundButton(icon: Icons.replay_rounded, onTap: _read, size: 56, color: HarfColors.sky, iconColor: Colors.white, label: ctx.l10n.readAgain),
+        RoundButton(
+          icon: Icons.replay_rounded,
+          onTap: _read,
+          size: 56,
+          color: HarfColors.sky,
+          iconColor: Colors.white,
+          label: ctx.l10n.readAgain,
+        ),
       ],
     );
     if (!_asking) return Center(child: text);
@@ -129,8 +141,7 @@ class _ReadSentenceViewState extends State<ReadSentenceView> {
       onAttempt: ctx.onAttempt,
       onSolved: ctx.onDone,
       options: [
-        for (final id in widget.item.options)
-          ChoiceOption(id: id, child: Pic(ctx.pack.sentence(id).picture, size: 68)),
+        for (final id in widget.item.options) ChoiceOption(id: id, child: Pic(ctx.pack.sentence(id).picture, size: 68)),
       ],
     );
   }
@@ -165,7 +176,8 @@ class _FindWordViewState extends State<FindWordView> {
     if (mounted) await _play();
   }
 
-  Future<void> _play() => widget.ctx.say(bareWord(target).isEmpty ? target : target.replaceAll(RegExp(r'''[.,!?;:"“”۔،؟]'''), ''));
+  Future<void> _play() =>
+      widget.ctx.say(bareWord(target).isEmpty ? target : target.replaceAll(RegExp(r'''[.,!?;:"“”۔،؟]'''), ''));
 
   void _tap(int i, String w) {
     if (_solved) return;
@@ -243,9 +255,13 @@ class StoryViewState extends State<StoryView> {
     if (p == -1) {
       await ctx.say(story.title, clipId: 'story-${story.id}-title');
     } else if (p < story.pages.length) {
-      await ctx.say(story.pages[p].text, clipId: 'story-${story.id}-$p', onWord: (i) {
-        if (mounted && page == p) setState(() => _hi = i);
-      });
+      await ctx.say(
+        story.pages[p].text,
+        clipId: 'story-${story.id}-$p',
+        onWord: (i) {
+          if (mounted && page == p) setState(() => _hi = i);
+        },
+      );
       if (mounted && page == p) setState(() => _hi = -1);
     } else {
       final q = story.question;
@@ -279,34 +295,37 @@ class StoryViewState extends State<StoryView> {
     final atQuestion = page >= story.pages.length;
     Widget body;
     if (page == -1) {
-      body = Column(
+      body = Center(
         key: const ValueKey('cover'),
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          PopIn(child: Pic(story.cover, size: 140)),
-          const SizedBox(height: 20),
-          Text(story.title, textDirection: ctx.dir, textAlign: TextAlign.center, style: ctx.text(40, color: HarfColors.coralDark, weight: FontWeight.w700)),
-        ],
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          child: StoryCard(
+            sceneIndex: story.id.codeUnits.fold(0, (a, b) => a + b),
+            picture: story.cover,
+            pictureSize: 120,
+            sceneHeight: 240,
+            child: Text(
+              story.title,
+              textDirection: ctx.dir,
+              textAlign: TextAlign.center,
+              style: ctx.text(38, color: HarfColors.coralDark, weight: FontWeight.w700),
+            ),
+          ),
+        ),
       );
     } else if (!atQuestion) {
       final pg = story.pages[page];
-      body = Column(
+      body = Center(
         key: ValueKey('page-$page'),
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 200,
-            height: 200,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: HarfColors.skyLight, borderRadius: BorderRadius.circular(48)),
-            child: PopIn(child: Pic(pg.picture, size: 110)),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          child: StoryCard(
+            sceneIndex: page,
+            picture: pg.picture,
+            badge: '${page + 1}',
+            child: ReadAlongText(text: pg.text, ctx: ctx, highlight: _hi, size: 32),
           ),
-          const SizedBox(height: 28),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: ReadAlongText(text: pg.text, ctx: ctx, highlight: _hi, size: 34),
-          ),
-        ],
+        ),
       );
     } else {
       final q = story.question!;
@@ -318,7 +337,12 @@ class StoryViewState extends State<StoryView> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Bouncy(
                 onTap: () => ctx.say(q.prompt),
-                child: Text(q.prompt, textDirection: ctx.dir, textAlign: TextAlign.center, style: ctx.text(34, weight: FontWeight.w700)),
+                child: Text(
+                  q.prompt,
+                  textDirection: ctx.dir,
+                  textAlign: TextAlign.center,
+                  style: ctx.text(34, weight: FontWeight.w700),
+                ),
               ),
             ),
             answerId: '${q.answer}',
@@ -339,7 +363,11 @@ class StoryViewState extends State<StoryView> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Pic(q.options[i].picture, size: 54),
-                      Text(q.options[i].label, textDirection: ctx.dir, style: ctx.text(20, weight: FontWeight.w700).copyWith(height: 1.3)),
+                      Text(
+                        q.options[i].label,
+                        textDirection: ctx.dir,
+                        style: ctx.text(20, weight: FontWeight.w700).copyWith(height: 1.3),
+                      ),
                     ],
                   ),
                 ),
@@ -352,7 +380,27 @@ class StoryViewState extends State<StoryView> {
 
     return Column(
       children: [
-        Expanded(child: AnimatedSwitcher(duration: const Duration(milliseconds: 350), child: body)),
+        Expanded(
+          child: AnimatedSwitcher(
+            duration: HarfMotion.of(context, const Duration(milliseconds: 420)),
+            switchInCurve: Curves.easeOutBack,
+            switchOutCurve: Curves.easeIn,
+            transitionBuilder: (child, a) {
+              final dir = ctx.dir == TextDirection.rtl ? -1.0 : 1.0;
+              return FadeTransition(
+                opacity: a,
+                child: SlideTransition(
+                  position: Tween(begin: Offset(0.25 * dir, 0.02), end: Offset.zero).animate(a),
+                  child: RotationTransition(
+                    turns: Tween(begin: 0.02 * dir, end: 0.0).animate(a),
+                    child: child,
+                  ),
+                ),
+              );
+            },
+            child: body,
+          ),
+        ),
         if (!atQuestion)
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
@@ -372,8 +420,8 @@ class StoryViewState extends State<StoryView> {
                         AnimatedContainer(
                           duration: const Duration(milliseconds: 200),
                           margin: const EdgeInsets.symmetric(horizontal: 3),
-                          width: i == page ? 18 : 9,
-                          height: 9,
+                          width: i == page ? 22 : 10,
+                          height: 10,
                           decoration: BoxDecoration(
                             color: i <= page ? HarfColors.coral : HarfColors.locked,
                             borderRadius: BorderRadius.circular(5),
@@ -397,4 +445,131 @@ class StoryViewState extends State<StoryView> {
       ],
     );
   }
+}
+
+/// An illustrated story page: a little painted scene with the picture on top,
+/// the page text below, on a soft rounded card.
+class StoryCard extends StatelessWidget {
+  const StoryCard({
+    super.key,
+    required this.sceneIndex,
+    required this.picture,
+    required this.child,
+    this.badge,
+    this.pictureSize = 104,
+    this.sceneHeight = 200,
+  });
+  final int sceneIndex;
+  final String picture;
+  final Widget child;
+  final String? badge;
+  final double pictureSize;
+  final double sceneHeight;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    constraints: const BoxConstraints(maxWidth: 380),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(HarfRadii.bigCard),
+      boxShadow: HarfShadows.card,
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(HarfRadii.bigCard)),
+          child: SizedBox(
+            height: sceneHeight,
+            width: double.infinity,
+            child: CustomPaint(
+              painter: StoryScenePainter(sceneIndex),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: PopIn(child: Pic(picture, size: pictureSize)),
+                  ),
+                  if (badge != null)
+                    PositionedDirectional(
+                      top: 12,
+                      start: 14,
+                      child: Container(
+                        width: 36,
+                        height: 36,
+                        alignment: Alignment.center,
+                        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                        child: Text(
+                          badge!,
+                          style: const TextStyle(
+                            fontFamily: 'Fredoka',
+                            fontWeight: FontWeight.w600,
+                            fontSize: 18,
+                            color: HarfColors.ink,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Padding(padding: const EdgeInsets.fromLTRB(16, 14, 16, 18), child: child),
+      ],
+    ),
+  );
+}
+
+/// Soft painted backdrops for story pages, varied by page.
+class StoryScenePainter extends CustomPainter {
+  StoryScenePainter(this.index);
+  final int index;
+
+  static const _skies = [
+    (Color(0xFFDDEEFF), Color(0xFFF4FAFF), Color(0xFF9BD88A)),
+    (Color(0xFFFFE8DA), Color(0xFFFFF7F0), Color(0xFFF2C48D)),
+    (Color(0xFFECE5FF), Color(0xFFF8F5FF), Color(0xFFB8E0A0)),
+    (Color(0xFFDFF5E7), Color(0xFFF5FCF7), Color(0xFF7CC47F)),
+    (Color(0xFFFFF2C2), Color(0xFFFFFBEA), Color(0xFFA9D98B)),
+    (Color(0xFFFFE1EA), Color(0xFFFFF6F9), Color(0xFF9ED7A4)),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final (a, b, ground) = _skies[index.abs() % _skies.length];
+    final w = size.width, h = size.height;
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [a, b],
+        ).createShader(Offset.zero & size),
+    );
+    final sunX = (index.isEven ? 0.82 : 0.18) * w;
+    canvas.drawCircle(Offset(sunX, h * 0.2), 22, Paint()..color = const Color(0xFFFFE066).withValues(alpha: 0.8));
+    final cloud = Paint()..color = Colors.white.withValues(alpha: 0.85);
+    final cx = (index.isEven ? 0.22 : 0.74) * w;
+    canvas.drawCircle(Offset(cx, h * 0.22), 12, cloud);
+    canvas.drawCircle(Offset(cx + 14, h * 0.18), 15, cloud);
+    canvas.drawCircle(Offset(cx + 30, h * 0.22), 11, cloud);
+    final hill = Path()
+      ..moveTo(0, h * 0.8)
+      ..quadraticBezierTo(w * 0.3, h * 0.66, w * 0.6, h * 0.78)
+      ..quadraticBezierTo(w * 0.85, h * 0.86, w, h * 0.74)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas.drawPath(hill, Paint()..color = ground);
+    canvas.drawOval(
+      Rect.fromCenter(center: Offset(w / 2, h * 0.9), width: w * 0.42, height: 14),
+      Paint()..color = const Color(0x1A2A2140),
+    );
+  }
+
+  @override
+  bool shouldRepaint(StoryScenePainter old) => old.index != index;
 }

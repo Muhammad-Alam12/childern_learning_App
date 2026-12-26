@@ -381,4 +381,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String yearsOld(int n) {
     return '$n years';
   }
+
+  @override
+  String get calmMotion => 'Calmer motion';
+
+  @override
+  String get calmMotionHint => 'Fewer bouncing and moving animations';
+
+  @override
+  String get region0 => 'Sunny Meadow';
+
+  @override
+  String get region1 => 'Shell Beach';
+
+  @override
+  String get region2 => 'Whisper Forest';
+
+  @override
+  String get region3 => 'Cloud Mountains';
+
+  @override
+  String get region4 => 'Golden Dunes';
+
+  @override
+  String get region5 => 'Starry Sky';
+
+  @override
+  String get region6 => 'Snowy Valley';
+
+  @override
+  String get region7 => 'Coral Sea';
 }

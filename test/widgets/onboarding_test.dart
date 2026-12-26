@@ -11,7 +11,11 @@ void main() {
   setUp(resetHomeHint);
 
   testWidgets('first launch: splash, then onboarding creates a child and opens the map', (tester) async {
-    final h = await pumpApp(tester, AppState(settings: AppSettings(uiLocale: 'en')), location: '/splash');
+    final h = await pumpApp(
+      tester,
+      AppState(settings: AppSettings(uiLocale: 'en')),
+      location: '/splash',
+    );
     expect(find.byType(SplashScreen), findsOneWidget);
     await settle(tester, 2400);
     expect(find.byType(OnboardingScreen), findsOneWidget);

@@ -128,5 +128,15 @@
   "clear": "Clear",
   "check": "Check",
   "yearsOld": "{n} years",
-  "@yearsOld": {"placeholders": {"n": {"type": "int"}}}
+  "@yearsOld": {"placeholders": {"n": {"type": "int"}}},
+  "calmMotion": "Calmer motion",
+  "calmMotionHint": "Fewer bouncing and moving animations",
+  "region0": "Sunny Meadow",
+  "region1": "Shell Beach",
+  "region2": "Whisper Forest",
+  "region3": "Cloud Mountains",
+  "region4": "Golden Dunes",
+  "region5": "Starry Sky",
+  "region6": "Snowy Valley",
+  "region7": "Coral Sea"
 }

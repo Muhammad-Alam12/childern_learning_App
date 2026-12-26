@@ -27,7 +27,9 @@ CustomTransitionPage<void> _page(GoRouterState s, Widget child) => CustomTransit
   key: s.pageKey,
   child: child,
   transitionDuration: const Duration(milliseconds: 380),
-  transitionsBuilder: (context, a, _, child) => FadeTransition(
+  transitionsBuilder: (context, a, _, child) => MediaQuery.maybeDisableAnimationsOf(context) ?? false
+      ? child
+      : FadeTransition(
     opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
     child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)), child: child),
   ),
