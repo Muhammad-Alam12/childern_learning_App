@@ -18,6 +18,23 @@ More: [splash](docs/screenshots/01_splash.png) · [Urdu welcome](docs/screenshot
 [sticker book](docs/screenshots/13_sticker_book.png) · [further along the map](docs/screenshots/14_home_world_map.png) ·
 [meet a letter, Urdu](docs/screenshots/15_meet_letter_ur.png)
 
+## What's new in 1.4: My Deen
+
+A gentle Islamic basics corner for young children, inside ABC and 123 (green "My Deen" tile).
+
+- **Sunni or Shia**: the family picks once (a grown-up can switch at the top of the page). The Kalima,
+  the pillars (Arkan-e-Islam, or Usul-e-Deen and Furu-e-Deen), the wudu steps, how we pray, and notes
+  on the Islamic months follow that choice. Everything else is shared.
+- **Kalima, pillars, wudu step by step, namaz** (the five prayers with their rakats, and the positions
+  with what to say), **10 daily duas**, **6 short surahs** (Al-Fatiha, Al-Ikhlas, Al-Falaq, An-Nas,
+  Al-Kawthar, Al-Asr), **12 names of Allah**, **good manners**, and the **12 Islamic months**.
+- Arabic is shown in full with harakat, with the meaning in Urdu or English (and the Latin spelling in
+  English). The speaker reads the meaning; the phone voice never recites Quran.
+- **Qaida**: all 28 Arabic letters with zabar, zer and pesh to hear.
+- **Wudu game** (tap the steps in order) and a **Deen quiz** with stars.
+
+![My Deen](docs/screenshots/26_deen_kalima.png)
+
 ## What's new in 1.3: our own "phool patti" look, spelling and word pairs
 
 - **A look of its own**, inspired by hand-painted South Asian truck art and drawn entirely in code

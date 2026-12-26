@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/explore/explore_screens.dart';
 import '../../features/explore/words_screens.dart';
+import '../../features/explore/deen_screens.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/lesson/lesson_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
@@ -32,9 +33,12 @@ CustomTransitionPage<void> _page(GoRouterState s, Widget child) => CustomTransit
   transitionsBuilder: (context, a, _, child) => MediaQuery.maybeDisableAnimationsOf(context) ?? false
       ? child
       : FadeTransition(
-    opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
-    child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)), child: child),
-  ),
+          opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
+          child: ScaleTransition(
+            scale: Tween(begin: 0.96, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)),
+            child: child,
+          ),
+        ),
 );
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -62,13 +66,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/home', pageBuilder: (c, s) => _page(s, const HomeScreen())),
       GoRoute(
         path: '/lesson/:lang/:node',
-        pageBuilder: (c, s) => _page(s, LessonScreen(lang: s.pathParameters['lang']!, nodeId: s.pathParameters['node']!)),
+        pageBuilder: (c, s) =>
+            _page(s, LessonScreen(lang: s.pathParameters['lang']!, nodeId: s.pathParameters['node']!)),
       ),
       GoRoute(path: '/stickers', pageBuilder: (c, s) => _page(s, const StickerBookScreen())),
       GoRoute(path: '/garden', pageBuilder: (c, s) => _page(s, const GardenScreen())),
       // The ABC and 123 corner (lib/features/explore).
       GoRoute(path: '/explore', pageBuilder: (c, s) => _page(s, const ExploreHubScreen())),
-      GoRoute(path: '/explore/abc/:lang', pageBuilder: (c, s) => _page(s, AlphabetScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/abc/:lang',
+        pageBuilder: (c, s) => _page(s, AlphabetScreen(lang: s.pathParameters['lang']!)),
+      ),
       GoRoute(
         path: '/explore/letter/:lang/:i',
         pageBuilder: (c, s) =>
@@ -76,16 +84,24 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/explore/trace/:set/:i',
-        pageBuilder: (c, s) =>
-            _page(s, TraceSeriesScreen(set: s.pathParameters['set']!, index: int.tryParse(s.pathParameters['i']!) ?? 0)),
+        pageBuilder: (c, s) => _page(
+          s,
+          TraceSeriesScreen(set: s.pathParameters['set']!, index: int.tryParse(s.pathParameters['i']!) ?? 0),
+        ),
       ),
-      GoRoute(path: '/explore/games/:lang', pageBuilder: (c, s) => _page(s, GamesScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/games/:lang',
+        pageBuilder: (c, s) => _page(s, GamesScreen(lang: s.pathParameters['lang']!)),
+      ),
       GoRoute(
         path: '/explore/game/:lang/:game',
         pageBuilder: (c, s) =>
             _page(s, MemoryGameScreen(lang: s.pathParameters['lang']!, game: s.pathParameters['game']!)),
       ),
-      GoRoute(path: '/explore/tests/:lang', pageBuilder: (c, s) => _page(s, TestsScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/tests/:lang',
+        pageBuilder: (c, s) => _page(s, TestsScreen(lang: s.pathParameters['lang']!)),
+      ),
       GoRoute(
         path: '/explore/test/:lang/:level',
         pageBuilder: (c, s) => _page(
@@ -93,13 +109,19 @@ final routerProvider = Provider<GoRouter>((ref) {
           LetterTestScreen(lang: s.pathParameters['lang']!, level: int.tryParse(s.pathParameters['level']!) ?? 1),
         ),
       ),
-      GoRoute(path: '/explore/numbers/:lang', pageBuilder: (c, s) => _page(s, NumbersScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/numbers/:lang',
+        pageBuilder: (c, s) => _page(s, NumbersScreen(lang: s.pathParameters['lang']!)),
+      ),
       GoRoute(
         path: '/explore/number/:lang/:n',
         pageBuilder: (c, s) =>
             _page(s, NumberScreen(lang: s.pathParameters['lang']!, value: int.tryParse(s.pathParameters['n']!) ?? 0)),
       ),
-      GoRoute(path: '/explore/math/:lang', pageBuilder: (c, s) => _page(s, MathLevelsScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/math/:lang',
+        pageBuilder: (c, s) => _page(s, MathLevelsScreen(lang: s.pathParameters['lang']!)),
+      ),
       GoRoute(
         path: '/explore/mathtest/:lang/:level',
         pageBuilder: (c, s) => _page(
@@ -107,9 +129,21 @@ final routerProvider = Provider<GoRouter>((ref) {
           MathTestScreen(lang: s.pathParameters['lang']!, level: int.tryParse(s.pathParameters['level']!) ?? 1),
         ),
       ),
-      GoRoute(path: '/explore/spell/:lang', pageBuilder: (c, s) => _page(s, SpellScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(
+        path: '/explore/spell/:lang',
+        pageBuilder: (c, s) => _page(s, SpellScreen(lang: s.pathParameters['lang']!)),
+      ),
       GoRoute(path: '/explore/pairs', pageBuilder: (c, s) => _page(s, const WordPairsScreen())),
       GoRoute(path: '/explore/pairs/play', pageBuilder: (c, s) => _page(s, const WordPairsQuizScreen())),
+      // My Deen (lib/features/explore/deen_*.dart).
+      GoRoute(path: '/explore/deen', pageBuilder: (c, s) => _page(s, const DeenHubScreen())),
+      GoRoute(
+        path: '/explore/deen/t/:topic',
+        pageBuilder: (c, s) => _page(s, DeenTopicScreen(topic: s.pathParameters['topic']!)),
+      ),
+      GoRoute(path: '/explore/deen/qaida', pageBuilder: (c, s) => _page(s, const QaidaScreen())),
+      GoRoute(path: '/explore/deen/wudu-game', pageBuilder: (c, s) => _page(s, const WuduGameScreen())),
+      GoRoute(path: '/explore/deen/quiz', pageBuilder: (c, s) => _page(s, const DeenQuizScreen())),
       GoRoute(path: '/time-up', pageBuilder: (c, s) => _page(s, const TimeUpScreen())),
       GoRoute(path: '/parent', pageBuilder: (c, s) => _page(s, const ParentScreen())),
     ],

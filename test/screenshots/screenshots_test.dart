@@ -327,4 +327,9 @@ void main() {
   testWidgets('22 math game', (tester) => explore(tester, '/explore/mathtest/en/4', '22_math_add'), skip: !enabled);
   testWidgets('23 memory match', (tester) => explore(tester, '/explore/game/ur/match', '23_memory_match'), skip: !enabled);
   testWidgets('24 trace one by one', (tester) => explore(tester, '/explore/trace/ur/3', '24_trace_series_ur'), skip: !enabled);
+  testWidgets('25 my deen', (tester) => explore(tester, '/explore/deen', '25_deen_choose'), skip: !enabled);
+  testWidgets('26 kalima', (tester) => explore(tester, '/explore/deen/t/kalima', '26_deen_kalima'), skip: !enabled);
+  testWidgets('27 duas', (tester) => explore(tester, '/explore/deen/t/duas', '27_deen_duas_ur', ui: 'ur'), skip: !enabled);
+  testWidgets('28 qaida', (tester) => explore(tester, '/explore/deen/qaida', '28_deen_qaida'), skip: !enabled);
+  testWidgets('29 wudu game', (tester) => explore(tester, '/explore/deen/wudu-game', '29_deen_wudu_game'), skip: !enabled);
 }

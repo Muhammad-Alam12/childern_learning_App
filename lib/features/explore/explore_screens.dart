@@ -104,6 +104,13 @@ class _ExploreHubScreenState extends ConsumerState<ExploreHubScreen> {
             onTap: () => context.push('/explore/pairs'),
           ),
           ExploreTile(
+            key: const ValueKey('hub-deen'),
+            label: s.deen,
+            emoji: '🕌',
+            color: HarfColors.leaf,
+            onTap: () => context.push('/explore/deen'),
+          ),
+          ExploreTile(
             key: const ValueKey('hub-numbers'),
             label: s.numbers,
             glyph: lang == 'ur' ? '۱۲۳' : '123',

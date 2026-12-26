@@ -96,6 +96,27 @@ class ExploreStrings {
   String get spell => _('spell');
   String get vSpell => _('vSpell');
   String get pairs => _('pairs');
+  String get deen => _('deen');
+  String get chooseSect => _('chooseSect');
+  String get sectHint => _('sectHint');
+  String get sunni => _('sunni');
+  String get shia => _('shia');
+  String get kalima => _('kalima');
+  String get pillars => _('pillars');
+  String get wudu => _('wudu');
+  String get wuduGame => _('wuduGame');
+  String get namaz => _('namaz');
+  String get duas => _('duas');
+  String get surahs => _('surahs');
+  String get names => _('names');
+  String get qaida => _('qaida');
+  String get adab => _('adab');
+  String get months => _('months');
+  String get deenQuiz => _('deenQuiz');
+  String get wuduGameHint => _('wuduGameHint');
+  String get wuduDone => _('wuduDone');
+  String get deenListen => _('deenListen');
+  String get qaidaHint => _('qaidaHint');
   String get vToUrdu => _('vToUrdu');
   String get vToEnglish => _('vToEnglish');
   String get learn => _('learn');
@@ -188,6 +209,27 @@ class ExploreStrings {
       'spell': 'Spell the word',
       'vSpell': 'Spell the word!',
       'pairs': 'English and Urdu words',
+      'deen': 'My Deen',
+      'chooseSect': 'Which way does your family follow?',
+      'sectHint': 'A grown-up can change this any time with the switch at the top.',
+      'sunni': 'Sunni',
+      'shia': 'Shia',
+      'kalima': 'Kalima',
+      'pillars': 'Pillars',
+      'wudu': 'Wudu',
+      'wuduGame': 'Wudu game',
+      'namaz': 'Namaz',
+      'duas': 'Duas',
+      'surahs': 'Short surahs',
+      'names': 'Names of Allah',
+      'qaida': 'Qaida',
+      'adab': 'Good manners',
+      'months': 'Islamic months',
+      'deenQuiz': 'Deen quiz',
+      'wuduGameHint': 'Tap the next step of wudu.',
+      'wuduDone': 'Well done! Your wudu is complete.',
+      'deenListen': 'Listen',
+      'qaidaHint': 'Tap a letter to hear zabar, zer and pesh.',
       'vToUrdu': 'Which is the Urdu word?',
       'vToEnglish': 'Which is the English word?',
       'learn': 'Learn',
@@ -274,6 +316,27 @@ class ExploreStrings {
       'spell': 'لفظ بناؤ',
       'vSpell': 'لفظ بناؤ!',
       'pairs': 'انگریزی اور اردو الفاظ',
+      'deen': 'میرا دین',
+      'chooseSect': 'آپ کا گھرانہ کس مسلک پر ہے؟',
+      'sectHint': 'بڑے اوپر والے بٹن سے اسے کبھی بھی بدل سکتے ہیں۔',
+      'sunni': 'سنی',
+      'shia': 'شیعہ',
+      'kalima': 'کلمہ',
+      'pillars': 'ارکان',
+      'wudu': 'وضو',
+      'wuduGame': 'وضو کا کھیل',
+      'namaz': 'نماز',
+      'duas': 'دعائیں',
+      'surahs': 'چھوٹی سورتیں',
+      'names': 'اللہ کے نام',
+      'qaida': 'قاعدہ',
+      'adab': 'اچھے آداب',
+      'months': 'اسلامی مہینے',
+      'deenQuiz': 'دین کوئز',
+      'wuduGameHint': 'وضو کا اگلا قدم چنیں۔',
+      'wuduDone': 'شاباش! آپ کا وضو مکمل ہو گیا۔',
+      'deenListen': 'سنیں',
+      'qaidaHint': 'حرف چنیں اور زبر، زیر، پیش سنیں۔',
       'vToUrdu': 'اردو لفظ کون سا ہے؟',
       'vToEnglish': 'انگریزی لفظ کون سا ہے؟',
       'learn': 'سیکھو',
@@ -360,6 +423,27 @@ class ExploreStrings {
       'spell': 'كوّن الكلمة',
       'vSpell': 'كوّن الكلمة!',
       'pairs': 'كلمات إنجليزية وأردية',
+      'deen': 'ديني',
+      'chooseSect': 'ما مذهب عائلتك؟',
+      'sectHint': 'يمكن للكبار تغييره في أي وقت من الزر في الأعلى.',
+      'sunni': 'سُنّي',
+      'shia': 'شيعي',
+      'kalima': 'الشهادة',
+      'pillars': 'الأركان',
+      'wudu': 'الوضوء',
+      'wuduGame': 'لعبة الوضوء',
+      'namaz': 'الصلاة',
+      'duas': 'الأدعية',
+      'surahs': 'سور قصيرة',
+      'names': 'أسماء الله',
+      'qaida': 'القاعدة',
+      'adab': 'الآداب',
+      'months': 'الشهور الهجرية',
+      'deenQuiz': 'اختبار ديني',
+      'wuduGameHint': 'اختر الخطوة التالية للوضوء.',
+      'wuduDone': 'أحسنت! اكتمل وضوؤك.',
+      'deenListen': 'استمع',
+      'qaidaHint': 'اختر حرفًا لتسمع الفتحة والكسرة والضمة.',
       'vToUrdu': 'ما الكلمة الأردية؟',
       'vToEnglish': 'ما الكلمة الإنجليزية؟',
       'learn': 'تعلّم',
