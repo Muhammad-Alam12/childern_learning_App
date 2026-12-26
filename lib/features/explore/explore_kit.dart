@@ -31,8 +31,7 @@ class ExploreKit {
   }
 
   /// Says an instruction in the interface language.
-  Future<void> instruct(String text) =>
-      audio.say(Utterance(lang: ui, locale: ttsLocaleForUi(ui), text: text));
+  Future<void> instruct(String text) => audio.say(Utterance(lang: ui, locale: ttsLocaleForUi(ui), text: text));
 
   /// Says content in a content language ('en' or 'ur').
   Future<void> say(String lang, String text, {String? clipId}) {
@@ -180,11 +179,7 @@ class StarRow extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       for (var i = 0; i < 3; i++)
-        Icon(
-          Icons.star_rounded,
-          size: size,
-          color: i < stars ? HarfColors.sun : HarfColors.locked,
-        ),
+        Icon(Icons.star_rounded, size: size, color: i < stars ? HarfColors.sun : HarfColors.locked),
     ],
   );
 }
@@ -224,7 +219,11 @@ class ExploreTile extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (emoji != null)
-          Text(emoji!, style: emojiStyle.copyWith(fontSize: height * 0.3), textDirection: TextDirection.ltr),
+          Text(
+            emoji!,
+            style: emojiStyle.copyWith(fontSize: height * 0.3),
+            textDirection: TextDirection.ltr,
+          ),
         if (glyph != null)
           Flexible(
             child: FittedBox(
@@ -265,7 +264,11 @@ class CountPictures extends StatelessWidget {
         AnimatedScale(
           scale: i == highlight ? 1.35 : 1,
           duration: const Duration(milliseconds: 200),
-          child: Text(thing, style: emojiStyle.copyWith(fontSize: size), textDirection: TextDirection.ltr),
+          child: Text(
+            thing,
+            style: emojiStyle.copyWith(fontSize: size),
+            textDirection: TextDirection.ltr,
+          ),
         ),
     ],
   );

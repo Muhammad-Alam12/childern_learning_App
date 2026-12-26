@@ -190,7 +190,9 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       body: Stack(
         children: [
           Positioned.fill(child: _finished ? _result(context) : _question(context)),
-          Positioned.fill(child: IgnorePointer(child: Confetti(burst: _burst, big: true))),
+          Positioned.fill(
+            child: IgnorePointer(child: Confetti(burst: _burst, big: true)),
+          ),
         ],
       ),
     );

@@ -129,11 +129,7 @@ List<AbcItem> alphabetOf(Pack pack) {
         letter: letters[i],
         index: i,
         words: [
-          PicWord(
-            letters[i].exampleWord,
-            letters[i].picture,
-            spot: _exampleSpot[letters[i].id] ?? LetterSpot.start,
-          ),
+          PicWord(letters[i].exampleWord, letters[i].picture, spot: _exampleSpot[letters[i].id] ?? LetterSpot.start),
           ...?extra[letters[i].id],
         ],
       ),
@@ -203,3 +199,87 @@ Letter numberLetter(NumberItem n, String lang) => Letter(
   exampleWord: n.name(lang),
   picture: n.thing,
 );
+
+// ------------------------------------------------------------------ word pairs
+
+/// The same picture word in English and Urdu.
+class WordPair {
+  const WordPair(this.en, this.ur, this.picture);
+  final String en;
+  final String ur;
+  final String picture;
+}
+
+const wordPairs = [
+  WordPair('cat', 'بلی', '🐱'),
+  WordPair('dog', 'کتا', '🐕'),
+  WordPair('fish', 'مچھلی', '🐟'),
+  WordPair('lion', 'شیر', '🦁'),
+  WordPair('rabbit', 'خرگوش', '🐰'),
+  WordPair('bear', 'ریچھ', '🐻'),
+  WordPair('elephant', 'ہاتھی', '🐘'),
+  WordPair('horse', 'گھوڑا', '🐴'),
+  WordPair('cow', 'گائے', '🐄'),
+  WordPair('goat', 'بکری', '🐐'),
+  WordPair('duck', 'بطخ', '🦆'),
+  WordPair('hen', 'مرغی', '🐔'),
+  WordPair('parrot', 'توتا', '🦜'),
+  WordPair('mouse', 'چوہا', '🐭'),
+  WordPair('turtle', 'کچھوا', '🐢'),
+  WordPair('snake', 'سانپ', '🐍'),
+  WordPair('fox', 'لومڑی', '🦊'),
+  WordPair('butterfly', 'تتلی', '🦋'),
+  WordPair('apple', 'سیب', '🍎'),
+  WordPair('banana', 'کیلا', '🍌'),
+  WordPair('grapes', 'انگور', '🍇'),
+  WordPair('tomato', 'ٹماٹر', '🍅'),
+  WordPair('lemon', 'لیموں', '🍋'),
+  WordPair('milk', 'دودھ', '🥛'),
+  WordPair('water', 'پانی', '💧'),
+  WordPair('tea', 'چائے', '☕'),
+  WordPair('sun', 'سورج', '☀️'),
+  WordPair('moon', 'چاند', '🌙'),
+  WordPair('star', 'تارا', '⭐'),
+  WordPair('flower', 'پھول', '🌸'),
+  WordPair('house', 'گھر', '🏠'),
+  WordPair('door', 'دروازہ', '🚪'),
+  WordPair('key', 'چابی', '🔑'),
+  WordPair('umbrella', 'چھتری', '☂️'),
+  WordPair('ball', 'گیند', '⚽'),
+  WordPair('train', 'ریل', '🚂'),
+  WordPair('plane', 'جہاز', '✈️'),
+  WordPair('nose', 'ناک', '👃'),
+  WordPair('hand', 'ہاتھ', '✋'),
+  WordPair('tooth', 'دانت', '🦷'),
+];
+
+// ------------------------------------------------------------------ spelling
+
+/// A picture word split into the alphabet's letters, for "Spell the word".
+class SpellWord {
+  const SpellWord(this.text, this.picture, this.letters);
+  final String text;
+  final String picture;
+  final List<AbcItem> letters;
+}
+
+/// Short picture words whose every character is a letter of [abc].
+List<SpellWord> spellWords(List<AbcItem> abc, String lang) {
+  final byGlyph = {for (final a in abc) a.glyph: a};
+  final seen = <String>{};
+  final out = <SpellWord>[];
+  final candidates = [
+    for (final a in abc)
+      for (final w in a.words) (w.text, w.picture),
+    for (final p in wordPairs) lang == 'ur' ? (p.ur, p.picture) : (p.en, p.picture),
+  ];
+  for (final (text, picture) in candidates) {
+    final t = lang == 'en' ? text.toLowerCase() : text;
+    final chars = t.split('');
+    if (chars.length < 2 || chars.length > (lang == 'en' ? 5 : 5)) continue;
+    if (!chars.every(byGlyph.containsKey)) continue;
+    if (!seen.add(t)) continue;
+    out.add(SpellWord(t, picture, [for (final c in chars) byGlyph[c]!]));
+  }
+  return out;
+}

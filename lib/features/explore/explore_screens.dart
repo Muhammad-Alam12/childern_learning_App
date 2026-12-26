@@ -84,6 +84,26 @@ class _ExploreHubScreenState extends ConsumerState<ExploreHubScreen> {
             onTap: () => context.push('/explore/tests/$lang'),
           ),
           ExploreTile(
+            key: const ValueKey('hub-spell'),
+            label: s.spell,
+            emoji: '✏️',
+            color: HarfColors.peach,
+            onTap: () => context.push('/explore/spell/$lang'),
+          ),
+          ExploreTile(
+            key: const ValueKey('hub-pairs'),
+            label: s.pairs,
+            glyph: 'cat · بلی',
+            glyphStyle: contentStyle(
+              'NotoNastaliqUrdu',
+              30,
+              weight: FontWeight.w700,
+              color: HarfColors.plum,
+            ).copyWith(height: 1.6),
+            color: HarfColors.skyLight,
+            onTap: () => context.push('/explore/pairs'),
+          ),
+          ExploreTile(
             key: const ValueKey('hub-numbers'),
             label: s.numbers,
             glyph: lang == 'ur' ? '۱۲۳' : '123',
@@ -158,7 +178,9 @@ class _AlphabetScreenState extends ConsumerState<AlphabetScreen> {
                         child: Text(
                           lang == 'en' ? '${a.upper} ${a.glyph}' : a.glyph,
                           textDirection: k.dir(lang),
-                          style: k.content(lang, 40, weight: FontWeight.w700).copyWith(height: lang == 'ur' ? 1.5 : 1.1),
+                          style: k
+                              .content(lang, 40, weight: FontWeight.w700)
+                              .copyWith(height: lang == 'ur' ? 1.5 : 1.1),
                         ),
                       ),
                     ),
@@ -246,7 +268,9 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
     final lang = widget.lang;
     final a = item;
     final l = a.letter;
-    final big = k.content(lang, 120, weight: FontWeight.w700, color: HarfColors.plum).copyWith(height: lang == 'ur' ? 1.6 : 1.05);
+    final big = k
+        .content(lang, 120, weight: FontWeight.w700, color: HarfColors.plum)
+        .copyWith(height: lang == 'ur' ? 1.6 : 1.05);
     return ExploreScaffold(
       title: '${_i + 1} / ${abc.length}',
       trailing: Row(
@@ -287,10 +311,18 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
                       k.sayName(lang, l);
                     },
                     semanticLabel: l.name,
-                    child: Text(lang == 'en' ? '${a.upper} ${a.glyph}' : a.glyph, textDirection: k.dir(lang), style: big),
+                    child: Text(
+                      lang == 'en' ? '${a.upper} ${a.glyph}' : a.glyph,
+                      textDirection: k.dir(lang),
+                      style: big,
+                    ),
                   ),
                 ),
-                Text(l.name, textDirection: k.dir(lang), style: k.content(lang, 26, color: HarfColors.inkSoft)),
+                Text(
+                  l.name,
+                  textDirection: k.dir(lang),
+                  style: k.content(lang, 26, color: HarfColors.inkSoft),
+                ),
                 const SizedBox(height: 10),
                 Wrap(
                   alignment: WrapAlignment.center,
@@ -325,7 +357,10 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
           ),
           const SizedBox(height: 16),
           // Pictures: an animal and a thing for every letter.
-          Text(s.startsWith(lang == 'en' ? a.upper : a.glyph), style: displayStyle(context, 22, weight: FontWeight.w700)),
+          Text(
+            s.startsWith(lang == 'en' ? a.upper : a.glyph),
+            style: displayStyle(context, 22, weight: FontWeight.w700),
+          ),
           const SizedBox(height: 8),
           Wrap(
             spacing: 12,
@@ -347,9 +382,7 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
                     children: [
                       Pic(w.picture, size: 50),
                       const SizedBox(height: 4),
-                      FittedBox(
-                        child: _highlighted(w.text, a, w.spot, lang),
-                      ),
+                      FittedBox(child: _highlighted(w.text, a, w.spot, lang)),
                       if (w.spot != LetterSpot.start)
                         Text(
                           w.spot == LetterSpot.end ? s.end : s.inside,
@@ -400,7 +433,9 @@ class _LetterScreenState extends ConsumerState<LetterScreen> {
           // Draw it.
           Row(
             children: [
-              Expanded(child: Text(s.trace, style: displayStyle(context, 22, weight: FontWeight.w700))),
+              Expanded(
+                child: Text(s.trace, style: displayStyle(context, 22, weight: FontWeight.w700)),
+              ),
               _GuideSwitch(
                 guide: _guide,
                 s: s.guide,
@@ -619,10 +654,7 @@ class _TraceSeriesScreenState extends ConsumerState<TraceSeriesScreen> {
                   spacing: 10,
                   runSpacing: 6,
                   children: [
-                    LangSetToggle(
-                      set: widget.set,
-                      onChanged: (v) => context.pushReplacement('/explore/trace/$v/0'),
-                    ),
+                    LangSetToggle(set: widget.set, onChanged: (v) => context.pushReplacement('/explore/trace/$v/0')),
                     if (!isNumbers)
                       _GuideSwitch(
                         guide: _guide,
@@ -704,7 +736,9 @@ class _TraceSeriesScreenState extends ConsumerState<TraceSeriesScreen> {
               ),
             ],
           ),
-          Positioned.fill(child: IgnorePointer(child: Confetti(burst: _burst))),
+          Positioned.fill(
+            child: IgnorePointer(child: Confetti(burst: _burst)),
+          ),
         ],
       ),
     );
@@ -894,12 +928,7 @@ class _MatchGameScreenState extends ConsumerState<MatchGameScreen> {
     final lang = widget.lang;
     return ExploreScaffold(
       title: k.s.gameMatch,
-      trailing: RoundButton(
-        icon: Icons.replay_rounded,
-        onTap: () => setState(_deal),
-        size: 56,
-        label: k.s.playAgain,
-      ),
+      trailing: RoundButton(icon: Icons.replay_rounded, onTap: () => setState(_deal), size: 56, label: k.s.playAgain),
       body: Stack(
         children: [
           TileGrid(
@@ -914,9 +943,7 @@ class _MatchGameScreenState extends ConsumerState<MatchGameScreen> {
                     onTap: () => _flip(i),
                     sound: false,
                     semanticLabel: c.open || c.matched ? c.item.letter.name : '?',
-                    color: c.matched
-                        ? HarfColors.leafLight
-                        : (c.open ? Colors.white : HarfColors.plum),
+                    color: c.matched ? HarfColors.leafLight : (c.open ? Colors.white : HarfColors.plum),
                     lipColor: c.matched ? HarfColors.leaf : (c.open ? HarfColors.line : HarfColors.plumDeep),
                     radius: 22,
                     height: 110,
@@ -927,7 +954,9 @@ class _MatchGameScreenState extends ConsumerState<MatchGameScreen> {
                                   child: Text(
                                     c.item.glyph,
                                     textDirection: k.dir(lang),
-                                    style: k.content(lang, 56, weight: FontWeight.w700).copyWith(height: lang == 'ur' ? 1.6 : 1.1),
+                                    style: k
+                                        .content(lang, 56, weight: FontWeight.w700)
+                                        .copyWith(height: lang == 'ur' ? 1.6 : 1.1),
                                   ),
                                 ))
                         : const Text('⭐', style: TextStyle(fontSize: 36)),
@@ -958,7 +987,9 @@ class _MatchGameScreenState extends ConsumerState<MatchGameScreen> {
                 ),
               ),
             ),
-          Positioned.fill(child: IgnorePointer(child: Confetti(burst: _burst, big: true))),
+          Positioned.fill(
+            child: IgnorePointer(child: Confetti(burst: _burst, big: true)),
+          ),
         ],
       ),
     );
@@ -1241,14 +1272,23 @@ class _NumberScreenState extends ConsumerState<NumberScreen> {
                   semanticLabel: n.name(lang),
                   child: Text(
                     n.digits(lang),
-                    style: k.content(lang, 110, weight: FontWeight.w700, color: HarfColors.teal).copyWith(height: lang == 'ur' ? 1.5 : 1.05),
+                    style: k
+                        .content(lang, 110, weight: FontWeight.w700, color: HarfColors.teal)
+                        .copyWith(height: lang == 'ur' ? 1.5 : 1.05),
                   ),
                 ),
-                Text(n.name(lang), textDirection: k.dir(lang), style: k.content(lang, 30, color: HarfColors.inkSoft)),
+                Text(
+                  n.name(lang),
+                  textDirection: k.dir(lang),
+                  style: k.content(lang, 30, color: HarfColors.inkSoft),
+                ),
                 if (lang == 'ur')
                   Text('${n.value} · ${n.en}', style: displayStyle(context, 16, color: HarfColors.inkSoft))
                 else
-                  Text('${n.digits('ur')} · ${n.ur}', style: contentStyle('NotoNastaliqUrdu', 16, color: HarfColors.inkSoft)),
+                  Text(
+                    '${n.digits('ur')} · ${n.ur}',
+                    style: contentStyle('NotoNastaliqUrdu', 16, color: HarfColors.inkSoft),
+                  ),
                 const SizedBox(height: 10),
                 Wrap(
                   alignment: WrapAlignment.center,

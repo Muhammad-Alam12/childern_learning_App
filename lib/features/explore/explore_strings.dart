@@ -7,7 +7,8 @@ class ExploreStrings {
   final Map<String, String> _m;
   final String code;
 
-  factory ExploreStrings.of(String code) => ExploreStrings._(_all[code] ?? _all['en']!, _all.containsKey(code) ? code : 'en');
+  factory ExploreStrings.of(String code) =>
+      ExploreStrings._(_all[code] ?? _all['en']!, _all.containsKey(code) ? code : 'en');
 
   String _(String k) => _m[k] ?? _all['en']![k] ?? k;
 
@@ -92,6 +93,13 @@ class ExploreStrings {
   String get vTraceNumber => _('vTraceNumber');
   String get vWellDone => _('vWellDone');
   String get vKeepGoing => _('vKeepGoing');
+  String get spell => _('spell');
+  String get vSpell => _('vSpell');
+  String get pairs => _('pairs');
+  String get vToUrdu => _('vToUrdu');
+  String get vToEnglish => _('vToEnglish');
+  String get learn => _('learn');
+  String get play => _('play');
 
   String level(int n) => _('level').replaceAll('{n}', '$n');
   String stars(int n) => _('starsResult').replaceAll('{n}', '$n');
@@ -177,6 +185,13 @@ class ExploreStrings {
       'starsResult': 'You got {n} stars!',
       'score': '{r} of {t}',
       'startsWith': '{l} is for',
+      'spell': 'Spell the word',
+      'vSpell': 'Spell the word!',
+      'pairs': 'English and Urdu words',
+      'vToUrdu': 'Which is the Urdu word?',
+      'vToEnglish': 'Which is the English word?',
+      'learn': 'Learn',
+      'play': 'Play',
     },
     'ur': {
       'explore': 'حروف اور گنتی',
@@ -256,6 +271,13 @@ class ExploreStrings {
       'starsResult': 'تمہیں {n} ستارے ملے!',
       'score': '{t} میں سے {r}',
       'startsWith': '{l} سے',
+      'spell': 'لفظ بناؤ',
+      'vSpell': 'لفظ بناؤ!',
+      'pairs': 'انگریزی اور اردو الفاظ',
+      'vToUrdu': 'اردو لفظ کون سا ہے؟',
+      'vToEnglish': 'انگریزی لفظ کون سا ہے؟',
+      'learn': 'سیکھو',
+      'play': 'کھیلو',
     },
     'ar': {
       'explore': 'الحروف والأرقام',
@@ -335,6 +357,13 @@ class ExploreStrings {
       'starsResult': 'حصلت على {n} نجوم!',
       'score': '{r} من {t}',
       'startsWith': '{l} مثل',
+      'spell': 'كوّن الكلمة',
+      'vSpell': 'كوّن الكلمة!',
+      'pairs': 'كلمات إنجليزية وأردية',
+      'vToUrdu': 'ما الكلمة الأردية؟',
+      'vToEnglish': 'ما الكلمة الإنجليزية؟',
+      'learn': 'تعلّم',
+      'play': 'العب',
     },
   };
 }

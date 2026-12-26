@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/explore/explore_screens.dart';
+import '../../features/explore/words_screens.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/lesson/lesson_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
@@ -106,6 +107,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           MathTestScreen(lang: s.pathParameters['lang']!, level: int.tryParse(s.pathParameters['level']!) ?? 1),
         ),
       ),
+      GoRoute(path: '/explore/spell/:lang', pageBuilder: (c, s) => _page(s, SpellScreen(lang: s.pathParameters['lang']!))),
+      GoRoute(path: '/explore/pairs', pageBuilder: (c, s) => _page(s, const WordPairsScreen())),
+      GoRoute(path: '/explore/pairs/play', pageBuilder: (c, s) => _page(s, const WordPairsQuizScreen())),
       GoRoute(path: '/time-up', pageBuilder: (c, s) => _page(s, const TimeUpScreen())),
       GoRoute(path: '/parent', pageBuilder: (c, s) => _page(s, const ParentScreen())),
     ],

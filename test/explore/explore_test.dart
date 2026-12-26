@@ -9,7 +9,9 @@ import 'package:harf/features/explore/explore_screens.dart';
 import 'package:harf/features/explore/quiz.dart';
 import 'package:harf/features/explore/quiz_banks.dart';
 import 'package:harf/features/explore/trace_pad.dart';
+import 'package:harf/features/explore/words_screens.dart';
 import 'package:harf/features/home/home_screen.dart';
+import 'package:harf/widgets/ui/chunky.dart';
 
 import '../helpers.dart';
 
@@ -43,7 +45,8 @@ void main() {
       for (final a in abc) {
         expect(a.words.length, greaterThanOrEqualTo(2), reason: a.id);
         for (final w in a.words) {
-          final has = w.text.contains(a.glyph) ||
+          final has =
+              w.text.contains(a.glyph) ||
               (a.id == 'alif' && w.text.startsWith(alifMadda)) ||
               // hamza sits on a ye seat (ئ) inside words
               (a.id == 'hamza' && w.text.contains('ئ'));
@@ -160,7 +163,9 @@ void main() {
   testWidgets('memory match: matching every pair wins', (tester) async {
     final h = await pumpApp(tester, stateWithChild(languages: ['en']), location: '/explore/game/en/match');
     await settle(tester, 600);
-    final cards = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key as ValueKey<String>).value.startsWith('card-'));
+    final cards = find.byWidgetPredicate(
+      (w) => w.key is ValueKey<String> && (w.key as ValueKey<String>).value.startsWith('card-'),
+    );
     expect(cards, findsNWidgets(12));
     expect(h.container.read(exploreScoresProvider.notifier).best('game-en-match', 0), 0);
   });
@@ -192,5 +197,44 @@ void main() {
       expect(opts.toSet().length, 4);
       expect(opts[idx], 3);
     }
+  });
+
+  test('spelling words split into real letters, in both languages', () async {
+    final packs = await loadPacks();
+    for (final lang in ['en', 'ur']) {
+      final abc = alphabetOf(packs[lang]!);
+      final words = spellWords(abc, lang);
+      expect(words.length, greaterThanOrEqualTo(10), reason: lang);
+      for (final w in words) {
+        expect(w.letters.map((l) => l.glyph).join(), w.text);
+      }
+    }
+  });
+
+  testWidgets('spell the word: tapping the letters in order builds the word', (tester) async {
+    await pumpApp(tester, stateWithChild(languages: ['en']), location: '/explore/spell/en');
+    await settle(tester, 600);
+    final st = tester.state(find.byType(SpellScreen)) as dynamic;
+    final SpellWord w = st.w as SpellWord;
+    for (final l in w.letters) {
+      final tile = find.byWidgetPredicate((x) => x is Chunky && x.semanticLabel == l.letter.name && x.onTap != null);
+      await tester.tap(tile.first, warnIfMissed: false);
+      await settle(tester, 200);
+    }
+    expect(find.text(w.text), findsWidgets);
+    await settle(tester, 2500);
+  });
+
+  testWidgets('word pairs: grid shows both languages and the game runs', (tester) async {
+    final h = await pumpApp(tester, stateWithChild(languages: ['en']), location: '/explore/pairs');
+    await settle(tester, 600);
+    expect(find.text('cat'), findsOneWidget);
+    expect(find.text('بلی'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('pairs-play')));
+    await settle(tester, 800);
+    expect(currentPath(h.router), '/explore/pairs/play');
+    final screen = tester.state(find.byType(QuizScreen)) as dynamic;
+    final QuizQuestion q = screen.q as QuizQuestion;
+    expect(q.options.length, greaterThanOrEqualTo(2));
   });
 }

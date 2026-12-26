@@ -95,7 +95,11 @@ List<QuizQuestion> _pictureToLetter(ExploreKit k, String lang, Random rnd, int c
         display: (_) => Column(
           children: [
             _bigPicture(w.picture),
-            Text(w.text, textDirection: k.dir(lang), style: k.content(lang, 28, color: HarfColors.inkSoft)),
+            Text(
+              w.text,
+              textDirection: k.dir(lang),
+              style: k.content(lang, 28, color: HarfColors.inkSoft),
+            ),
           ],
         ),
         options: [for (final o in opts) letterOption(k, lang, o)],
@@ -170,7 +174,10 @@ List<QuizQuestion> _missingLetter(ExploreKit k, String lang, Random rnd, int cou
                     text: lang == 'ur' ? '؟' : '_',
                     style: k.content(lang, 44, color: HarfColors.coral, weight: FontWeight.w700),
                   ),
-                  TextSpan(text: rest, style: k.content(lang, 44, weight: FontWeight.w700)),
+                  TextSpan(
+                    text: rest,
+                    style: k.content(lang, 44, weight: FontWeight.w700),
+                  ),
                 ],
               ),
               textDirection: k.dir(lang),
@@ -362,7 +369,10 @@ List<QuizQuestion> _count(ExploreKit k, String lang, Random rnd, int count) {
         final (opts, idx) = choicesFor(n, _numPool(max(1, n - 3), n + 3), choiceCount(k, 3), rnd);
         return QuizQuestion(
           prompt: k.s.vHowMany,
-          display: (_) => SizedBox(width: 300, child: CountPictures(thing: thing, count: n, size: 44)),
+          display: (_) => SizedBox(
+            width: 300,
+            child: CountPictures(thing: thing, count: n, size: 44),
+          ),
           options: [for (final o in opts) numberOption(k, lang, o)],
           correct: idx,
           optionSize: 100,
@@ -406,7 +416,10 @@ List<QuizQuestion> _more(ExploreKit k, String lang, Random rnd, int count) {
             for (final g in groups)
               QuizOption(
                 label: '$g',
-                build: (_) => SizedBox(width: 130, child: CountPictures(thing: thing, count: g, size: 26)),
+                build: (_) => SizedBox(
+                  width: 130,
+                  child: CountPictures(thing: thing, count: g, size: 26),
+                ),
                 speak: (k) => k.sayNumber(lang, numbers[g]),
               ),
           ],
@@ -427,9 +440,18 @@ Widget _sum(ExploreKit k, String lang, String thing, int a, String op, int b, {b
           mainAxisSize: MainAxisSize.min,
           textDirection: TextDirection.ltr,
           children: [
-            SizedBox(width: 120, child: CountPictures(thing: thing, count: a, size: 26)),
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text('+', style: style)),
-            SizedBox(width: 120, child: CountPictures(thing: thing, count: b, size: 26)),
+            SizedBox(
+              width: 120,
+              child: CountPictures(thing: thing, count: a, size: 26),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text('+', style: style),
+            ),
+            SizedBox(
+              width: 120,
+              child: CountPictures(thing: thing, count: b, size: 26),
+            ),
           ],
         )
       else
