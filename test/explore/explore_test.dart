@@ -110,6 +110,7 @@ void main() {
     await settle(tester, 800);
     expect(find.text('2 / 38'), findsOneWidget);
     expect(find.text('بکری'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('ـبـ'), 150, scrollable: find.byType(Scrollable).first);
     expect(find.text('ـبـ'), findsOneWidget);
   });
 

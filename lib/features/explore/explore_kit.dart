@@ -109,36 +109,40 @@ class ExploreScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: color,
-    body: SafeArea(
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-            child: Row(
-              children: [
-                RoundButton(
-                  key: const ValueKey('explore-back'),
-                  icon: Icons.arrow_back_rounded,
-                  onTap: () => context.canPop() ? context.pop() : context.go('/home'),
-                  size: 56,
-                  label: 'Back',
-                  iconColor: HarfColors.inkSoft,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: displayStyle(context, 26, weight: FontWeight.w700),
+    body: PhoolGround(
+      color: color,
+      child: SafeArea(
+        child: Column(
+          children: [
+            const PhoolBand(height: 28),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+              child: Row(
+                children: [
+                  RoundButton(
+                    key: const ValueKey('explore-back'),
+                    icon: Icons.arrow_back_rounded,
+                    onTap: () => context.canPop() ? context.pop() : context.go('/home'),
+                    size: 56,
+                    label: 'Back',
+                    iconColor: HarfColors.inkSoft,
                   ),
-                ),
-                ?trailing,
-              ],
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: displayStyle(context, 26, weight: FontWeight.w700),
+                    ),
+                  ),
+                  ?trailing,
+                ],
+              ),
             ),
-          ),
-          Expanded(child: body),
-        ],
+            Expanded(child: body),
+          ],
+        ),
       ),
     ),
   );
@@ -207,41 +211,50 @@ class ExploreTile extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => Chunky(
-    onTap: onTap,
-    semanticLabel: label,
-    color: color,
-    lipColor: HarfColors.deep(color, 0.14),
-    radius: HarfRadii.card,
-    height: height,
-    padding: const EdgeInsets.all(10),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        if (emoji != null)
-          Text(
-            emoji!,
-            style: emojiStyle.copyWith(fontSize: height * 0.3),
-            textDirection: TextDirection.ltr,
-          ),
-        if (glyph != null)
-          Flexible(
-            child: FittedBox(
-              child: Text(glyph!, style: glyphStyle ?? displayStyle(context, 44, weight: FontWeight.w700)),
+  Widget build(BuildContext context) {
+    final onDark = color.computeLuminance() < 0.4;
+    final fg = onDark ? Colors.white : HarfColors.ink;
+    return Chunky(
+      onTap: onTap,
+      semanticLabel: label,
+      color: color,
+      lipColor: HarfColors.deep(color, 0.14),
+      radius: HarfRadii.card,
+      height: height,
+      padding: const EdgeInsets.all(10),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (emoji != null)
+            Text(
+              emoji!,
+              style: emojiStyle.copyWith(fontSize: height * 0.3),
+              textDirection: TextDirection.ltr,
             ),
+          if (glyph != null)
+            Flexible(
+              child: FittedBox(
+                child: Text(
+                  glyph!,
+                  style: (glyphStyle ?? displayStyle(context, 44, weight: FontWeight.w700)).copyWith(
+                    color: onDark ? Colors.white : null,
+                  ),
+                ),
+              ),
+            ),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: displayStyle(context, 18, weight: FontWeight.w700, color: fg),
           ),
-        const SizedBox(height: 6),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: displayStyle(context, 18, weight: FontWeight.w700),
-        ),
-        ?footer,
-      ],
-    ),
-  );
+          ?footer,
+        ],
+      ),
+    );
+  }
 }
 
 /// A row of pictures to count: [count] copies of [thing], wrapped.

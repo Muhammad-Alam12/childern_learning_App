@@ -213,6 +213,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             children: [
               Column(
                 children: [
+                  const PhoolBand(height: 22, flowers: false),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(14, 8, 14, 4),
                     child: Row(

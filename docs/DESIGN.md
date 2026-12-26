@@ -1,4 +1,13 @@
-# Harf design: art direction and design system (v1.1)
+# Harf design: art direction and design system (v1.3)
+
+> **v1.3, "phool patti".** The palette moved to warm ivory grounds and jewel accents, and three
+> decorations drawn in code give Harf a look no other app has: a painted band of bunting and
+> five-petal flowers at the top of child screens (`PhoolBand`), a white pinstripe inside every
+> coloured button (`PinstripePainter`, applied by `Chunky`), and corner flowers with a dashed painted
+> border on cards (`PhoolCornersPainter`, applied by `HarfCard`). Explore screens also sit on a faint
+> flower pattern (`PhoolGround`). Decoration stays at the edges so the middle of every screen remains
+> calm. All of it lives in `lib/widgets/ui/phool.dart`. The hex values in the table below are from
+> v1.1; the current ones are in `lib/core/theme/app_theme.dart`.
 
 Harf's look is our own. The direction took general inspiration from the kind of children's apps that
 use a guide character, an illustrated world map and soft chunky cards, but no artwork, layout or

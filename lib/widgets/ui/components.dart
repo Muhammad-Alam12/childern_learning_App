@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import 'chunky.dart';
+import 'phool.dart';
 
 export 'chunky.dart';
+export 'phool.dart';
 
 enum HarfButtonKind { primary, go, listen, secondary }
 
@@ -77,9 +79,11 @@ class HarfCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: padding,
     decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(radius), boxShadow: HarfShadows.card),
-    child: child,
+    child: CustomPaint(
+      foregroundPainter: PhoolCornersPainter(radius: radius),
+      child: Padding(padding: padding, child: child),
+    ),
   );
 }
 

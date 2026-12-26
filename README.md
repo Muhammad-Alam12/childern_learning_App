@@ -18,6 +18,21 @@ More: [splash](docs/screenshots/01_splash.png) · [Urdu welcome](docs/screenshot
 [sticker book](docs/screenshots/13_sticker_book.png) · [further along the map](docs/screenshots/14_home_world_map.png) ·
 [meet a letter, Urdu](docs/screenshots/15_meet_letter_ur.png)
 
+## What's new in 1.3: our own "phool patti" look, spelling and word pairs
+
+- **A look of its own**, inspired by hand-painted South Asian truck art and drawn entirely in code
+  (`lib/widgets/ui/phool.dart`): a painted band of bunting and flowers along the top of the screens,
+  a white pinstripe painted inside every coloured button, little corner flowers and a dashed painted
+  border on cards, a faint flower pattern on Explore grounds, and a warmer jewel-tone palette
+  (marigold, peacock teal, emerald, royal blue, magenta). Big buttons, readable fonts, 56dp tap
+  targets and AA contrast are unchanged and still checked by tests.
+- **Spell the word** (English and Urdu): see the picture, hear the word, tap its letters in order. The
+  Urdu word joins up as it is built. Short words and fewer extra letters for 3-4 year olds.
+- **English and Urdu words**: 40 picture cards (cat · بلی, sun · سورج ...) that say both words, and a
+  game that asks for the Urdu word, then the English one.
+
+![Explore hub](docs/screenshots/16_explore_hub.png)
+
 ## What's new in 1.2: the ABC and 123 corner
 
 A new **ABC 123** button on the home map opens a free-play corner for **English and Urdu**. The lessons,

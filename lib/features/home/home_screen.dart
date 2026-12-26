@@ -200,94 +200,107 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: SafeArea(
                 bottom: false,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 8, 14, 18),
+                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 18),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Row(
-                        children: [
-                          Chunky(
-                            onTap: s.children.length > 1 ? () => _switchChild(s) : () {},
-                            semanticLabel: child.name,
-                            shape: const CircleBorder(),
-                            color: Colors.white,
-                            lipColor: HarfColors.line,
-                            depth: 4,
-                            width: 58,
-                            height: 58,
-                            child: CircleAvatar(
-                              radius: 25,
-                              backgroundColor: HarfColors.peach,
-                              child: Pic(child.avatar, size: 30),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              l.hello(child.name),
-                              style: displayStyle(context, 24, weight: FontWeight.w700),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          _TopButton(
-                            emoji: '🌻',
-                            label: l.garden,
-                            color: HarfColors.mint,
-                            onTap: () => context.push('/garden'),
-                          ),
-                          const SizedBox(width: 6),
-                          _TopButton(
-                            emoji: '⭐',
-                            label: l.stickerBook,
-                            color: HarfColors.butter,
-                            onTap: () => context.push('/stickers'),
-                          ),
-                          const SizedBox(width: 6),
-                          RoundButton(
-                            icon: Icons.lock_rounded,
-                            onTap: _openParent,
-                            size: 56,
-                            label: l.forGrownUps,
-                            iconColor: HarfColors.inkSoft,
-                          ),
-                        ],
-                      ),
-                      if (child.languages.length > 1) ...[
-                        const SizedBox(height: 6),
-                        SizedBox(
-                          height: 66,
-                          child: ListView(
-                            scrollDirection: Axis.horizontal,
-                            children: [
-                              for (final code in child.languages.where(packs.containsKey))
-                                Padding(
-                                  padding: const EdgeInsetsDirectional.only(end: 8),
-                                  child: HarfChip(
-                                    selected: code == lang,
-                                    semanticLabel: packs[code]!.nativeName,
-                                    onTap: () => ref.read(appProvider.notifier).setActiveLanguage(code),
-                                    child: Text(
-                                      packs[code]!.nativeName,
-                                      style: contentStyle(
-                                        packs[code]!.fontFamily,
-                                        18,
-                                        weight: FontWeight.w700,
-                                      ).copyWith(height: 1.3),
-                                    ),
+                      const PhoolBand(height: 28),
+                      const SizedBox(height: 8),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              children: [
+                                Chunky(
+                                  onTap: s.children.length > 1 ? () => _switchChild(s) : () {},
+                                  semanticLabel: child.name,
+                                  shape: const CircleBorder(),
+                                  color: Colors.white,
+                                  lipColor: HarfColors.line,
+                                  depth: 4,
+                                  width: 58,
+                                  height: 58,
+                                  child: CircleAvatar(
+                                    radius: 25,
+                                    backgroundColor: HarfColors.peach,
+                                    child: Pic(child.avatar, size: 30),
                                   ),
                                 ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    l.hello(child.name),
+                                    style: displayStyle(context, 24, weight: FontWeight.w700),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                _TopButton(
+                                  emoji: '🌻',
+                                  label: l.garden,
+                                  color: HarfColors.mint,
+                                  onTap: () => context.push('/garden'),
+                                ),
+                                const SizedBox(width: 6),
+                                _TopButton(
+                                  emoji: '⭐',
+                                  label: l.stickerBook,
+                                  color: HarfColors.butter,
+                                  onTap: () => context.push('/stickers'),
+                                ),
+                                const SizedBox(width: 6),
+                                RoundButton(
+                                  icon: Icons.lock_rounded,
+                                  onTap: _openParent,
+                                  size: 56,
+                                  label: l.forGrownUps,
+                                  iconColor: HarfColors.inkSoft,
+                                ),
+                              ],
+                            ),
+                            if (child.languages.length > 1) ...[
+                              const SizedBox(height: 6),
+                              SizedBox(
+                                height: 66,
+                                child: ListView(
+                                  scrollDirection: Axis.horizontal,
+                                  children: [
+                                    for (final code in child.languages.where(packs.containsKey))
+                                      Padding(
+                                        padding: const EdgeInsetsDirectional.only(end: 8),
+                                        child: HarfChip(
+                                          selected: code == lang,
+                                          semanticLabel: packs[code]!.nativeName,
+                                          onTap: () => ref.read(appProvider.notifier).setActiveLanguage(code),
+                                          child: Text(
+                                            packs[code]!.nativeName,
+                                            style: contentStyle(
+                                              packs[code]!.fontFamily,
+                                              18,
+                                              weight: FontWeight.w700,
+                                            ).copyWith(height: 1.3),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
                             ],
-                          ),
+                            if (limit.isNearlyOver)
+                              Container(
+                                margin: const EdgeInsets.only(top: 6),
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: HarfColors.butter,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Text('🌤️ ${l.almostTime}', style: Theme.of(context).textTheme.bodyLarge),
+                              ),
+                          ],
                         ),
-                      ],
-                      if (limit.isNearlyOver)
-                        Container(
-                          margin: const EdgeInsets.only(top: 6),
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                          decoration: BoxDecoration(color: HarfColors.butter, borderRadius: BorderRadius.circular(16)),
-                          child: Text('🌤️ ${l.almostTime}', style: Theme.of(context).textTheme.bodyLarge),
-                        ),
+                      ),
                     ],
                   ),
                 ),

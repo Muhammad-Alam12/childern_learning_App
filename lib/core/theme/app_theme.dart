@@ -2,42 +2,43 @@ import 'package:flutter/material.dart';
 
 /// Harf design tokens. See docs/DESIGN.md for the art direction behind them.
 ///
-/// Pastel grounds carry the calm; saturated accents carry meaning (go, right,
+/// Warm "phool patti" palette (v1.3): ivory grounds carry the calm; jewel
+/// tones inspired by hand-painted truck art carry meaning. Pastel grounds carry the calm; saturated accents carry meaning (go, right,
 /// listen). Every accent that holds white text or icons is at least 3:1
 /// against white, and body text colours are at least 4.5:1 on every ground
 /// (checked by test/core/design_tokens_test.dart).
 class HarfColors {
   // Grounds (pastels)
-  static const cream = Color(0xFFFFF6EA);
-  static const paper = Color(0xFFFFFDF8);
-  static const peach = Color(0xFFFFE8DA);
-  static const mint = Color(0xFFDFF5E7);
-  static const skyLight = Color(0xFFDDEEFF);
-  static const lilac = Color(0xFFECE5FF);
-  static const butter = Color(0xFFFFF2C2);
-  static const rose = Color(0xFFFFE1EA);
+  static const cream = Color(0xFFFFF3DD);
+  static const paper = Color(0xFFFFFCF5);
+  static const peach = Color(0xFFFFE4CC);
+  static const mint = Color(0xFFD8F5DF);
+  static const skyLight = Color(0xFFD6ECFF);
+  static const lilac = Color(0xFFF1E0FA);
+  static const butter = Color(0xFFFFF0B8);
+  static const rose = Color(0xFFFFDDE8);
 
   // Accents (saturated). The *Deep shade is the pressed "lip" under a button.
-  static const coral = Color(0xFFE8590C); // tangerine: primary action
-  static const coralDark = Color(0xFFB4410A);
-  static const sun = Color(0xFFFFC93C); // highlight, stars, current stop
-  static const sunDeep = Color(0xFFE0A500);
-  static const leaf = Color(0xFF1F8A4C); // right / go on / done
-  static const leafDeep = Color(0xFF166B3A);
+  static const coral = Color(0xFFD9480F); // marigold-orange: primary action
+  static const coralDark = Color(0xFFA3360B);
+  static const sun = Color(0xFFFCC419); // highlight, stars, current stop
+  static const sunDeep = Color(0xFFE09F00);
+  static const leaf = Color(0xFF2B8A3E); // right / go on / done
+  static const leafDeep = Color(0xFF1E6B2F);
   static const leafLight = Color(0xFFCFF0DA);
-  static const sky = Color(0xFF1C7ED6); // listen / speak
-  static const skyDeep = Color(0xFF1662A8);
-  static const plum = Color(0xFF7048E8); // words, shapes
-  static const plumDeep = Color(0xFF5230C0);
+  static const sky = Color(0xFF1864AB); // listen / speak
+  static const skyDeep = Color(0xFF114A80);
+  static const plum = Color(0xFF862E9C); // words, shapes
+  static const plumDeep = Color(0xFF65217A);
   static const berry = Color(0xFFC2255C);
-  static const teal = Color(0xFF0C8599);
+  static const teal = Color(0xFF0B7285);
 
   // Ink
-  static const ink = Color(0xFF2A2140);
-  static const inkSoft = Color(0xFF5B5370);
+  static const ink = Color(0xFF2B1A3D);
+  static const inkSoft = Color(0xFF574869);
   static const locked = Color(0xFFD8D2C8);
   static const lockedDeep = Color(0xFFB9B1A4);
-  static const line = Color(0xFFEDE4D6);
+  static const line = Color(0xFFEEDCC0);
 
   // Grown-up area: calmer, neutral.
   static const adultBg = Color(0xFFF5F3EF);
@@ -47,8 +48,8 @@ class HarfColors {
 
   /// Tile colours for letter buddies, picked by index. All hold white glyphs at 3:1+.
   static const tiles = [
-    Color(0xFFE8590C), Color(0xFF1C7ED6), Color(0xFF1F8A4C), Color(0xFF7048E8), //
-    Color(0xFFD6336C), Color(0xFF0C8599), Color(0xFFC2410C), Color(0xFF5C7CFA),
+    Color(0xFFD9480F), Color(0xFF1864AB), Color(0xFF2B8A3E), Color(0xFF862E9C), //
+    Color(0xFFC2255C), Color(0xFF0B7285), Color(0xFFA61E4D), Color(0xFF5F3DC4),
   ];
 
   /// Darker shade of [c] for chunky depth lips and pressed states.
@@ -93,7 +94,7 @@ class HarfShadows {
     ),
   ];
   static List<BoxShadow> card = [
-    const BoxShadow(color: Color(0xFFEADFCD), offset: Offset(0, 6), blurRadius: 0),
+    const BoxShadow(color: Color(0xFFE8D2B0), offset: Offset(0, 6), blurRadius: 0),
     BoxShadow(color: const Color(0xFF2A2140).withValues(alpha: 0.05), blurRadius: 16, offset: const Offset(0, 8)),
   ];
 }

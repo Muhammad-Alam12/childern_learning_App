@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/feedback.dart';
 import '../../core/theme/app_theme.dart';
+import 'phool.dart';
 
 /// The pressable surface every child control is built on: a face sitting on a
 /// darker "lip". Pressing pushes the face down into the lip (pressed depth),
@@ -76,15 +77,23 @@ class _ChunkyState extends ConsumerState<Chunky> {
       width: widget.width,
       height: widget.height,
       constraints: const BoxConstraints(minWidth: kChildTapTarget, minHeight: kChildTapTarget),
-      padding: widget.padding,
       transform: Matrix4.translationValues(0, offset, 0),
       decoration: decoration,
-      // Size to the content (at least the tap target) unless a size is given.
-      child: Align(
-        alignment: widget.alignment,
-        widthFactor: widget.width == null ? 1 : null,
-        heightFactor: widget.height == null ? 1 : null,
-        child: widget.child,
+      // A painted pinstripe inside coloured faces (the "phool patti" look).
+      child: CustomPaint(
+        foregroundPainter: widget.color.computeLuminance() < 0.6
+            ? PinstripePainter(radius: widget.radius, circle: circle, inset: circle ? 4 : 5)
+            : null,
+        child: Padding(
+          padding: widget.padding ?? EdgeInsets.zero,
+          // Size to the content (at least the tap target) unless a size is given.
+          child: Align(
+            alignment: widget.alignment,
+            widthFactor: widget.width == null ? 1 : null,
+            heightFactor: widget.height == null ? 1 : null,
+            child: widget.child,
+          ),
+        ),
       ),
     );
     return Semantics(
