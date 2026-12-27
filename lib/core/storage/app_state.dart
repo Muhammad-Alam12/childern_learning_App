@@ -83,7 +83,10 @@ class ChildProfile {
     required this.activeLanguage,
     this.avatar = '🦊',
     Map<String, LangProgress>? progress,
-  }) : progress = progress ?? {};
+    this.exploreWins = 0,
+    List<String>? bonusStickers,
+  }) : progress = progress ?? {},
+       bonusStickers = bonusStickers ?? [];
 
   final String id;
   String name;
@@ -92,6 +95,13 @@ class ChildProfile {
   String activeLanguage;
   String avatar;
   final Map<String, LangProgress> progress;
+
+  /// Games and tests finished in the ABC, 123 and Deen corners. Each one grows
+  /// a flower in the garden.
+  int exploreWins;
+
+  /// Stickers won by playing in the corners (every third finished game).
+  final List<String> bonusStickers;
 
   LangProgress progressFor(String lang) =>
       progress.putIfAbsent(lang, () => LangProgress(choiceCount: startingChoiceCount(age)));
@@ -106,6 +116,8 @@ class ChildProfile {
     'active': activeLanguage,
     'avatar': avatar,
     'progress': progress.map((k, v) => MapEntry(k, v.toJson())),
+    'xw': exploreWins,
+    'xs': bonusStickers,
   };
 
   factory ChildProfile.fromJson(Map<String, dynamic> j) {
@@ -120,6 +132,8 @@ class ChildProfile {
       progress: ((j['progress'] as Map?) ?? const {}).map(
         (k, v) => MapEntry(k as String, LangProgress.fromJson((v as Map).cast<String, dynamic>())),
       ),
+      exploreWins: (j['xw'] as num?)?.toInt() ?? 0,
+      bonusStickers: ((j['xs'] as List?) ?? const []).cast<String>().toList(),
     );
   }
 }
@@ -207,7 +221,8 @@ class AppState {
 
   /// Minutes used per day for the last [days] days, oldest first.
   List<int> minutesLastDays(String childId, DateTime now, int days) => [
-    for (var i = days - 1; i >= 0; i--) ((usageSeconds[childId]?[dayKey(now.subtract(Duration(days: i)))] ?? 0) / 60).round(),
+    for (var i = days - 1; i >= 0; i--)
+      ((usageSeconds[childId]?[dayKey(now.subtract(Duration(days: i)))] ?? 0) / 60).round(),
   ];
 
   AppState bumped() => AppState(

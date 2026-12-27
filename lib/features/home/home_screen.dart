@@ -15,6 +15,7 @@ import '../../widgets/bouncy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/ui/components.dart';
 import '../parent/parent_gate_dialog.dart';
+import '../parent/parent_screen.dart';
 import 'world_map.dart';
 
 export 'world_map.dart' show WorldMap;
@@ -116,6 +117,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                 ],
               ),
+              const SizedBox(height: 18),
+              OutlinedButton.icon(
+                key: const ValueKey('edit-active-child'),
+                onPressed: () async {
+                  Navigator.pop(ctx);
+                  final child = ref.read(appProvider).activeChild;
+                  if (child == null) return;
+                  if (await showParentGate(context) && mounted) {
+                    // ignore: use_build_context_synchronously
+                    await showChildEditor(context, ref, child: child);
+                  }
+                },
+                icon: const Icon(Icons.edit_rounded),
+                label: Text(
+                  ExploreStrings.of(effectiveUiLocale(s.settings.uiLocale)).changeNameAge,
+                  style: const TextStyle(fontSize: 18),
+                ),
+              ),
             ],
           ),
         ),
@@ -214,7 +233,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             Row(
                               children: [
                                 Chunky(
-                                  onTap: s.children.length > 1 ? () => _switchChild(s) : () {},
+                                  onTap: () => _switchChild(s),
                                   semanticLabel: child.name,
                                   shape: const CircleBorder(),
                                   color: Colors.white,
@@ -230,11 +249,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(
-                                  child: Text(
-                                    l.hello(child.name),
-                                    style: displayStyle(context, 24, weight: FontWeight.w700),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                  child: GestureDetector(
+                                    key: const ValueKey('home-hello'),
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () => _switchChild(s),
+                                    child: Container(
+                                      constraints: const BoxConstraints(minHeight: 56),
+                                      alignment: AlignmentDirectional.centerStart,
+                                      child: Text(
+                                        l.hello(child.name),
+                                        style: displayStyle(context, 24, weight: FontWeight.w700),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
                                   ),
                                 ),
                                 _TopButton(

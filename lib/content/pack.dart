@@ -66,8 +66,9 @@ class Pack {
       sightWords: ((j['sightWords'] as List?) ?? const []).cast<String>(),
       letters: ((j['letters'] as List?) ?? const []).map((e) => Letter.fromJson(e as Map<String, dynamic>)).toList(),
       words: ((j['words'] as List?) ?? const []).map((e) => Word.fromJson(e as Map<String, dynamic>)).toList(),
-      sentences:
-          ((j['sentences'] as List?) ?? const []).map((e) => Sentence.fromJson(e as Map<String, dynamic>)).toList(),
+      sentences: ((j['sentences'] as List?) ?? const [])
+          .map((e) => Sentence.fromJson(e as Map<String, dynamic>))
+          .toList(),
       stories: ((j['stories'] as List?) ?? const []).map((e) => Story.fromJson(e as Map<String, dynamic>)).toList(),
     );
   }
@@ -233,5 +234,4 @@ class Story {
 /// to the word for display; [bareWord] strips it for comparison.
 List<String> tokenize(String text) => text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
 
-String bareWord(String token) =>
-    token.replaceAll(RegExp(r'''[.,!?;:"'“”‘’()\-–—۔،؟!«»]'''), '').toLowerCase();
+String bareWord(String token) => token.replaceAll(RegExp(r'''[.,!?;:"'“”‘’()\-–—۔،؟!«»]'''), '').toLowerCase();

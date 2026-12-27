@@ -10,6 +10,8 @@ import '../../core/theme/app_theme.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../widgets/bouncy.dart';
 import '../../widgets/critters/critter.dart';
+import '../../widgets/ui/components.dart';
+import '../explore/explore_kit.dart';
 
 /// Flowers each child has already seen grow, so only new ones sprout.
 final Map<String, int> _seenFlowers = {};
@@ -62,6 +64,7 @@ class _GardenScreenState extends ConsumerState<GardenScreen> with TickerProvider
     final child = ref.watch(appProvider).activeChild;
     var flowers = 0, trees = 0;
     if (child != null) {
+      flowers += child.exploreWins;
       for (final lang in child.languages) {
         final cur = ref.watch(curriculumProvider(lang));
         if (cur == null) continue;
@@ -99,10 +102,21 @@ class _GardenScreenState extends ConsumerState<GardenScreen> with TickerProvider
           PositionedDirectional(
             bottom: 18,
             end: 12,
-            child: Critter(
-              kind: CritterKind.turtle,
-              pose: flowers > fresh ? CritterPose.cheer : CritterPose.happy,
-              size: 110,
+            child: Bouncy(
+              key: const ValueKey('garden-turtle'),
+              sound: false,
+              onTap: () {
+                ref.read(audioProvider).sfx(Sfx.grow);
+                setState(() {
+                  _fresh = 0;
+                  _grow.forward(from: 0);
+                });
+              },
+              child: Critter(
+                kind: CritterKind.turtle,
+                pose: flowers > fresh ? CritterPose.cheer : CritterPose.happy,
+                size: 110,
+              ),
             ),
           ),
           SafeArea(
@@ -152,7 +166,18 @@ class _GardenScreenState extends ConsumerState<GardenScreen> with TickerProvider
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: HarfShadows.card,
                       ),
-                      child: Text(l.gardenEmpty, style: t.titleMedium, textAlign: TextAlign.center),
+                      child: Text(
+                        '${l.gardenEmpty}\n${ExploreKit(ref).s.gardenHint}',
+                        style: t.titleMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    HarfButton(
+                      key: const ValueKey('garden-play'),
+                      label: ExploreKit(ref).s.gardenPlay,
+                      kind: HarfButtonKind.go,
+                      onTap: () => context.canPop() ? context.pop() : context.go('/home'),
                     ),
                   ],
                 ],

@@ -42,7 +42,10 @@ class HarfLogoPainter extends CustomPainter {
     canvas.translate(s / 2, s / 2);
     if (!foregroundOnly) {
       canvas.scale(tileT);
-      final r = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: s * 0.92, height: s * 0.92), Radius.circular(s * 0.26));
+      final r = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset.zero, width: s * 0.92, height: s * 0.92),
+        Radius.circular(s * 0.26),
+      );
       canvas.drawRRect(r.shift(Offset(0, s * 0.035)), Paint()..color = HarfColors.coralDark);
       canvas.drawRRect(
         r,
@@ -74,10 +77,14 @@ class HarfLogoPainter extends CustomPainter {
         ..quadraticBezierTo(s * 0.13, s * 0.08, 0, 0)
         ..close();
       canvas.drawPath(leaf, Paint()..color = HarfColors.leaf);
-      canvas.drawLine(Offset.zero, Offset(s * 0.18, -s * 0.01), Paint()
-        ..color = const Color(0xFF1E7F45)
-        ..strokeWidth = s * 0.012
-        ..strokeCap = StrokeCap.round);
+      canvas.drawLine(
+        Offset.zero,
+        Offset(s * 0.18, -s * 0.01),
+        Paint()
+          ..color = const Color(0xFF1E7F45)
+          ..strokeWidth = s * 0.012
+          ..strokeCap = StrokeCap.round,
+      );
       canvas.restore();
     }
 
@@ -112,7 +119,13 @@ class HarfLogoPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: 'a',
-          style: TextStyle(fontFamily: 'Andika', fontSize: s * 0.18, height: 1.0, color: HarfColors.ink, fontWeight: FontWeight.w700),
+          style: TextStyle(
+            fontFamily: 'Andika',
+            fontSize: s * 0.18,
+            height: 1.0,
+            color: HarfColors.ink,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

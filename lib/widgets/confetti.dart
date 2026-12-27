@@ -52,10 +52,8 @@ class _ConfettiState extends State<Confetti> with SingleTickerProviderStateMixin
   Widget build(BuildContext context) => IgnorePointer(
     child: AnimatedBuilder(
       animation: _c,
-      builder: (_, _) => CustomPaint(
-        painter: _ConfettiPainter(_ps, _c.isAnimating ? _c.value : 0),
-        size: Size.infinite,
-      ),
+      builder: (_, _) =>
+          CustomPaint(painter: _ConfettiPainter(_ps, _c.isAnimating ? _c.value : 0), size: Size.infinite),
     ),
   );
 }
@@ -81,7 +79,10 @@ class _ConfettiPainter extends CustomPainter {
         canvas.drawCircle(Offset.zero, p.size / 2, paint);
       } else {
         canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: p.size, height: p.size * 0.5), const Radius.circular(2)),
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(center: Offset.zero, width: p.size, height: p.size * 0.5),
+            const Radius.circular(2),
+          ),
           paint,
         );
       }

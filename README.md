@@ -18,6 +18,15 @@ More: [splash](docs/screenshots/01_splash.png) · [Urdu welcome](docs/screenshot
 [sticker book](docs/screenshots/13_sticker_book.png) · [further along the map](docs/screenshots/14_home_world_map.png) ·
 [meet a letter, Urdu](docs/screenshots/15_meet_letter_ur.png)
 
+## Fixed in 1.5.1
+
+- The garden and sticker book now grow from the ABC, 123 and Deen corners too: every finished game or
+  test grows a flower, and every third one wins a sticker. An empty garden has a "Go and play" button,
+  and tapping the turtle replays the growing.
+- Tapping a locked sticker says how to win it.
+- Tap the child's picture or name on the home screen to change their name and age (after the grown-up
+  check), even with only one child.
+
 ## What's new in 1.5: Qaida, Quran and important people (all free)
 
 - **Noorani Qaida in 8 lessons**: the letters, joined shapes, zabar/zer/pesh, tanween, long sounds

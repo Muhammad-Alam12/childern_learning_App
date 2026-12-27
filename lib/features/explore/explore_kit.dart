@@ -79,6 +79,11 @@ class ExploreScores extends Notifier<Map<String, int>> {
   int best(String test, int level) => state[_key(test, level)] ?? 0;
 
   void record(String test, int level, int stars) {
+    if (stars > 0) {
+      try {
+        ref.read(appProvider.notifier).rewardExplore();
+      } catch (_) {}
+    }
     final k = _key(test, level);
     if ((state[k] ?? 0) >= stars) return;
     state = {...state, k: stars};

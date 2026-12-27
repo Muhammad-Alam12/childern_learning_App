@@ -10,6 +10,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../widgets/bouncy.dart';
 import '../../widgets/common.dart';
 import '../../widgets/critters/critter.dart';
+import '../explore/explore_kit.dart';
 
 /// Every sticker earned, with empty spots for the ones still to come.
 class StickerBookScreen extends ConsumerWidget {
@@ -22,6 +23,7 @@ class StickerBookScreen extends ConsumerWidget {
     final owned = <String>{
       if (child != null)
         for (final p in child.progress.values) ...p.stickers,
+      if (child != null) ...child.bonusStickers,
     };
     final t = Theme.of(context).textTheme;
     return Scaffold(
@@ -130,7 +132,29 @@ class _StickerSpotState extends ConsumerState<_StickerSpot> {
           ? Pic(widget.emoji, size: 36)
           : const Icon(Icons.star_outline_rounded, size: 28, color: Color(0xFFB7A9E6)),
     );
-    if (!widget.owned) return spot;
+    if (!widget.owned) {
+      return Shake(
+        trigger: _wiggle,
+        child: Bouncy(
+          key: ValueKey('sticker-locked-${widget.index}'),
+          sound: false,
+          onTap: () {
+            Fx.tap(ref);
+            setState(() => _wiggle++);
+            final s = ExploreKit(ref).s;
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(
+                  content: Text(s.stickerLockedHint, style: const TextStyle(fontSize: 18)),
+                  duration: const Duration(seconds: 2),
+                ),
+              );
+          },
+          child: spot,
+        ),
+      );
+    }
     return Shake(
       trigger: _wiggle,
       child: Bouncy(

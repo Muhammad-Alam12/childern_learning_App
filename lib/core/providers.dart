@@ -96,7 +96,12 @@ class AppController extends Notifier<AppState> {
   // ---------------------------------------------------------------- children
   bool get canAddChild => state.children.length < AppState.maxChildren;
 
-  ChildProfile? addChild({required String name, required int age, required List<String> languages, String avatar = '🦊'}) {
+  ChildProfile? addChild({
+    required String name,
+    required int age,
+    required List<String> languages,
+    String avatar = '🦊',
+  }) {
     if (!canAddChild || languages.isEmpty) return null;
     final child = ChildProfile(
       id: 'c${_now.microsecondsSinceEpoch}${Random().nextInt(999)}',
@@ -122,6 +127,27 @@ class AppController extends Notifier<AppState> {
       if (!c.languages.contains(c.activeLanguage)) c.activeLanguage = c.languages.first;
     }
     _commit();
+  }
+
+  /// A game or test in a corner was finished: grow a flower, and every third
+  /// one wins a sticker the child does not have yet. Returns that sticker.
+  String? rewardExplore() {
+    final c = state.activeChild;
+    if (c == null) return null;
+    c.exploreWins++;
+    String? won;
+    if (c.exploreWins % 3 == 0) {
+      final owned = {for (final p in c.progress.values) ...p.stickers, ...c.bonusStickers};
+      for (final st in stickerSet) {
+        if (!owned.contains(st)) {
+          won = st;
+          c.bonusStickers.add(st);
+          break;
+        }
+      }
+    }
+    _commit();
+    return won;
   }
 
   void removeChild(String id) {

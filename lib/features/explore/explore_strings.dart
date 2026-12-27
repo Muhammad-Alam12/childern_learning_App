@@ -117,6 +117,10 @@ class ExploreStrings {
   String get wuduDone => _('wuduDone');
   String get deenListen => _('deenListen');
   String get qaidaHint => _('qaidaHint');
+  String get stickerLockedHint => _('stickerLockedHint');
+  String get gardenHint => _('gardenHint');
+  String get gardenPlay => _('gardenPlay');
+  String get changeNameAge => _('changeNameAge');
   String get people => _('people');
   String get wordByWord => _('wordByWord');
   String get tapWord => _('tapWord');
@@ -236,6 +240,10 @@ class ExploreStrings {
       'wuduDone': 'Well done! Your wudu is complete.',
       'deenListen': 'Listen',
       'qaidaHint': 'Tap a letter to hear zabar, zer and pesh.',
+      'stickerLockedHint': 'Finish a lesson or a game to win this sticker!',
+      'gardenHint': 'Every lesson and every game grows a flower.',
+      'gardenPlay': 'Go and play',
+      'changeNameAge': 'Change name and age',
       'people': 'Important people',
       'wordByWord': 'Word by word',
       'tapWord': 'Tap a word to see its meaning.',
@@ -349,6 +357,10 @@ class ExploreStrings {
       'wuduDone': 'شاباش! آپ کا وضو مکمل ہو گیا۔',
       'deenListen': 'سنیں',
       'qaidaHint': 'حرف چنیں اور زبر، زیر، پیش سنیں۔',
+      'stickerLockedHint': 'یہ اسٹیکر جیتنے کے لیے کوئی سبق یا کھیل مکمل کرو!',
+      'gardenHint': 'ہر سبق اور ہر کھیل سے ایک پھول اگتا ہے۔',
+      'gardenPlay': 'چلو کھیلیں',
+      'changeNameAge': 'نام اور عمر بدلیں',
       'people': 'اہم شخصیات',
       'wordByWord': 'لفظ بہ لفظ',
       'tapWord': 'معنی دیکھنے کے لیے لفظ کو چھوئیں۔',
@@ -462,6 +474,10 @@ class ExploreStrings {
       'wuduDone': 'أحسنت! اكتمل وضوؤك.',
       'deenListen': 'استمع',
       'qaidaHint': 'اختر حرفًا لتسمع الفتحة والكسرة والضمة.',
+      'stickerLockedHint': 'أكمل درسًا أو لعبة لتربح هذا الملصق!',
+      'gardenHint': 'كل درس وكل لعبة تُنبت زهرة.',
+      'gardenPlay': 'هيا نلعب',
+      'changeNameAge': 'تغيير الاسم والعمر',
       'people': 'شخصيات مهمة',
       'wordByWord': 'كلمة كلمة',
       'tapWord': 'المس كلمة لترى معناها.',
