@@ -13,4 +13,3 @@ analyzer:
   exclude:
     - build/**
     - lib/l10n/gen/**
-    - android/**

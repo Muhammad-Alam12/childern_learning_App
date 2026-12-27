@@ -46,28 +46,22 @@ class PackValidator {
           for (final pos in LetterPosition.values) {
             final form = f.of(pos);
             check(form.isNotEmpty, 'letter ${l.id} form ${pos.name} is empty');
-            check(
-              form.replaceAll(_tatweel, '').replaceAll('\u200d', '') == l.glyph,
-              'letter ${l.id} form ${pos.name} "$form" must be the glyph plus joining marks',
-            );
+            check(form.replaceAll(_tatweel, '').replaceAll('\u200d', '') == l.glyph,
+                'letter ${l.id} form ${pos.name} "$form" must be the glyph plus joining marks');
           }
         }
       }
       for (final s in l.strokes) {
         check(s.isNotEmpty, 'letter ${l.id} has an empty stroke');
         for (final pt in s) {
-          check(
-            pt.dx >= -0.1 && pt.dx <= 1.1 && pt.dy >= -0.1 && pt.dy <= 1.1,
-            'letter ${l.id} stroke point $pt outside 0..1',
-          );
+          check(pt.dx >= -0.1 && pt.dx <= 1.1 && pt.dy >= -0.1 && pt.dy <= 1.1,
+              'letter ${l.id} stroke point $pt outside 0..1');
         }
       }
     }
 
-    check(
-      p.words.length >= minWords && p.words.length <= maxWords,
-      'needs $minWords-$maxWords words, has ${p.words.length}',
-    );
+    check(p.words.length >= minWords && p.words.length <= maxWords,
+        'needs $minWords-$maxWords words, has ${p.words.length}');
     final wordIds = <String>{};
     for (final w in p.words) {
       check(wordIds.add(w.id), 'duplicate word id ${w.id}');
@@ -94,10 +88,8 @@ class PackValidator {
     for (final s in p.stories) {
       check(storyIds.add(s.id), 'duplicate story id ${s.id}');
       check(s.title.isNotEmpty, 'story ${s.id} has no title');
-      check(
-        s.pages.length >= minStorySentences && s.pages.length <= maxStorySentences,
-        'story ${s.id} needs $minStorySentences-$maxStorySentences sentences, has ${s.pages.length}',
-      );
+      check(s.pages.length >= minStorySentences && s.pages.length <= maxStorySentences,
+          'story ${s.id} needs $minStorySentences-$maxStorySentences sentences, has ${s.pages.length}');
       picture(s.cover, 'story ${s.id} cover');
       for (final page in s.pages) {
         check(page.text.trim().isNotEmpty, 'story ${s.id} has an empty page');

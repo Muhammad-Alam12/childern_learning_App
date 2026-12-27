@@ -22,7 +22,8 @@ class GlyphSample {
   final Offset origin;
 
   /// Maps a stroke-hint point (0..1 in the ink box) to canvas coordinates.
-  Offset fromInkBox(Offset unit) => Offset(inkBox.left + unit.dx * inkBox.width, inkBox.top + unit.dy * inkBox.height);
+  Offset fromInkBox(Offset unit) =>
+      Offset(inkBox.left + unit.dx * inkBox.width, inkBox.top + unit.dy * inkBox.height);
 
   /// Where a child should start when the pack has no stroke hint: the top of
   /// the letter, on the side reading starts from.

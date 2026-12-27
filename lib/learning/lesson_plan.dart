@@ -168,11 +168,7 @@ class LessonPlanner {
         final due = SpacedReview.due(progress.letters, node.letterIds, today);
         final pool = [...due, ..._shuffled(node.letterIds.where((id) => !due.contains(id)).toList())];
         for (final id in pool.take(8)) {
-          items.add(
-            rnd.nextBool()
-                ? PickLetter(id, _letterOptions(id, choices))
-                : ListenPickPicture(id, _letterOptions(id, choices)),
-          );
+          items.add(rnd.nextBool() ? PickLetter(id, _letterOptions(id, choices)) : ListenPickPicture(id, _letterOptions(id, choices)));
         }
     }
 
@@ -235,7 +231,8 @@ class Progression {
   /// Points for one scored step from the number of tries it took.
   static double pointsFor(int tries) => tries <= 1 ? firstTry : (tries == 2 ? secondTry : 0);
 
-  static double lessonScore(List<double> points) => points.isEmpty ? 1 : points.reduce((a, b) => a + b) / points.length;
+  static double lessonScore(List<double> points) =>
+      points.isEmpty ? 1 : points.reduce((a, b) => a + b) / points.length;
 
   static bool passed(double score) => score >= Curriculum.passMark - 1e-9;
 

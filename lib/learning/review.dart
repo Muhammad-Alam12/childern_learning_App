@@ -46,11 +46,8 @@ class SpacedReview {
   /// Letters to practise next, for the parent report: tried at least twice
   /// and still shaky, weakest first.
   static List<String> needsPractice(Map<String, LetterStat> stats, {int max = 5}) {
-    final list =
-        stats.entries
-            .where((e) => e.value.attempts >= 2 && (e.value.box < learnedBox || e.value.accuracy < 0.7))
-            .toList()
-          ..sort((a, b) => a.value.accuracy.compareTo(b.value.accuracy));
+    final list = stats.entries.where((e) => e.value.attempts >= 2 && (e.value.box < learnedBox || e.value.accuracy < 0.7)).toList()
+      ..sort((a, b) => a.value.accuracy.compareTo(b.value.accuracy));
     return list.take(max).map((e) => e.key).toList();
   }
 }

@@ -41,14 +41,8 @@ class LetterBuddy extends StatefulWidget {
 
 class _LetterBuddyState extends State<LetterBuddy> with TickerProviderStateMixin {
   // One slow loop; the eyes close briefly at the end of each loop.
-  late final AnimationController _blink = AnimationController(
-    vsync: this,
-    duration: Duration(milliseconds: 3600 + Random().nextInt(2400)),
-  );
-  late final AnimationController _wiggle = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 600),
-  );
+  late final AnimationController _blink = AnimationController(vsync: this, duration: Duration(milliseconds: 3600 + Random().nextInt(2400)));
+  late final AnimationController _wiggle = AnimationController(vsync: this, duration: const Duration(milliseconds: 600));
 
   @override
   void initState() {
@@ -118,12 +112,8 @@ class _LetterBuddyState extends State<LetterBuddy> with TickerProviderStateMixin
                         child: Text(
                           widget.glyph,
                           textDirection: widget.textDirection,
-                          style: contentStyle(
-                            widget.fontFamily,
-                            s * 0.5,
-                            color: Colors.white,
-                            weight: FontWeight.w700,
-                          ).copyWith(height: widget.fontFamily == 'NotoNastaliqUrdu' ? 1.5 : 1.1),
+                          style: contentStyle(widget.fontFamily, s * 0.5, color: Colors.white, weight: FontWeight.w700)
+                              .copyWith(height: widget.fontFamily == 'NotoNastaliqUrdu' ? 1.5 : 1.1),
                         ),
                       ),
                     ),
